@@ -1,0 +1,62 @@
+{
+  "run": 46195020935,
+  "source": "7f0c595e2f4a56c38fbe74be91869ebc300c8d6d",
+  "slots": [
+    {
+      "slot": "sham-end-ack",
+      "world": "063369df-b627-48fb-b2d0-b6c8e392c231",
+      "status": "failed",
+      "error": "ValueError('native witness differs from bound fixture, chronology or hook order')",
+      "archive_sha256": "726f6ec0fed512257844fe7bef4d53b80b31e4edf3642ef53eebd04bb6bad72e",
+      "original_START_record_sha256": "d68750f2e27283a12c2357d4518eda2c3f80f261a935d17ea592363ee43f92de"
+    },
+    {
+      "slot": "sham-end-capture",
+      "world": "043e8d30-84fe-4c04-b76f-6871127a9283",
+      "status": "failed",
+      "error": "ValueError('native witness differs from bound fixture, chronology or hook order')",
+      "archive_sha256": "e57e0526a411193407b79aaba5f79887a8d989cdc0dde58a0ecf16ab00f0f6d4",
+      "original_START_record_sha256": "2f310b2166a8b73639693e53e364db3127048233936b58a94df14d8b0d736fa5"
+    },
+    {
+      "slot": "sham-end-receipt",
+      "world": "7b809dcc-7501-4f26-9f2e-9f4ea851b6fb",
+      "status": "failed",
+      "error": "ValueError('native witness differs from bound fixture, chronology or hook order')",
+      "archive_sha256": "8b61fdaab689354c2f22a3319ca068e301cbc4b4297021c902924fb5ce82fc96",
+      "original_START_record_sha256": "f880ed96cf3866b23e54780946794fb9d2a3f8137301a006ef6c2f6d7bc64c5c"
+    },
+    {
+      "slot": "sham-nominal",
+      "world": "840732fb-f8af-4af0-b8f1-f13e5320fda5",
+      "status": "failed",
+      "error": "ValueError('native witness differs from bound fixture, chronology or hook order')",
+      "archive_sha256": "28f33675e24a294420487192fc212c5a76f54980f0518691d5a03b45298b5133",
+      "original_START_record_sha256": "120be5c8449089e3ffbe9cea78d94401832f03ef48ed44579e8abd02c97cc3aa"
+    },
+    {
+      "slot": "sham-start-ack",
+      "world": "e63aa420-7629-4e7a-af42-0203d57a6dbd",
+      "status": "failed",
+      "error": "ValueError('native witness differs from bound fixture, chronology or hook order')",
+      "archive_sha256": "458267ce75ee1dbc9292f332f366cdbce2dafbce39ed20393ee40e17218c3394",
+      "original_START_record_sha256": "3699317fcb7af78f2f64a7210659fb9851b515d297600ac3247236ad50333358"
+    },
+    {
+      "slot": "sham-start-capture",
+      "world": "1236c7b0-2214-402c-80cf-46c7f9c508c2",
+      "status": "failed",
+      "error": "ValueError('native witness differs from bound fixture, chronology or hook order')",
+      "archive_sha256": "2b69fbfbaf45de1fa697ce476bef06cd976c096a84e16d4a0e9f79b911016739",
+      "original_START_record_sha256": "1a96b4a116ef734654c5f1239e3fd16f7a995c0ce3c4c2c2733894046040f145"
+    },
+    {
+      "slot": "sham-start-receipt",
+      "world": "d97e751a-e93c-4c6d-b25f-1a854c11d8a9",
+      "status": "failed",
+      "error": "ValueError('native witness differs from bound fixture, chronology or hook order')",
+      "archive_sha256": "46d793e9de1d3a3dfad94870d299fc79a465c335e24cec7e9669df19643447a6",
+      "original_START_record_sha256": "a7aab6959e8bf9466f38558fad11c3facfbc0866b73bdaa0602562cd19ff342a"
+    }
+  ]
+}

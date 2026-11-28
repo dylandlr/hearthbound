@@ -57,11 +57,11 @@ not claim that a native GitHub milestone object was created or that specializati
 
 ## Active handoff — 28 November 2026
 
-Resume **C00-03 / [#230](https://github.com/dylandlr/hearthbound/issues/230)**, the native timing, witness and recovery dependency of **C14-02 / [#323](https://github.com/dylandlr/hearthbound/issues/323)**. The effects-disabled CF-11/16/21 timing and witness cohort on [draft #355](https://github.com/dylandlr/hearthbound/pull/355) passed all eight predeclared native slots at `0bdb060db754995bb1b23b0fffc2e6cec248e763`. The nominal world produced 14 durable acknowledgements across seven absolute ticks. Independent replay verified all eight archives, eight UUIDs and the expected fault dispositions. The [validation report](C00_CROP_TICK_WITNESS_VALIDATION.md) links the frozen records and scope. The earlier CF-07 publication fixture again passed all eight slots in CI.
+**Current ticket: C14-02 / [#323](https://github.com/dylandlr/hearthbound/issues/323), native admission and custody preflight.** The [#230 sham transition dependency](C00_SHAM_TRANSITION_VALIDATION.md) passed in seven fresh Forge worlds at `455923ec38b6e0d0b0ddadcd94a526651951395e`. Seven earlier receiver-identity failures remain recorded. Native START and END, full transition IDs, explicit reconciliation, held capture-only intents and no duplicate settlement were verified. The worlds retained their crops and chest sentinel through reopen.
 
-**Next on #230:** connect these observations to a real scheduled sham START and END, check their durable evidence-to-transition binding and interrupt between capture, external receipt and scheduler ACK (CF-04/11/12/14/21). Verify pending intent, no duplicate application and no crop or custody change through reopen. The crop-action preflight and six-world #323 harvest remain outstanding. Baseline #227, C03 and parallel QA #348/#353/#354 remain open. #346 tracks specialization.
+Resume CF-08/09/10/18 on [draft #355](https://github.com/dylandlr/hearthbound/pull/355). Verify level bounds, loaded guard, all-target preconditions and ownership conflicts against existing farm custody before crop mutation. The six-world harvest, physical partial-effect recovery and information-isolation checks remain open. C03, baseline #227 and parallel QA #348/#353/#354 remain separate. #346 tracks specialization.
 
-[Prior CF-07 validation](C00_CF07_NATIVE_VALIDATION.md) · [Standing continuation rule](../AGENTS.md#continue-the-approved-plan).
+[Prior timing and witness validation](C00_CROP_TICK_WITNESS_VALIDATION.md) · [Standing continuation rule](../AGENTS.md#continue-the-approved-plan).
 
 ## Current engineering work
 
