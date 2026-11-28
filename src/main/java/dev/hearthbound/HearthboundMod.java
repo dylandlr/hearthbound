@@ -37,6 +37,7 @@ public final class HearthboundMod {
         @SubscribeEvent
         public static void onCommands(RegisterCommandsEvent event) {
             CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
+            dev.hearthbound.world.CropPublicationProbe.register(dispatcher);
             dispatcher.register(Commands.literal("hearthbound")
                     .then(Commands.literal("perception_watch")
                             .requires(source -> source.hasPermission(2))
