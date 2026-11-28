@@ -1,0 +1,165 @@
+{
+  "source": "0bdb060db754995bb1b23b0fffc2e6cec248e763",
+  "run_id": "46189136053",
+  "attempt": "1",
+  "planned": 8,
+  "verified": 8,
+  "all_verified": true,
+  "slots": [
+    {
+      "slot": "nominal",
+      "artifact_id": 15281226928,
+      "archive_sha256": "802cfa0fb42a5e6333407967b37cdefdd687132294b2fa6dac6dc9579a3a1819",
+      "archive_bytes": 423823,
+      "status": "verified",
+      "cohort": "9b770f11b509bbdf114ae03efcaac110d8d1d437d03dec0e01a8e3c46ffb7991",
+      "world": "faf21ae1-618a-4b46-83a1-2acecc430bdc",
+      "disposition": "COMPLETE",
+      "captured": 14,
+      "durable": 14,
+      "acknowledged": 14,
+      "armed_at": 70,
+      "hook_orders": [
+        "highest,perception-watch,communication,lowest"
+      ],
+      "rejected_edits": [
+        "world",
+        "tick",
+        "dimension",
+        "plots",
+        "support",
+        "items",
+        "chest",
+        "order",
+        "previous",
+        "sequence",
+        "phase",
+        "truncated"
+      ]
+    },
+    {
+      "slot": "duplicate",
+      "artifact_id": 15280654525,
+      "archive_sha256": "015f0f31d1350bb6154b8d662d42167e51fb76f603d918fe157bdaf0740879dd",
+      "archive_bytes": 417083,
+      "status": "verified",
+      "cohort": "9b770f11b509bbdf114ae03efcaac110d8d1d437d03dec0e01a8e3c46ffb7991",
+      "world": "7560f1fd-2bc4-4cda-a243-360e555ce560",
+      "disposition": "DUPLICATE",
+      "captured": 3,
+      "durable": 3,
+      "acknowledged": 0,
+      "armed_at": 80,
+      "hook_orders": [
+        "highest,perception-watch,communication,lowest"
+      ],
+      "rejected_edits": []
+    },
+    {
+      "slot": "backward",
+      "artifact_id": 15280973511,
+      "archive_sha256": "3f2ee2cfbb3da32ce838d294dca04647dba441aaf849eb0a5f635e1969e3264a",
+      "archive_bytes": 417015,
+      "status": "verified",
+      "cohort": "9b770f11b509bbdf114ae03efcaac110d8d1d437d03dec0e01a8e3c46ffb7991",
+      "world": "1b5585f0-628e-4db8-a5b4-5492cc437f92",
+      "disposition": "BACKWARD",
+      "captured": 3,
+      "durable": 3,
+      "acknowledged": 0,
+      "armed_at": 91,
+      "hook_orders": [
+        "highest,perception-watch,communication,lowest"
+      ],
+      "rejected_edits": []
+    },
+    {
+      "slot": "miss-start",
+      "artifact_id": 15280298920,
+      "archive_sha256": "2815754187cc64f4e720c20a20070fbce520fb1e0e121fd4c7f4cf0f7a1d3a58",
+      "archive_bytes": 416507,
+      "status": "verified",
+      "cohort": "9b770f11b509bbdf114ae03efcaac110d8d1d437d03dec0e01a8e3c46ffb7991",
+      "world": "e458cb86-9f47-4e68-b26d-86b24f18ebe4",
+      "disposition": "MISSED",
+      "captured": 2,
+      "durable": 2,
+      "acknowledged": 0,
+      "armed_at": 22,
+      "hook_orders": [
+        "highest,perception-watch,communication,lowest"
+      ],
+      "rejected_edits": []
+    },
+    {
+      "slot": "miss-end",
+      "artifact_id": 15280218962,
+      "archive_sha256": "3924ddf71fb7433bd97c3faeea806969fdd22dfe3430254a49c47cd55303ba2a",
+      "archive_bytes": 418896,
+      "status": "verified",
+      "cohort": "9b770f11b509bbdf114ae03efcaac110d8d1d437d03dec0e01a8e3c46ffb7991",
+      "world": "7bca5d82-f62f-4cb3-b176-f865195ce741",
+      "disposition": "MISSED",
+      "captured": 6,
+      "durable": 6,
+      "acknowledged": 0,
+      "armed_at": 58,
+      "hook_orders": [
+        "highest,perception-watch,communication,lowest"
+      ],
+      "rejected_edits": []
+    },
+    {
+      "slot": "late-arm",
+      "artifact_id": 15280643000,
+      "archive_sha256": "0257a54f200c93638cfc9a7ab4fb5c58073b80aa539b271c0b69b9ab230ebec5",
+      "archive_bytes": 415135,
+      "status": "verified",
+      "cohort": "9b770f11b509bbdf114ae03efcaac110d8d1d437d03dec0e01a8e3c46ffb7991",
+      "world": "4c89a821-e91c-49c8-a598-3058d8172fea",
+      "disposition": "LATE_ARM",
+      "captured": 0,
+      "durable": 0,
+      "acknowledged": 0,
+      "armed_at": 1005,
+      "hook_orders": [],
+      "rejected_edits": []
+    },
+    {
+      "slot": "receiver-failure",
+      "artifact_id": 15280358754,
+      "archive_sha256": "06f8e8eade7a7b26c7e73e21b2d5aa73fbd1d88ffab6f04f596827beb169dfda",
+      "archive_bytes": 416603,
+      "status": "verified",
+      "cohort": "9b770f11b509bbdf114ae03efcaac110d8d1d437d03dec0e01a8e3c46ffb7991",
+      "world": "0cd2595d-4405-4844-a3a4-75031aa7a25a",
+      "disposition": "RECEIVER_FAILED",
+      "captured": 14,
+      "durable": 2,
+      "acknowledged": 2,
+      "armed_at": 55,
+      "hook_orders": [
+        "highest,perception-watch,communication,lowest"
+      ],
+      "rejected_edits": []
+    },
+    {
+      "slot": "lost-ack",
+      "artifact_id": 15280373830,
+      "archive_sha256": "041eca91cd3a9f69321838f9b937a022ecdc0000848a768187c20d3c57b8dc94",
+      "archive_bytes": 423748,
+      "status": "verified",
+      "cohort": "9b770f11b509bbdf114ae03efcaac110d8d1d437d03dec0e01a8e3c46ffb7991",
+      "world": "5e977146-cb49-4d18-ae8c-62ccf5539776",
+      "disposition": "AWAITING_ACK",
+      "captured": 14,
+      "durable": 14,
+      "acknowledged": 13,
+      "armed_at": 58,
+      "hook_orders": [
+        "highest,perception-watch,communication,lowest"
+      ],
+      "rejected_edits": []
+    }
+  ]
+}

@@ -57,11 +57,11 @@ not claim that a native GitHub milestone object was created or that specializati
 
 ## Active handoff — 28 November 2026
 
-Resume **C00-03 / [#230](https://github.com/dylandlr/hearthbound/issues/230)**, the native context and recovery dependency of **C14-02 / [#323](https://github.com/dylandlr/hearthbound/issues/323)**. The CF-07 publication and cold-reopen run in [draft #355](https://github.com/dylandlr/hearthbound/pull/355) passed all eight predeclared Forge interruption slots at `eae29633370937aff0a1f4be71ae0fa201ee5007`. Independent replay verified every artifact and world UUID. One absent, six held, one READY. All eight mature plots remained in each world. [Native results, limitations and replay](C00_CF07_NATIVE_VALIDATION.md).
+Resume **C00-03 / [#230](https://github.com/dylandlr/hearthbound/issues/230)**, the native timing, witness and recovery dependency of **C14-02 / [#323](https://github.com/dylandlr/hearthbound/issues/323)**. The effects-disabled CF-11/16/21 timing and witness cohort on [draft #355](https://github.com/dylandlr/hearthbound/pull/355) passed all eight predeclared native slots at `0bdb060db754995bb1b23b0fffc2e6cec248e763`. The nominal world produced 14 durable acknowledgements across seven absolute ticks. Independent replay verified all eight archives, eight UUIDs and the expected fault dispositions. The [validation report](C00_CROP_TICK_WITNESS_VALIDATION.md) links the frozen records and scope. The earlier CF-07 publication fixture again passed all eight slots in CI.
 
-**Next on #230:** implement and test the effects-disabled level-END timing and witness trace for CF-11/16/21. Capture actual hook order, world, dimension, game tick, before/after state and durable external receipt. Exercise missed and duplicate boundaries and witness write failure before permitting any crop mutation. The six-world harvest under #323 follows these gates. The expected treatment/sham/no-event yields remain 4/8/8 per seed. Baseline #227 and C03 remain dependencies. QA #348, #353 and #354 remain parallel gates and #346 tracks specialization.
+**Next on #230:** connect these observations to a real scheduled sham START and END, check their durable evidence-to-transition binding and interrupt between capture, external receipt and scheduler ACK (CF-04/11/12/14/21). Verify pending intent, no duplicate application and no crop or custody change through reopen. The crop-action preflight and six-world #323 harvest remain outstanding. Baseline #227, C03 and parallel QA #348/#353/#354 remain open. #346 tracks specialization.
 
-[Prior registry run](evidence/civilization100/c00-03-crop-recovery/manifest.json) · [Standing continuation rule](../AGENTS.md#continue-the-approved-plan).
+[Prior CF-07 validation](C00_CF07_NATIVE_VALIDATION.md) · [Standing continuation rule](../AGENTS.md#continue-the-approved-plan).
 
 ## Current engineering work
 
