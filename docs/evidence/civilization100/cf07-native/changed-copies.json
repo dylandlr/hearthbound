@@ -1,0 +1,70 @@
+{
+  "source": "eae29633370937aff0a1f4be71ae0fa201ee5007",
+  "original_zip_sha256": "f1205bc8c87d4b0e4444642a1fc99665da53d4aa3b29ba1d510a2aabb8eedf72",
+  "additional_worlds": 0,
+  "cases": [
+    {
+      "case": "original",
+      "exit": 0,
+      "bytes_preserved": true,
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "case": "missing-sidecar",
+      "exit": 1,
+      "bytes_preserved": true,
+      "passed": true,
+      "diagnostic": "Exception in thread \"main\" java.nio.file.NoSuchFileException: /tmp/tmp25pmc8pq/context"
+    },
+    {
+      "case": "changed-sidecar",
+      "exit": 1,
+      "bytes_preserved": true,
+      "passed": true,
+      "diagnostic": "Exception in thread \"main\" java.lang.IllegalArgumentException: sidecar mismatch"
+    },
+    {
+      "case": "missing-journal",
+      "exit": 1,
+      "bytes_preserved": true,
+      "passed": true,
+      "diagnostic": "Exception in thread \"main\" java.nio.file.NoSuchFileException: /tmp/tmp25pmc8pq/journal"
+    },
+    {
+      "case": "truncated-journal",
+      "exit": 1,
+      "bytes_preserved": true,
+      "passed": true,
+      "diagnostic": "Exception in thread \"main\" java.io.IOException: torn journal record"
+    },
+    {
+      "case": "incomplete-marker",
+      "exit": 1,
+      "bytes_preserved": true,
+      "passed": true,
+      "diagnostic": "Exception in thread \"main\" java.lang.IllegalArgumentException: missing, incomplete or foreign world marker"
+    },
+    {
+      "case": "foreign-marker-world",
+      "exit": 1,
+      "bytes_preserved": true,
+      "passed": true,
+      "diagnostic": "Exception in thread \"main\" java.lang.IllegalArgumentException: missing, incomplete or foreign world marker"
+    },
+    {
+      "case": "changed-enrollment",
+      "exit": 1,
+      "bytes_preserved": true,
+      "passed": true,
+      "diagnostic": "Exception in thread \"main\" java.lang.IllegalArgumentException: external enrollment mismatch"
+    },
+    {
+      "case": "foreign-level",
+      "exit": 1,
+      "bytes_preserved": true,
+      "passed": true,
+      "diagnostic": "Exception in thread \"main\" java.lang.IllegalArgumentException: foreign or missing live identity"
+    }
+  ]
+}

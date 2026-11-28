@@ -1,0 +1,98 @@
+{
+  "source": "eae29633370937aff0a1f4be71ae0fa201ee5007",
+  "run_id": "46187678107",
+  "attempt": "1",
+  "slots": [
+    {
+      "slot": "before-incomplete",
+      "expected_prefix": 0,
+      "status": "verified",
+      "artifact_id": 15280186927,
+      "artifact_sha256": "8877646c4e92b24774af4e3e494b0ade4e69aa2a02d490a614336c6381b857e8",
+      "archive_bytes": 325735,
+      "runner_status": "passed",
+      "world_uuid": "393426f3-2b92-471a-a962-b7ca8579cf94",
+      "observed_admission": "ABSENT"
+    },
+    {
+      "slot": "after-incomplete",
+      "expected_prefix": 1,
+      "status": "verified",
+      "artifact_id": 15280765923,
+      "artifact_sha256": "1b8cc47ce25efa846ae8b326290022f5ae4829a5e491931c68f1ce7e1013f5f1",
+      "archive_bytes": 326769,
+      "runner_status": "passed",
+      "world_uuid": "943a653b-d2d1-4d67-b9d0-02782472b1a1",
+      "observed_admission": "HELD"
+    },
+    {
+      "slot": "before-sidecar",
+      "expected_prefix": 1,
+      "status": "verified",
+      "artifact_id": 15280271682,
+      "artifact_sha256": "1a799c535cf6ba9e6e5870097f73484f438b53d1adf3741dc1f4f535ec637ed4",
+      "archive_bytes": 326796,
+      "runner_status": "passed",
+      "world_uuid": "7aaf4855-9792-493e-b43c-f671b8f950b5",
+      "observed_admission": "HELD"
+    },
+    {
+      "slot": "after-sidecar",
+      "expected_prefix": 2,
+      "status": "verified",
+      "artifact_id": 15280850885,
+      "artifact_sha256": "c940c2dc0e01050fbbd84d12ad3bb8e91c788ac951e695ec8937c235f3a8c505",
+      "archive_bytes": 413536,
+      "runner_status": "passed",
+      "world_uuid": "2e4a1cd9-4f6d-4811-90b2-12f2a7218f54",
+      "observed_admission": "HELD"
+    },
+    {
+      "slot": "before-journal",
+      "expected_prefix": 2,
+      "status": "verified",
+      "artifact_id": 15280471245,
+      "artifact_sha256": "56bd3783ac4f7cd93020c14244dcbc5b48153148f5520fab24be4d47ebed167c",
+      "archive_bytes": 413526,
+      "runner_status": "passed",
+      "world_uuid": "df93ce46-9a6b-449b-82c9-b59bc5d2cc49",
+      "observed_admission": "HELD"
+    },
+    {
+      "slot": "after-journal",
+      "expected_prefix": 3,
+      "status": "verified",
+      "artifact_id": 15280880773,
+      "artifact_sha256": "32c988ad5e9815ce7d0527d990d2d32699337135570c4c60a8842a25e016fc85",
+      "archive_bytes": 414320,
+      "runner_status": "passed",
+      "world_uuid": "0d38191b-279d-4fb4-8da6-0a5b7a133fd3",
+      "observed_admission": "HELD"
+    },
+    {
+      "slot": "before-ready",
+      "expected_prefix": 3,
+      "status": "verified",
+      "artifact_id": 15281020467,
+      "artifact_sha256": "8d1fd75d73d2b31f4876fd5a5ef21f67e99a86d78291f5b5f7959955e576e043",
+      "archive_bytes": 414259,
+      "runner_status": "passed",
+      "world_uuid": "60388332-fd21-47ba-aace-a7474d7b89d8",
+      "observed_admission": "HELD"
+    },
+    {
+      "slot": "after-ready",
+      "expected_prefix": 4,
+      "status": "verified",
+      "artifact_id": 15280965650,
+      "artifact_sha256": "f1205bc8c87d4b0e4444642a1fc99665da53d4aa3b29ba1d510a2aabb8eedf72",
+      "archive_bytes": 414485,
+      "runner_status": "passed",
+      "world_uuid": "9c882050-064c-45a3-86ca-5ec523778650",
+      "observed_admission": "READY"
+    }
+  ],
+  "planned": 8,
+  "verified": 8,
+  "all_verified": true
+}
