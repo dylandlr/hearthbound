@@ -356,8 +356,8 @@ public final class EventScenarios {
         }
         return copy;
     }
-    private static String hash(String value) { return hash(value.getBytes(StandardCharsets.US_ASCII)); }
-    private static String hash(byte[] value) { return HexFormat.of().formatHex(hashBytes(value)); }
+    static String hash(String value) { return hash(value.getBytes(StandardCharsets.US_ASCII)); }
+    static String hash(byte[] value) { return HexFormat.of().formatHex(hashBytes(value)); }
     private static byte[] hashBytes(byte[] value) {
         try { return MessageDigest.getInstance("SHA-256").digest(value); }
         catch (NoSuchAlgorithmException impossible) { throw new AssertionError(impossible); }

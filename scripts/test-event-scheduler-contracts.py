@@ -46,14 +46,16 @@ def main():
     sources += sorted((root / "src/test/java/dev/hearthbound/experiment").glob("*.java"))
     tracked_inputs = sources + [root / "scripts" / name for name in (
         "event_scheduler.py", "event_scenarios.py", "test_event_scheduler.py", "test_event_scheduler_parity.py",
-        "test_event_scheduler_scenarios.py",
+        "test_event_scheduler_scenarios.py", "test_event_scheduler_crop_context.py",
         "test-event-scheduler-contracts.py")]
-    tracked_inputs += [root / "docs/C14_EVENT_SCHEDULER_CONTRACT.md", root / "docs/C14_SEEDED_SCENARIO_CONTRACT.md"]
+    tracked_inputs += [root / "docs/C14_EVENT_SCHEDULER_CONTRACT.md", root / "docs/C14_SEEDED_SCENARIO_CONTRACT.md",
+                       root / "docs/C14_CROP_FIXTURE_CONTEXT.md"]
     fixtures = sorted((root / "tests/fixtures/event_scheduler").glob("*"))
     fixtures += sorted((root / "tests/fixtures/event_scenarios").glob("*"))
+    fixtures += sorted((root / "tests/fixtures/crop_context").glob("*"))
     initial_hashes = hashes(tracked_inputs + fixtures, root)
     manifest = {
-        "schema_version": 2, "ticket": "C14-01", "started_at": utc_now(), "status": "running",
+        "schema_version": 2, "ticket": "C14-01", "related_tickets": ["C00-03", "C14-02"], "started_at": utc_now(), "status": "running",
         "source_git_sha": subject["output"] if subject["exit_code"] == 0 else None,
         "working_tree_dirty_at_start": bool(dirty["output"]) if dirty["exit_code"] == 0 else None,
         "python_version": sys.version, "java_version": read_command([java, "-version"], root) if java else None,
@@ -119,7 +121,7 @@ def main():
             exit_code = 1
             print(manifest["error"], file=sys.stderr)
             return exit_code
-        print("PASS delivery and seeded scenario Python, Java, and cross-language contracts; Forge not executed")
+        print("PASS delivery, seeded scenario and crop fixture Python, Java, and cross-language contracts; Forge not executed")
         return 0
     except Exception as error:
         exit_code = 1

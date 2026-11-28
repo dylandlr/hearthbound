@@ -10,6 +10,8 @@ on:
       - 'scripts/test-event-scheduler-contracts.py'
       - 'tests/fixtures/event_scheduler/**'
       - 'tests/fixtures/event_scenarios/**'
+      - 'tests/fixtures/crop_context/**'
+      - 'docs/C14_CROP_FIXTURE_CONTEXT.md'
       - 'docs/C14_SEEDED_SCENARIO_CONTRACT.md'
       - '.github/workflows/event-scheduler-contracts.yml'
   push:
@@ -22,6 +24,8 @@ on:
       - 'scripts/test-event-scheduler-contracts.py'
       - 'tests/fixtures/event_scheduler/**'
       - 'tests/fixtures/event_scenarios/**'
+      - 'tests/fixtures/crop_context/**'
+      - 'docs/C14_CROP_FIXTURE_CONTEXT.md'
       - 'docs/C14_SEEDED_SCENARIO_CONTRACT.md'
       - '.github/workflows/event-scheduler-contracts.yml'
   workflow_dispatch:
