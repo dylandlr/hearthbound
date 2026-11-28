@@ -4,6 +4,8 @@ on:
     branches: ['feature/C14-02-native-context']
     paths:
       - 'src/main/java/dev/hearthbound/world/CropTickWitness.java'
+      - 'src/main/java/dev/hearthbound/world/CropPreflight.java'
+      - 'src/main/java/dev/hearthbound/world/CropPublicationProbe.java'
       - 'scripts/run_crop_sham.py'
       - 'scripts/crop_tick_evidence.py'
       - '.github/workflows/crop-sham.yml'
@@ -17,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        slot: [sham-nominal, sham-start-capture, sham-start-receipt, sham-start-ack, sham-end-capture, sham-end-receipt, sham-end-ack]
+        slot: [sham-preflight, sham-nominal, sham-start-capture, sham-start-receipt, sham-start-ack, sham-end-capture, sham-end-receipt, sham-end-ack]
     env:
       HEARTHBOUND_EXPECTED_COMMIT: ${{ github.sha }}
       HEARTHBOUND_TICK_SLOT: ${{ matrix.slot }}

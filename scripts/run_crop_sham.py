@@ -11,11 +11,50 @@ from crop_tick_evidence import TICKS, verify
 from run_cf07_native import FILES, native, server
 from run_crop_tick_witness import check, persist, probe, run, vanilla
 
-CASES = ["sham-nominal", *[f"sham-{phase}-{cut}" for phase in ("start","end") for cut in ("capture","receipt","ack")]]
+CASES = ["sham-preflight", "sham-nominal", *[f"sham-{phase}-{cut}" for phase in ("start","end") for cut in ("capture","receipt","ack")]]
+
+
+def preflight_trial(out, password, scenario, key):
+    with server(out, "admission", "inspect", password) as (boot, r):
+        native(r, "inspect", "READY")
+        vanilla(r)
+        registry.record(out/"owner.sqlite", "begin-attempt", *key)
+        native(r, "preflight", "ADMITTED")
+        r.run("worldborder center 0 0")
+        r.run("worldborder set 4")
+        native(r, "preflight", "BOUNDS")
+        r.run("worldborder set 59999968")
+        native(r, "preflight", "ADMITTED")
+        r.run("setblock 3 63 1 minecraft:farmland[moisture=6]")
+        native(r, "preflight", "SUPPORT 3 64 1")
+        r.run("setblock 3 63 1 minecraft:farmland[moisture=7]")
+        for block in ("minecraft:air", "minecraft:chest", "minecraft:wheat[age=6]"):
+            r.run(f"setblock 3 64 1 {block}")
+            native(r, "preflight", "CROP 3 64 1")
+        check(probe(r, "arm").startswith("RUNNING "), "arm refused")
+        deadline = time.monotonic() + 100
+        while True:
+            state, count, ack, tick = probe(r, "status").split()
+            if state != "RUNNING":
+                break
+            check(time.monotonic() < deadline, "preflight START deadline")
+            time.sleep(.25)
+        check((state, count, ack, tick) == ("PREFLIGHT_HELD", "2", "0", "1200"), "unexpected START state")
+        for x in range(4):
+            for z in range(2):
+                age = 6 if (x, z) == (3, 1) else 7
+                r.require(f"execute if block {x} 64 {z} minecraft:wheat[age={age}]", "test passed")
+                r.require(f"execute if block {x} 63 {z} minecraft:farmland[moisture=7]", "test passed")
+        boot.end(r)
+    with scenario.open_scheduler(FILES["journal"], key[3]) as owner:
+        check(owner.pending is None and not owner.receipts and owner.cursor == -1, "held START advanced journal")
+    return dict(status="passed", disposition=state, tick=int(tick), world=key[3], surviving_plots=8)
 
 
 def trial(out, password, scenario, key):
     slot, _, run_id, world, context = key
+    if slot == "sham-preflight":
+        return preflight_trial(out, password, scenario, key)
     receiver = out / "receiver"
     receiver.mkdir()
     cut = slot.split("-")[-1]
