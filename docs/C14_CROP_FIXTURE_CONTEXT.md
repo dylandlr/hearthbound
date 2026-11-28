@@ -45,3 +45,5 @@ The next native fixture should first cold-reopen an enrolled world and compare t
 Pham, *Software Agents for Internet-Based Systems*, ch. 5 §4, printed pp. 113–114, separates scheduling, message delivery and the recipient. This motivates distinct enrollment and readback owners. It supplies no storage durability protocol. Project Sid §3.2 compares expected and observed outcomes. That distinction is why admission cannot certify harvested wheat. The PA4 P42 report, physical p. 185, and MultiAgentBench §§3.2–3.3 distinguish task outcomes from intermediate milestones. The fixed-vector tests report preparation separately from a future physical cohort. Ranking, encoding and the journal checks are project engineering choices.
 
 [Project Sid](https://arxiv.org/html/2411.00114v1) · [MultiAgentBench](https://aclanthology.org/2025.acl-long.421/) · [Existing C14 source record](C14_EVENT_SCHEDULER_REFERENCES.md)
+
+The [C00-03 publication and recovery proposal](C00_03_CROP_RECOVERY.md) adds an external enrollment and one-attempt registry and defines the next cold-reopen fixture. Its process-level tests precede physical execution.
