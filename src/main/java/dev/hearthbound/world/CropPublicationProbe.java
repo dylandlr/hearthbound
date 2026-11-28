@@ -84,6 +84,16 @@ public final class CropPublicationProbe {
         }
     }
 
+    static CropFixtureContext.Marker inspectTickSlot(ServerLevel level, Path root, String slot) throws IOException {
+        if (!"READY".equals(apply(level, root, "inspect"))) throw new IOException("fixture not ready");
+        var scenario = EventScenarios.fromManifest(read(root.getParent().resolve("cf07-input/manifest"),
+                EventScenarios.MAX_MANIFEST_BYTES));
+        if (!scenario.trialId().equals(slot) || scenario.mode() != EventScenarios.Mode.NO_EVENT)
+            throw new IOException("expected enrolled no-event timing slot");
+        MarkerData marker = level.getDataStorage().get(MarkerData::load, MARKER);
+        return new CropFixtureContext.Marker(UUID.fromString(marker.world), marker.run, marker.digest, true);
+    }
+
     private static String apply(ServerLevel level, Path root, String verb) throws IOException {
         if (verb.equals("identity")) return "identity " + HearthboundWorldIdentity.get(level);
         Path input = root.getParent().resolve("cf07-input");

@@ -111,7 +111,7 @@ def plots(rcon):
                 rcon.require(f"execute if block {x} {y} {z} minecraft:{block}", "test passed")
 
 
-def stopped(output, name, stage, scenario, key, canonical):
+def stopped(output, name, stage, scenario, key, canonical, attempted=0):
     folder = output / name
     folder.mkdir()
     # Archive the observed prefix before evaluating expectations, including mismatches.
@@ -137,10 +137,40 @@ def stopped(output, name, stage, scenario, key, canonical):
             if (journal.cursor, journal.next_index, journal.pending) != (-1, 0, None):
                 raise ValueError("advanced journal")
     row = registry.inspect(output / "owner.sqlite", key[0])
-    if tuple(row[k] for k in ("trial", "cohort", "run", "world", "context", "attempted")) != (*key, 0):
+    if tuple(row[k] for k in ("trial", "cohort", "run", "world", "context", "attempted")) != (*key, attempted):
         raise ValueError("owner enrollment changed")
     save(folder / "metadata.json", metadata)
     return {label: sha(FILES[label].read_bytes()) for label in sorted(actual)}
+
+
+def prepare_world(scenario):
+    if WORLD.exists() or INPUT.exists():
+        raise ValueError("refusing to reuse a world or fixture input")
+    WORLD.parent.mkdir(exist_ok=True)
+    password = secrets.token_hex(24)
+    props = (f"server-ip=127.0.0.1\nonline-mode=false\nlevel-name={WORLD.name}\nlevel-seed={SEED}\n"
+             "level-type=minecraft:flat\nenable-rcon=true\nrcon.port=25575\n")
+    with (WORLD.parent / "server.properties").open("x") as f:
+        f.write(props + "rcon.password=" + password + "\n")
+    eula = WORLD.parent / "eula.txt"
+    if not eula.exists():
+        eula.write_text("eula=true\n")
+    INPUT.mkdir()
+    (INPUT / "manifest").write_bytes(scenario.manifest)
+    return props, password
+
+
+def prepare_plots(rcon):
+    rcon.require("gamerule randomTickSpeed 0", "0")
+    rcon.run("forceload add 0 0")
+    deadline = time.monotonic() + 30
+    while "test passed" not in rcon.run("execute if loaded 0 64 0").lower():
+        if time.monotonic() > deadline:
+            raise TimeoutError("fixture chunk did not load")
+        time.sleep(0.5)
+    rcon.run("fill 0 63 0 3 63 1 minecraft:farmland[moisture=7]")
+    rcon.run("fill 0 64 0 3 64 1 minecraft:wheat[age=7]")
+    plots(rcon)
 
 
 def run(slot, out):
@@ -164,19 +194,7 @@ def run(slot, out):
                   attempt=os.environ.get("GITHUB_RUN_ATTEMPT"), world=None, admission=None)
     save(out / "result.json", result)
     try:
-        if WORLD.exists() or INPUT.exists():
-            raise ValueError("refusing to reuse a world or fixture input")
-        WORLD.parent.mkdir(exist_ok=True)
-        password = secrets.token_hex(24)
-        props = (f"server-ip=127.0.0.1\nonline-mode=false\nlevel-name={WORLD.name}\nlevel-seed={SEED}\n"
-                 "level-type=minecraft:flat\nenable-rcon=true\nrcon.port=25575\n")
-        with (WORLD.parent / "server.properties").open("x") as f:
-            f.write(props + "rcon.password=" + password + "\n")
-        eula = WORLD.parent / "eula.txt"
-        if not eula.exists():
-            eula.write_text("eula=true\n")
-        INPUT.mkdir()
-        (INPUT / "manifest").write_bytes(scenario.manifest)
+        props, password = prepare_world(scenario)
         protocol = Path(__file__).read_bytes()
         resources = (cohort_hash, sha(CONFIG.read_bytes()), sha((commit + "\n" + props).encode()),
                      sha(b"CF07 publication only; no loot operation v1\n"), sha(protocol))
@@ -189,16 +207,7 @@ def run(slot, out):
             registry.record(out / "owner.sqlite", "enroll", *key)
             (INPUT / "binding").write_text("\n".join((world, *resources, key[-1], "")))
             shutil.copyfile(INPUT / "binding", out / "binding")
-            rcon.require("gamerule randomTickSpeed 0", "0")
-            rcon.run("forceload add 0 0")
-            deadline = time.monotonic() + 30
-            while "test passed" not in rcon.run("execute if loaded 0 64 0").lower():
-                if time.monotonic() > deadline:
-                    raise TimeoutError("fixture chunk did not load")
-                time.sleep(0.5)
-            rcon.run("fill 0 63 0 3 63 1 minecraft:farmland[moisture=7]")
-            rcon.run("fill 0 64 0 3 64 1 minecraft:wheat[age=7]")
-            plots(rcon)
+            prepare_plots(rcon)
             if stage:
                 native(rcon, "incomplete", "incomplete")
             rcon.require("save-all flush", "saved")

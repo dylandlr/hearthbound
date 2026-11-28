@@ -32,12 +32,14 @@ public final class HearthboundMod {
                     && event.level instanceof net.minecraft.server.level.ServerLevel level) {
                 dev.hearthbound.world.LivePerceptionReceipts.sample(level);
                 dev.hearthbound.world.CitizenWatchRegistry.sample(level);
+                dev.hearthbound.world.CropTickWitness.mark(level, "perception-watch");
             }
         }
         @SubscribeEvent
         public static void onCommands(RegisterCommandsEvent event) {
             CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
             dev.hearthbound.world.CropPublicationProbe.register(dispatcher);
+            dev.hearthbound.world.CropTickWitness.register(dispatcher);
             dispatcher.register(Commands.literal("hearthbound")
                     .then(Commands.literal("perception_watch")
                             .requires(source -> source.hasPermission(2))
