@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "ticket": "C14-01",
+  "related_tickets": [
+    "C00-03",
+    "C14-02"
+  ],
+  "started_at": "2026-11-28T20:08:23.540063+00:00",
+  "status": "passed",
+  "source_git_sha": "58877e5fc8bb486609de5dbbf07ac71d5038eeb9",
+  "working_tree_dirty_at_start": false,
+  "python_version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "java_version": {
+    "exit_code": 0,
+    "output": "openjdk version \"17.0.13\" 2024-10-15 LTS\nOpenJDK Runtime Environment Zulu17.54+21-CA (build 17.0.13+11-LTS)\nOpenJDK 64-Bit Server VM Zulu17.54+21-CA (build 17.0.13+11-LTS, mixed mode, sharing)"
+  },
+  "compiler": "/tmp/hearthbound-c14-jdk/bin/javac",
+  "compile_release": 17,
+  "source_sha256": {
+    "src/main/java/dev/hearthbound/experiment/CropFixtureContext.java": "b86b440ec820b2bff4b7c9017d2ba7160ab5cdd6861601f5cb4c11dcffb770ad",
+    "src/main/java/dev/hearthbound/experiment/EventScenarios.java": "0a98329f1c0e9074430b8b1f5a8f8affb6b2224f5d645b3709a11ddd131213a8",
+    "src/main/java/dev/hearthbound/experiment/EventScheduler.java": "9253fc9bc1af8929182f2c5642a314c4f7bfa57d82e05d2f1bbf18237ba6a7cf",
+    "src/test/java/dev/hearthbound/experiment/CropFixtureCli.java": "a7aef97f9b17351206a77bba6f618ac4b6b43bb7117311e530c05b0377815272",
+    "src/test/java/dev/hearthbound/experiment/EventScenariosCli.java": "a366e406182cd7ad57f29975da9650afbc92f9e0eae872c88d445c5804a9c6bc",
+    "src/test/java/dev/hearthbound/experiment/EventScenariosTest.java": "b898fabee5e7c65a4fe34ed015f97c57ffa465b77a083f58507cd3c95c5dc300",
+    "src/test/java/dev/hearthbound/experiment/EventSchedulerCli.java": "fcfb3b80697534d9413c1ff4e9c5894351e66f06fa65a8bbd087931275c4ab88",
+    "src/test/java/dev/hearthbound/experiment/EventSchedulerTest.java": "7f50dd7fae8c040ed87a1b921364a7a8a4a74a5334a3d02c3a52850ee05a71f7",
+    "scripts/event_scheduler.py": "5ae83cfe66332fbf569f6cb23dbc89ea515f15db1f74d31ece73f8a03e7fd201",
+    "scripts/event_scenarios.py": "759e92a663368887c0f7743c3b7902ce2838c3774e038ad7b2b048f7fc6653c0",
+    "scripts/test_event_scheduler.py": "317adf85d5504111147b788669c6c30b9583bbd239822da60eab6605f95146a5",
+    "scripts/test_event_scheduler_parity.py": "0b56f9264ec41aadd3d23fb94709d10a8b0d123612b69aa2c9f8fad22788da17",
+    "scripts/test_event_scheduler_scenarios.py": "247332104316926f1e65dbe1cefc891a3a0075ad306de0830144c5f48a629cb1",
+    "scripts/test_event_scheduler_crop_context.py": "1685b71c3499fca7d9ca5d5d36710c979673041203519828c30652de5f93b8fa",
+    "scripts/crop_fixture_registry.py": "40b42b15599e0031bf3b75923a611bbfa9b629fa191f3663f425b76ca19d56df",
+    "scripts/test_event_scheduler_crop_registry.py": "f074f0570c2107b0c9fe31acc336f17397bda139634f9ba5a7f2e0da63f6b94b",
+    "scripts/test-event-scheduler-contracts.py": "1e25aafcd1f6a98cb59ee7e1f4c672132111a78da982178dfa215a4caf18d4e5",
+    "docs/C14_EVENT_SCHEDULER_CONTRACT.md": "c54c5a36f3837318119577428e0423a34b3e8c2343dc558d46a7f46838d02180",
+    "docs/C14_SEEDED_SCENARIO_CONTRACT.md": "78ce751b7a35ed885335187a0a1c5bd1de49ac1f37eef35c4ec539a449944734",
+    "docs/C14_CROP_FIXTURE_CONTEXT.md": "338aae51ecd9e28b3d93c7ab16e376db08f990ae87fcedd6643f031605bac313",
+    "docs/C00_03_CROP_RECOVERY.md": "904de6a466292b21b2fbe12af34307ba52940d3b8e129c019db3cab25a746bee"
+  },
+  "fixture_sha256": {
+    "tests/fixtures/event_scheduler/boundary.tsv": "85c78d0a538be648e983f1265047eae77fe771158fa70b8bd5656ccb4f106dd9",
+    "tests/fixtures/event_scheduler/compound.tsv": "a99aa3ddd26e865cc6f3fad285be268cb29306067b23cc9bbe5a1abbc397e1f4",
+    "tests/fixtures/event_scheduler/empty.tsv": "2f3f1d0c06d31bcbb4d49ea13e26a3b765998a32e436b638cb29c830c7c61257",
+    "tests/fixtures/event_scenarios/README.md": "7788e7df0b41464fd7cdd464cdf54486e4015296dbccb2f27a46ccf2581fd6e8",
+    "tests/fixtures/event_scenarios/basic.config": "00579fa97894a6759e7115109213e82bf0b4f3065105a4a0679337b3b53b9a78",
+    "tests/fixtures/event_scenarios/golden-index.tsv": "8293df964d4bc53bbbdab95afd3956defb7d99568d2d5b58fc75c0a9c113548d",
+    "tests/fixtures/event_scenarios/latent-choices.tsv": "a57f04b9af1846c64bd6e897f1a51d9bbc968202ad5899390d2e53c92494330c",
+    "tests/fixtures/event_scenarios/seed-0-no_event.manifest": "36d1ee1502a8c91ba292f0f6a8058134883a6428fbeadce5fa8af56456f1a51e",
+    "tests/fixtures/event_scenarios/seed-0-sham.manifest": "7a3ff9b57e628ddeb3f720c132414b687b9af325389d2f6779ddd2da98302397",
+    "tests/fixtures/event_scenarios/seed-0-treatment.manifest": "35b0f533fb408233d5da30ab34f356f896958515e550118c8e42c48a68c4d7f3",
+    "tests/fixtures/event_scenarios/seed-7-no_event.manifest": "be65c366aacfffe27e9135a302a7e5ebba7976ff3de0d1f0059315498881280c",
+    "tests/fixtures/event_scenarios/seed-7-sham.manifest": "284f2e723fac21d20241c06d60a2c42aa3c165a444071b37d1ff4ac95fc9fc47",
+    "tests/fixtures/event_scenarios/seed-7-treatment.manifest": "f54199d6276fd636d891221b6845177fd2028f2940dbf319a30fced2cf82a48a",
+    "tests/fixtures/event_scenarios/seed-9223372036854775807-no_event.manifest": "6086dd9bcff07c78b1ec4a8b05c38d08fb47b5d4aa4596583ab891836563d576",
+    "tests/fixtures/event_scenarios/seed-9223372036854775807-sham.manifest": "22bf346a24d7836f5f1778dcfd9be5c7176cb537df519b69092fac7f5a0bdb7b",
+    "tests/fixtures/event_scenarios/seed-9223372036854775807-treatment.manifest": "bdbe20992ac89277ad1fc8fb10d1989dbb174495a9b4aecd6030cfd66df6c778",
+    "tests/fixtures/crop_context/eight-plots.config": "5eec10ee15874c9488244a4d8acc461359c1ed6b5b1a893ffa909b6067703bd0",
+    "tests/fixtures/crop_context/expected.tsv": "58630ac9f72580e36554222d8fc80b9001c696597cbd0ced3d2d286b414c5e7f"
+  },
+  "forge_executed": false,
+  "native_physical_effects_tested": false,
+  "learned_adaptation_tested": false,
+  "native_scope_enforcement_tested": false,
+  "native_sham_state_preservation_tested": false,
+  "stages": [
+    {
+      "name": "compile_java17",
+      "status": "passed",
+      "exit_code": 0,
+      "command": [
+        "/tmp/hearthbound-c14-jdk/bin/javac",
+        "--release",
+        "17",
+        "-encoding",
+        "UTF-8",
+        "-d",
+        "/tmp/hearthbound-events-sua68zb4",
+        "/workspace/scratch/859d28afeba1/hearthbound/src/main/java/dev/hearthbound/experiment/CropFixtureContext.java",
+        "/workspace/scratch/859d28afeba1/hearthbound/src/main/java/dev/hearthbound/experiment/EventScenarios.java",
+        "/workspace/scratch/859d28afeba1/hearthbound/src/main/java/dev/hearthbound/experiment/EventScheduler.java",
+        "/workspace/scratch/859d28afeba1/hearthbound/src/test/java/dev/hearthbound/experiment/CropFixtureCli.java",
+        "/workspace/scratch/859d28afeba1/hearthbound/src/test/java/dev/hearthbound/experiment/EventScenariosCli.java",
+        "/workspace/scratch/859d28afeba1/hearthbound/src/test/java/dev/hearthbound/experiment/EventScenariosTest.java",
+        "/workspace/scratch/859d28afeba1/hearthbound/src/test/java/dev/hearthbound/experiment/EventSchedulerCli.java",
+        "/workspace/scratch/859d28afeba1/hearthbound/src/test/java/dev/hearthbound/experiment/EventSchedulerTest.java"
+      ],
+      "started_at": "2026-11-28T20:08:23.602056+00:00",
+      "finished_at": "2026-11-28T20:08:25.503072+00:00",
+      "duration_seconds": 1.900779,
+      "log_file": "01-compile_java17.log"
+    },
+    {
+      "name": "java_contracts",
+      "status": "passed",
+      "exit_code": 0,
+      "command": [
+        "/tmp/hearthbound-c14-jdk/bin/java",
+        "-ea",
+        "-cp",
+        "/tmp/hearthbound-events-sua68zb4",
+        "dev.hearthbound.experiment.EventSchedulerTest"
+      ],
+      "started_at": "2026-11-28T20:08:25.503720+00:00",
+      "finished_at": "2026-11-28T20:08:25.753891+00:00",
+      "duration_seconds": 0.24938,
+      "log_file": "02-java_contracts.log"
+    },
+    {
+      "name": "java_scenario_contracts",
+      "status": "passed",
+      "exit_code": 0,
+      "command": [
+        "/tmp/hearthbound-c14-jdk/bin/java",
+        "-ea",
+        "-cp",
+        "/tmp/hearthbound-events-sua68zb4",
+        "dev.hearthbound.experiment.EventScenariosTest"
+      ],
+      "started_at": "2026-11-28T20:08:25.755592+00:00",
+      "finished_at": "2026-11-28T20:08:26.222512+00:00",
+      "duration_seconds": 0.46625,
+      "log_file": "03-java_scenario_contracts.log"
+    },
+    {
+      "name": "python_and_cross_language_contracts",
+      "status": "passed",
+      "exit_code": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_event_scheduler*.py",
+        "-v"
+      ],
+      "started_at": "2026-11-28T20:08:26.223449+00:00",
+      "finished_at": "2026-11-28T20:08:49.081930+00:00",
+      "duration_seconds": 22.857757,
+      "log_file": "04-python_and_cross_language_contracts.log"
+    }
+  ],
+  "finished_at": "2026-11-28T20:08:49.086078+00:00",
+  "source_changed_during_run": false
+}

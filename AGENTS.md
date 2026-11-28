@@ -1,5 +1,11 @@
 # Hearthbound development principles
 
+## Continue the approved plan
+
+On every continuation, open the [Civilization-100 feature index on the tracking branch](https://github.com/dylandlr/hearthbound/blob/docs/civilization100-ticket-index/docs/CIVILIZATION100_FEATURE_INDEX.md), the latest handoff, the active GitHub issue and its dependency issues. Check the current draft PR head and its evidence against the handoff. Resume the first unfinished phase of that ticket or its documented blocking dependency. Preserve ticket IDs, acceptance criteria, phase order, and all failed or unrun gates.
+
+Record the ticket ID, phase, source revision, verification result and next unresolved gate in the handoff. Keep parallel QA and milestone trackers visible. Change the active workstream only when the user redirects it or the approved dependency order requires it. If the records leave the intended ticket ambiguous, surface the discrepancy before starting unrelated work.
+
 ## Primary research references
 
 For multiagent architecture, collaboration, competition, and evaluation work, consult these primary references together:

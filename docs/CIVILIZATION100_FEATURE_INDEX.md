@@ -55,6 +55,14 @@ not claim that a native GitHub milestone object was created or that specializati
 | C14 | Experimental disruptions and events | 15 |
 | C15 | Validation and release | 9 |
 
+## Active handoff — 28 November 2026
+
+Resume **C00-03 / [#230](https://github.com/dylandlr/hearthbound/issues/230)**, the native context and recovery dependency of **C14-02 / [#323](https://github.com/dylandlr/hearthbound/issues/323)**. [Draft #355](https://github.com/dylandlr/hearthbound/pull/355) extends #352. The [recovery contract at the implementation head](https://github.com/dylandlr/hearthbound/blob/58877e5fc8bb486609de5dbbf07ac71d5038eeb9/docs/C00_03_CROP_RECOVERY.md) defines publication, cold reopen, tick order and witness retention. The external registry is implemented. A clean local run at that published revision passed 20 Java delivery groups, 11 Java scenario groups and 68 Python/cross-language tests on JDK 17. The native publisher, physical witnesses and six-world harvest remain open.
+
+The next action is the **effects-disabled Forge publication and cold-reopen fixture (CF-07)**. Inject stops at the INCOMPLETE, sidecar, initial-journal and READY boundaries. Retain the predeclared slot and verify the reopened world UUID, marker, sidecar, pristine journal and external attempt history. Review native timing and witness durability before enabling crop mutation. The 4/8/8 wheat yields remain expectations for each of two seeds. Baseline #227 and the original C03 learning dependency remain open. QA #348, #353 and #354 run in parallel. #346 remains the specialization milestone.
+
+[Source-pinned local contract run](evidence/civilization100/c00-03-crop-recovery/manifest.json) · [Standing continuation rule](../AGENTS.md#continue-the-approved-plan).
+
 ## Current engineering work
 
 - [C14-01 / #233](https://github.com/dylandlr/hearthbound/issues/233): the durable delivery core is
