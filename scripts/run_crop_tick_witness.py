@@ -49,13 +49,13 @@ def persist(path, payload):
         os.close(directory)
 
 
-def run(slot, out):
+def run(slot, out, cases=CASES, sham_trial=None):
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     check(commit == os.environ["HEARTHBOUND_EXPECTED_COMMIT"] and slot == os.environ["HEARTHBOUND_TICK_SLOT"],
           "workflow and checkout disagree")
-    scenarios = {k: Scenario(Config.from_bytes(CONFIG.read_bytes()), SEED, "no_event", k) for k in CASES}
+    scenarios = {k: Scenario(Config.from_bytes(CONFIG.read_bytes()), SEED, "sham" if sham_trial else "no_event", k) for k in cases}
     s = scenarios[slot]
-    plan = dict(protocol="crop-tick-witness-v1", source=commit, seed=SEED, slots=CASES,
+    plan = dict(protocol="crop-sham-v1" if sham_trial else "crop-tick-witness-v1", source=commit, seed=SEED, slots=cases,
                 manifests={k: v.manifest_digest for k, v in scenarios.items()})
     save(out / "cohort.json", plan)
     manifests = out / "manifests"
@@ -71,7 +71,7 @@ def run(slot, out):
     try:
         props, password = prepare_world(s)
         resources = (cohort, sha(CONFIG.read_bytes()), sha((commit + "\n" + props).encode()),
-                     sha(b"no-event witness, no harvesting v1\n"), sha(Path(__file__).read_bytes()))
+                     sha(b"no-event witness, no harvesting v1\n"), sha((ROOT / "scripts/run_crop_sham.py").read_bytes() if sham_trial else Path(__file__).read_bytes()))
         with server(out, "setup", "setup", password) as (boot, r):
             world = native(r, "identity", r"identity ([0-9a-f-]{36})")[1]
             canonical, _ = oracle(s, world, resources)
@@ -96,6 +96,9 @@ def run(slot, out):
             r.require("save-all flush", "saved")
             boot.end(r)
         original = stopped(out, "ready", 4, s, key, canonical)
+        if sham_trial:
+            result.update(sham_trial(out, password, s, key))
+            return
         copies = out / "receiver"
         copies.mkdir()
         with server(out, "observe", "inspect", password) as (boot, r):

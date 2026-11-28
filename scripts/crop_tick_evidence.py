@@ -16,7 +16,7 @@ CASES = {
 }
 
 
-def verify(raw, index, previous, slot, world, run, context):
+def verify(raw, index, previous, slot, world, run, context, transition=None):
     def unique(pairs):
         obj = dict(pairs)
         if len(obj) != len(pairs):
@@ -30,6 +30,8 @@ def verify(raw, index, previous, slot, world, run, context):
     expected = dict(version=1, slot=slot, world=world, dimension="minecraft:overworld", run=run,
                     context=context, tick=TICKS[index // 2], phase=("before", "after")[index % 2],
                     sequence=index, previous=previous, plots=fixture, items=[], chest=["0,minecraft:stone,3"])
+    if transition is not None:
+        expected["transition"] = transition
     order = row.pop("order", None)
     allowed = ("highest",) if index % 2 == 0 else (
         "highest,communication,perception-watch,lowest", "highest,perception-watch,communication,lowest")

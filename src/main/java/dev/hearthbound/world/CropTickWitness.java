@@ -1,5 +1,7 @@
 package dev.hearthbound.world;
 
+import dev.hearthbound.experiment.EventScheduler;
+import java.io.IOException;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.mojang.brigadier.CommandDispatcher;
@@ -35,7 +37,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = "hearthbound")
 public final class CropTickWitness {
     private static final long[] TICKS = {1199, 1200, 1201, 1240, 1241, 1260, 1261};
-    private static final Set<String> CASES = Set.of("nominal", "miss-start", "miss-end", "backward", "duplicate", "receiver-failure", "lost-ack", "late-arm");
+    private static final Set<String> CASES = Set.of("nominal", "miss-start", "miss-end", "backward", "duplicate", "receiver-failure", "lost-ack", "late-arm", "sham-nominal", "sham-start-capture", "sham-start-receipt", "sham-start-ack", "sham-end-capture", "sham-end-receipt", "sham-end-ack");
     private static final String SLOT = System.getenv("HEARTHBOUND_TICK_SLOT");
     private static CropTickWitness trial;
 
@@ -46,6 +48,8 @@ public final class CropTickWitness {
     private int boundary, received;
     private String state = "RUNNING";
     private boolean open;
+    private EventScheduler scheduler;
+    private EventScheduler.Intent transition;
 
     private CropTickWitness(ServerLevel level, String run, String context) {
         this.level = level;
@@ -67,8 +71,10 @@ public final class CropTickWitness {
             try {
                 var binding = CropPublicationProbe.inspectTickSlot(level, path, SLOT);
                 trial = new CropTickWitness(level, binding.runId(), binding.digest());
+                if (SLOT.startsWith("sham-") && trial.state.equals("RUNNING"))
+                    trial.scheduler = CropPublicationProbe.openSham(path, HearthboundWorldIdentity.peek(level));
                 return reply(source, trial.state + " " + level.getGameTime());
-            } catch (Exception e) { return reply(source, "REFUSED " + e); }
+            } catch (Exception e) { if (trial != null) trial.state = "HELD"; return reply(source, "REFUSED " + e); }
         }));
         root.then(Commands.literal("status").executes(c -> reply(c.getSource(), trial == null ? "IDLE"
                 : trial.state + " " + trial.records.size() + " " + trial.received + " " + trial.observed)));
@@ -81,6 +87,16 @@ public final class CropTickWitness {
             if (trial == null || !trial.active() || trial.received >= trial.hashes.size()
                     || !trial.hashes.get(trial.received).equals(StringArgumentType.getString(c,"digest")))
                 return reply(c.getSource(), "REFUSED");
+            if (trial.scheduler != null && (trial.received == 3 || trial.received == 7)) {
+                try {
+                    var pending = trial.scheduler.pending();
+                    long tick = TICKS[trial.received / 2];
+                    if (pending == null || !pending.executable() || pending.transition().tick() != tick)
+                        throw new IOException("foreign pending transition");
+                    trial.scheduler.acknowledge(pending.transition().transitionId(), EventScheduler.Outcome.APPLIED,
+                            trial.hashes.get(trial.received), tick);
+                } catch (IOException | RuntimeException e) { trial.state = "HELD"; return reply(c.getSource(), "HELD"); }
+            }
             trial.received++;
             if (trial.boundary == TICKS.length && trial.received == 2 * TICKS.length) trial.state = "COMPLETE";
             return reply(c.getSource(), "ACK " + trial.received);
@@ -100,7 +116,12 @@ public final class CropTickWitness {
 
     private boolean active() { return state.equals("RUNNING") || state.equals("AWAITING_ACK"); }
 
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event) { trial = null; }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event) {
+        try {
+            if (trial != null && trial.scheduler != null) trial.scheduler.close();
+        } catch (IOException e) { throw new IllegalStateException(e); }
+        finally { trial = null; }
+    }
 
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void before(TickEvent.LevelTickEvent event) {
@@ -119,6 +140,14 @@ public final class CropTickWitness {
         if (now > TICKS[boundary]) { state = "MISSED"; observed = now; return; }
         observed = now;
         if (now != TICKS[boundary]) return;
+        transition = null;
+        if (scheduler != null && (now == 1200 || now == 1240)) {
+            try {
+                transition = scheduler.poll(now);
+                if (transition == null || !transition.executable() || transition.transition().severity() != 0)
+                    throw new IOException("unexpected sham transition");
+            } catch (IOException | RuntimeException e) { state = "HELD"; return; }
+        }
         order.clear();
         order.add("highest");
         open = true;
@@ -151,6 +180,7 @@ public final class CropTickWitness {
             row.addProperty("tick",level.getGameTime()); row.addProperty("phase",phase);
             row.addProperty("sequence",records.size());
             row.addProperty("previous",hashes.isEmpty() ? "genesis" : hashes.get(hashes.size()-1));
+            if (transition != null) row.addProperty("transition", transition.transition().transitionId());
             row.addProperty("order",String.join(",",order));
             for (int x : new int[]{-3,6}) for (int z : new int[]{-3,4})
                 if (!level.hasChunkAt(new BlockPos(x,64,z))) throw new IllegalStateException("unloaded guard");

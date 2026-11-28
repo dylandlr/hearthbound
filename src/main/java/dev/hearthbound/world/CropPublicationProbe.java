@@ -84,12 +84,19 @@ public final class CropPublicationProbe {
         }
     }
 
+    static dev.hearthbound.experiment.EventScheduler openSham(Path root, UUID world) throws IOException {
+        var scenario = EventScenarios.fromManifest(read(root.getParent().resolve("cf07-input/manifest"),
+                EventScenarios.MAX_MANIFEST_BYTES));
+        if (scenario.mode() != EventScenarios.Mode.SHAM) throw new IOException("expected sham");
+        return scenario.openScheduler(root.resolve("cf07-journal"), world.toString());
+    }
+
     static CropFixtureContext.Marker inspectTickSlot(ServerLevel level, Path root, String slot) throws IOException {
         if (!"READY".equals(apply(level, root, "inspect"))) throw new IOException("fixture not ready");
         var scenario = EventScenarios.fromManifest(read(root.getParent().resolve("cf07-input/manifest"),
                 EventScenarios.MAX_MANIFEST_BYTES));
-        if (!scenario.trialId().equals(slot) || scenario.mode() != EventScenarios.Mode.NO_EVENT)
-            throw new IOException("expected enrolled no-event timing slot");
+        if (!scenario.trialId().equals(slot) || scenario.mode() != (slot.startsWith("sham-") ? EventScenarios.Mode.SHAM : EventScenarios.Mode.NO_EVENT))
+            throw new IOException("unexpected timing scenario");
         MarkerData marker = level.getDataStorage().get(MarkerData::load, MARKER);
         return new CropFixtureContext.Marker(UUID.fromString(marker.world), marker.run, marker.digest, true);
     }
