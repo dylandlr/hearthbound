@@ -9,6 +9,7 @@ import dev.hearthbound.civilization.NeedServiceKernel.Scope;
 import dev.hearthbound.civilization.VillageWorkPolicy;
 import dev.hearthbound.civilization.VillageWorkPolicy.Kind;
 import dev.hearthbound.civilization.VillageWorkPolicy.Offer;
+import java.nio.file.Files;
 import java.util.*;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -23,7 +24,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.AABB;
 
 /** Renewable food economy: private observations -> contextual choice -> native skill.
  * All citizens have every capability. No role quotas or shared actor stock board.
@@ -98,6 +102,45 @@ public final class VillageEconomyRuntime {
     }
     static Data data(ServerLevel level){Data d=level.getDataStorage().computeIfAbsent(Data::load,Data::new,STORE);UUID world=HearthboundWorldIdentity.get(level);
         if(d.world==null)d.world=world;else if(!d.world.equals(world))d.failure="FOREIGN_WORLD";return d;}
+    /** The dedicated crop fixture requires exclusive use and zero participating citizens. */
+    static String inspectCropFixture(ServerLevel level, AABB guard) {
+        if (level.dimension() != Level.OVERWORLD) return "CUSTODY_CONTEXT";
+        Data existing = level.getDataStorage().get(Data::load, STORE);
+        if (existing == null) {
+            // SavedData.get can also return null for a file that could not be decoded.
+            var file = level.getServer().getWorldPath(LevelResource.ROOT).resolve("data/" + STORE + ".dat");
+            if (!Files.notExists(file)) return "CUSTODY_UNREADABLE";
+        } else {
+            if (existing.world == null || !existing.world.equals(HearthboundWorldIdentity.peek(level))
+                    || !existing.failure.isEmpty()) return "CUSTODY_UNRESOLVED";
+            if (!existing.leases.isEmpty()) return "CUSTODY_LEASE";
+            for (UUID id : existing.citizens) {
+                if (!(level.getEntity(id) instanceof Villager citizen) || !citizen.isAlive())
+                    return "CUSTODY_UNRESOLVED";
+                if (hasWorkOrCargo(citizen)) return "CUSTODY_WORK";
+            }
+            if (existing.enabled || existing.draining) return "CUSTODY_RUNNING";
+            if (!existing.citizens.isEmpty()) return "CUSTODY_VILLAGER";
+            for (District district : existing.districts) {
+                for (long crop : district.crops()) {
+                    if (guard.contains(BlockPos.of(crop).getCenter())) return "CUSTODY_DISTRICT";
+                }
+            }
+        }
+        // Count physical villagers even if their saved economy registration is absent.
+        var present = level.getEntitiesOfClass(Villager.class, guard);
+        if (present.stream().anyMatch(VillageEconomyRuntime::hasWorkOrCargo)) return "CUSTODY_WORK";
+        return present.isEmpty() ? "ADMITTED" : "CUSTODY_VILLAGER";
+    }
+
+    private static boolean hasWorkOrCargo(Villager citizen) {
+        var state = memory(citizen);
+        String phase = state.getString("phase");
+        return state.getBoolean("active") || (!phase.isEmpty() && !phase.equals("IDLE"))
+                || state.contains("cargo") || state.contains(ServiceProductionBridge.CARGO)
+                || SableHauling.active(citizen);
+    }
+
     static Scope scope(Data d,ServerLevel level){return new Scope(d.world,level.dimension().location().toString());}
     static CompoundTag memory(Villager v){return v.getPersistentData().getCompound(KEY);}
     public static boolean controls(Villager v){return v.getPersistentData().getCompound(KEY).getBoolean("enrolled");}

@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        slot: [nominal, miss-start, miss-end, duplicate, backward, late-arm, receiver-failure, lost-ack]
+        slot: [nominal, border-hold, miss-start, miss-end, duplicate, backward, late-arm, receiver-failure, lost-ack]
     env:
       HEARTHBOUND_EXPECTED_COMMIT: ${{ github.sha }}
       HEARTHBOUND_TICK_SLOT: ${{ matrix.slot }}

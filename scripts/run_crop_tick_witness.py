@@ -104,6 +104,11 @@ def run(slot, out, cases=CASES, sham_trial=None):
         with server(out, "observe", "inspect", password) as (boot, r):
             native(r, "inspect", "READY")
             vanilla(r)
+            if slot == "border-hold":
+                native(r, "preflight", "ADMITTED")
+                r.run("worldborder center 0 0")
+                r.run("worldborder set 4")
+                native(r, "preflight", "BOUNDS")
             if slot == "late-arm":
                 deadline = time.monotonic() + 100
                 while int(re.search(r"(\d+)\D*$", r.run("time query gametime"))[1]) <= 1000:
@@ -147,6 +152,8 @@ def run(slot, out, cases=CASES, sham_trial=None):
             final, nf, nacks, last = probe(r, "status").split()
             check((final, int(nf), int(nacks), len(list(copies.iterdir()))) ==
                   (want, captured, acknowledged, stored), "unexpected terminal evidence")
+            if slot == "border-hold":
+                check(int(last) == 1200, "no-event admission checked on wrong tick")
             if slot.startswith("miss-"):
                 check(int(last) == (1201 if slot == "miss-start" else 1241), "miss reported on wrong tick")
             check(probe(r, "arm") == "REFUSED", "second arm accepted")

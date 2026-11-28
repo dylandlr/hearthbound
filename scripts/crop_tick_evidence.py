@@ -6,6 +6,7 @@ TICKS = (1199, 1200, 1201, 1240, 1241, 1260, 1261)
 # Native outcome, number captured, durably stored, acknowledged.
 CASES = {
     "nominal": ("COMPLETE", 14, 14, 14),
+    "border-hold": ("PREFLIGHT_HELD", 2, 2, 0),
     "miss-start": ("MISSED", 2, 2, 0),
     "miss-end": ("MISSED", 6, 6, 0),
     "duplicate": ("DUPLICATE", 3, 3, 0),

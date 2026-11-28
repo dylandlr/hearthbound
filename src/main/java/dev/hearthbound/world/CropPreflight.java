@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmBlock;
+import net.minecraft.world.phys.AABB;
 
 /** Read-only physical admission for a validated, bounded crop fixture context. */
 final class CropPreflight {
@@ -39,6 +40,8 @@ final class CropPreflight {
             if (!crop.is(Blocks.WHEAT) || crop.getValue(CropBlock.AGE) != 7
                     || level.getBlockEntity(pos) != null) return "CROP" + location;
         }
-        return "ADMITTED";
+        var guard = new AABB(lo.getX(), lo.getY(), lo.getZ(),
+                hi.getX() + 1.0, hi.getY() + 1.0, hi.getZ() + 1.0);
+        return VillageEconomyRuntime.inspectCropFixture(level, guard);
     }
 }

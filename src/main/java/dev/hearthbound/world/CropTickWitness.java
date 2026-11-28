@@ -1,5 +1,6 @@
 package dev.hearthbound.world;
 
+import dev.hearthbound.experiment.EventScenarios;
 import dev.hearthbound.experiment.EventScheduler;
 import java.io.IOException;
 import com.google.gson.JsonArray;
@@ -37,7 +38,12 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = "hearthbound")
 public final class CropTickWitness {
     private static final long[] TICKS = {1199, 1200, 1201, 1240, 1241, 1260, 1261};
-    private static final Set<String> CASES = Set.of("nominal", "miss-start", "miss-end", "backward", "duplicate", "receiver-failure", "lost-ack", "late-arm", "sham-nominal", "sham-preflight", "sham-start-capture", "sham-start-receipt", "sham-start-ack", "sham-end-capture", "sham-end-receipt", "sham-end-ack");
+    private static final Set<String> CASES = Set.of(
+            "nominal", "miss-start", "miss-end", "backward", "duplicate", "receiver-failure",
+            "lost-ack", "late-arm", "border-hold", "sham-nominal", "sham-preflight",
+            "sham-start-capture", "sham-start-receipt", "sham-start-ack", "sham-end-capture",
+            "sham-end-receipt", "sham-end-ack", "sham-unloaded", "sham-guard-edge",
+            "sham-build-height", "sham-world-limit", "sham-packed", "sham-custody-farm");
     private static final String SLOT = System.getenv("HEARTHBOUND_TICK_SLOT");
     private static CropTickWitness trial;
 
@@ -48,7 +54,7 @@ public final class CropTickWitness {
     private int boundary, received;
     private String state = "RUNNING";
     private boolean open;
-    private dev.hearthbound.experiment.EventScenarios.Choice cropChoice;
+    private EventScenarios.Choice cropChoice;
     private EventScheduler scheduler;
     private EventScheduler.Intent transition;
 
@@ -72,8 +78,8 @@ public final class CropTickWitness {
             try {
                 var binding = CropPublicationProbe.inspectTickSlot(level, path, SLOT);
                 trial = new CropTickWitness(level, binding.runId(), binding.digest());
-                if (SLOT.startsWith("sham-") && trial.state.equals("RUNNING")) {
-                    trial.cropChoice = binding.scenario().choices().get(0);
+                trial.cropChoice = binding.scenario().choices().get(0);
+                if (binding.scenario().mode() == EventScenarios.Mode.SHAM && trial.state.equals("RUNNING")) {
                     trial.scheduler = binding.scenario().openScheduler(path.resolve("cf07-journal"), trial.world);
                 }
                 return reply(source, trial.state + " " + level.getGameTime());
@@ -144,15 +150,17 @@ public final class CropTickWitness {
         observed = now;
         if (now != TICKS[boundary]) return;
         transition = null;
-        if (scheduler != null && (now == 1200 || now == 1240)) {
+        if (now == 1200 || now == 1240) {
             try {
                 if (now == 1200 && !CropPreflight.inspect(level, cropChoice).equals("ADMITTED")) {
                     state = "PREFLIGHT_HELD";
                     return;
                 }
-                transition = scheduler.poll(now);
-                if (transition == null || !transition.executable() || transition.transition().severity() != 0)
-                    throw new IOException("unexpected sham transition");
+                if (scheduler != null) {
+                    transition = scheduler.poll(now);
+                    if (transition == null || !transition.executable() || transition.transition().severity() != 0)
+                        throw new IOException("unexpected sham transition");
+                }
             } catch (IOException | RuntimeException e) { state = "HELD"; return; }
         }
         order.clear();
