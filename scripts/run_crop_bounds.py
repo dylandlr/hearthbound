@@ -14,7 +14,7 @@ from run_crop_tick_witness import check, probe, run, vanilla
 OFFSETS = {
     "sham-unloaded": (3_200_008, 0, 3_200_008),
     "sham-guard-edge": (320_042, 0, 320_008),
-    "sham-build-height": (0, 253, 0),   # crops at 317, upper guard at 321
+    "sham-build-height": (0, 252, 0),   # max scope Y 319; only the guard reaches 320
     "sham-world-limit": (30_000_008, 0, 0),
     "sham-packed": (1 << 26, 0, 0),
 }
@@ -82,6 +82,11 @@ def trial(out, password, scenario, key):
         native(r, "inspect", "READY")
         vanilla(r)
         if slot == "sham-guard-edge":
+            # Wait for the restored anchor ticket before inspecting border plots.
+            deadline = time.monotonic() + 30
+            while "test passed" not in r.run("execute if loaded 320000 64 320008").lower():
+                check(time.monotonic() < deadline, "restored anchor did not load")
+                time.sleep(.25)
             edge_plots(r, scenario)
         if cut:
             r.require(f"execute unless loaded {cut[0]} 64 {cut[1]}", "test passed")
