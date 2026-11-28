@@ -104,6 +104,7 @@ def trial(out, password, scenario, key):
             check(time.monotonic() < deadline, "missing scheduled rejection")
             time.sleep(.5)
         check((state, captured, acked, tick) == ("PREFLIGHT_HELD","2","0","1200"), "unexpected tick result")
+        check(probe(r, "rejection") == expected, "scheduled rejection differs from preflight")
         check(r.run("forceload query").strip() == forced, "forced tickets changed")
         if cut:
             r.require(f"execute unless loaded {cut[0]} 64 {cut[1]}", "test passed")

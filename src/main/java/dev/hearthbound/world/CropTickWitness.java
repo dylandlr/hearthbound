@@ -53,6 +53,7 @@ public final class CropTickWitness {
     private long observed = -1;
     private int boundary, received;
     private String state = "RUNNING";
+    private String rejection;
     private boolean open;
     private EventScenarios.Choice cropChoice;
     private EventScheduler scheduler;
@@ -87,6 +88,8 @@ public final class CropTickWitness {
         }));
         root.then(Commands.literal("status").executes(c -> reply(c.getSource(), trial == null ? "IDLE"
                 : trial.state + " " + trial.records.size() + " " + trial.received + " " + trial.observed)));
+        root.then(Commands.literal("rejection").executes(c -> reply(c.getSource(),
+                trial != null && trial.rejection != null ? trial.rejection : "ABSENT")));
         root.then(Commands.literal("record").then(Commands.argument("index", IntegerArgumentType.integer(0,13))
                 .executes(c -> {
                     int i = IntegerArgumentType.getInteger(c, "index");
@@ -152,9 +155,13 @@ public final class CropTickWitness {
         transition = null;
         if (now == 1200 || now == 1240) {
             try {
-                if (now == 1200 && !CropPreflight.inspect(level, cropChoice).equals("ADMITTED")) {
-                    state = "PREFLIGHT_HELD";
-                    return;
+                if (now == 1200) {
+                    String result = CropPreflight.inspect(level, cropChoice);
+                    if (!result.equals("ADMITTED")) {
+                        rejection = result;
+                        state = "PREFLIGHT_HELD";
+                        return;
+                    }
                 }
                 if (scheduler != null) {
                     transition = scheduler.poll(now);

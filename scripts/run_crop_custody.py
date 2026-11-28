@@ -125,6 +125,7 @@ def exercise_farm(out, password):
             check(time.monotonic() < deadline, "START deadline")
             time.sleep(.25)
         check(state == "PREFLIGHT_HELD 2 0 1200", "custody did not hold START: "+state)
+        check(probe(r, "rejection") == "CUSTODY_LEASE", "START held for a different reason")
         check(snapshot(r, "HELD", 1) == stages[-1]["after"], "START changed owned state")
         vanilla(r)
         r.require("save-all flush", "saved")

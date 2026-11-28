@@ -160,6 +160,7 @@ def run(slot, out, cases=CASES, sham_trial=None, *, configs=None, protocol=None,
             check((final, int(nf), int(nacks), len(list(copies.iterdir()))) ==
                   (want, captured, acknowledged, stored), "unexpected terminal evidence")
             if slot == "border-hold":
+                check(probe(r, "rejection") == "BOUNDS", "wrong no-event refusal")
                 check(int(last) == 1200, "no-event admission checked on wrong tick")
             if slot.startswith("miss-"):
                 check(int(last) == (1201 if slot == "miss-start" else 1241), "miss reported on wrong tick")
