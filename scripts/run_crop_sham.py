@@ -1,4 +1,6 @@
 """Native sham scheduler START/END and cold reconciliation, one fresh world per slot."""
+from dataclasses import replace
+from hashlib import sha256
 import argparse
 from pathlib import Path
 import shutil
@@ -18,7 +20,8 @@ def trial(out, password, scenario, key):
     receiver.mkdir()
     cut = slot.split("-")[-1]
     boundary = 3 if slot.startswith("sham-start") else 7
-    timeline = {t.tick:t for t in scenario.schedule.timeline}
+    timeline = {t.tick: replace(t, transition_id=f"{world}:{run_id}:{t.transition_id}")
+                for t in scenario.schedule.timeline}
     index = 0
     previous = "genesis"
     with server(out, "observe", "inspect", password) as (boot, r):
@@ -70,9 +73,8 @@ def trial(out, password, scenario, key):
         else:
             check(owner.pending is None,"unexpected pending transition")
         for receipt in owner.receipts:
-            tr=scenario.schedule.timeline[receipt.index]
+            tr=timeline[scenario.schedule.timeline[receipt.index].tick]
             idx=3 if tr.phase=="start" else 7
-            from hashlib import sha256
             check(receipt.transition_id==tr.transition_id and receipt.effect_tick==tr.tick
                   and receipt.evidence_id==sha256((receiver/f"{idx:02}.json").read_bytes()).hexdigest(),"foreign receipt")
         settled=len(owner.receipts)
