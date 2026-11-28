@@ -49,13 +49,18 @@ def persist(path, payload):
         os.close(directory)
 
 
-def run(slot, out, cases=CASES, sham_trial=None):
+def run(slot, out, cases=CASES, sham_trial=None, *, configs=None, protocol=None, measurement=None, setup=None):
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     check(commit == os.environ["HEARTHBOUND_EXPECTED_COMMIT"] and slot == os.environ["HEARTHBOUND_TICK_SLOT"],
           "workflow and checkout disagree")
-    scenarios = {k: Scenario(Config.from_bytes(CONFIG.read_bytes()), SEED, "sham" if sham_trial else "no_event", k) for k in cases}
+    if configs is None:
+        default = Config.from_bytes(CONFIG.read_bytes())
+        configs = dict.fromkeys(cases, default)
+    if measurement is None:
+        measurement = ROOT / "scripts/run_crop_sham.py" if sham_trial else Path(__file__)
+    scenarios = {k: Scenario(configs[k], SEED, "sham" if sham_trial else "no_event", k) for k in cases}
     s = scenarios[slot]
-    plan = dict(protocol="crop-sham-v1" if sham_trial else "crop-tick-witness-v1", source=commit, seed=SEED, slots=cases,
+    plan = dict(protocol=protocol or ("crop-sham-v1" if sham_trial else "crop-tick-witness-v1"), source=commit, seed=SEED, slots=cases,
                 manifests={k: v.manifest_digest for k, v in scenarios.items()})
     save(out / "cohort.json", plan)
     manifests = out / "manifests"
@@ -70,8 +75,8 @@ def run(slot, out, cases=CASES, sham_trial=None):
     save(out / "result.json", result)
     try:
         props, password = prepare_world(s)
-        resources = (cohort, sha(CONFIG.read_bytes()), sha((commit + "\n" + props).encode()),
-                     sha(b"no-event witness, no harvesting v1\n"), sha((ROOT / "scripts/run_crop_sham.py").read_bytes() if sham_trial else Path(__file__).read_bytes()))
+        resources = (cohort, s.config.digest, sha((commit + "\n" + props).encode()),
+                     sha(b"no-event witness, no harvesting v1\n"), sha(measurement.read_bytes()))
         with server(out, "setup", "setup", password) as (boot, r):
             world = native(r, "identity", r"identity ([0-9a-f-]{36})")[1]
             canonical, _ = oracle(s, world, resources)
@@ -86,6 +91,8 @@ def run(slot, out, cases=CASES, sham_trial=None):
             r.run("item replace block 5 64 3 container.0 with minecraft:stone 3")
             r.run("kill @e[type=item,x=-3,y=61,z=-3,dx=9,dy=7,dz=7]")
             vanilla(r)
+            if setup is not None:
+                setup(r, s)
             native(r, "incomplete", "incomplete")
             r.require("save-all flush", "saved")
             boot.end(r)

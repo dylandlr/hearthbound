@@ -134,6 +134,8 @@ public final class VillageEconomyRuntime {
     }
 
     private static boolean hasWorkOrCargo(Villager citizen) {
+        // Forge's persistent-data getter can create an empty compound on an unmarked villager.
+        if (!citizen.saveWithoutId(new CompoundTag()).contains("ForgeData", Tag.TAG_COMPOUND)) return false;
         var state = memory(citizen);
         String phase = state.getString("phase");
         return state.getBoolean("active") || (!phase.isEmpty() && !phase.equals("IDLE"))

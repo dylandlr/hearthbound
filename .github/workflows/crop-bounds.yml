@@ -1,0 +1,58 @@
+name: Native crop bounds and unloaded chunks
+on:
+  push:
+    branches: ['feature/C14-02-native-context']
+    paths:
+      - 'src/main/java/dev/hearthbound/world/CropTickWitness.java'
+      - 'src/main/java/dev/hearthbound/world/CropPreflight.java'
+      - 'src/main/java/dev/hearthbound/world/CropPublicationProbe.java'
+      - 'scripts/run_crop_bounds.py'
+      - 'scripts/run_crop_tick_witness.py'
+      - 'scripts/run_cf07_native.py'
+      - '.github/workflows/crop-bounds.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [sham-unloaded, sham-guard-edge, sham-build-height, sham-world-limit, sham-packed]
+    env:
+      HEARTHBOUND_EXPECTED_COMMIT: ${{ github.sha }}
+      HEARTHBOUND_TICK_SLOT: ${{ matrix.slot }}
+      SLOT: ${{ matrix.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Record prospective slot before setup
+        run: |
+          mkdir -p tick-plan
+          echo "$GITHUB_SHA $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT $SLOT" > tick-plan/slot.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - name: Compile exact Forge sources
+        run: python3 scripts/run_forge_build_preflight.py --output tick-build --log tick-build.log
+      - name: Verify preflight rejection and stopped-world evidence
+        run: |
+          set -o pipefail
+          python3 -u scripts/run_crop_bounds.py "$SLOT" bounds-evidence | tee tick-rcon.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bounds-${{ matrix.slot }}
+          path: |
+            tick-plan/
+            tick-build/
+            tick-build.log
+            bounds-evidence/
+            tick-rcon.log
