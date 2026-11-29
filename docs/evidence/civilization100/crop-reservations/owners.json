@@ -1,0 +1,300 @@
+{
+  "source": "e7bfcf32a6907cc5a2cd40d3d890197a5ef99447",
+  "run": "46207533754",
+  "attempt": "1",
+  "all_verified": true,
+  "slots": [
+    {
+      "slot": "sham-reservation",
+      "artifact": 15288147732,
+      "sha256": "d5ce58772b4731f75b25612693b906148a17e36cf1032de94b715af607ac6d6f",
+      "bytes": 434921,
+      "status": "verified",
+      "world": "65089aec-9dc4-4da1-ac11-a1c16813d488",
+      "context": "3bd1b4281376051352c19ecf67249924f6c024edff5685b15a86e430184b22c1",
+      "terminal": "ENDED",
+      "cohort": "158741bc7925a81838ae434ec2c495bb52e1d91f978dd29eeba9683ac2ab9a9e",
+      "receiver_count": 14,
+      "proof": {
+        "ready-before": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "ea49f4ee7a9834cac586893d7a0bd21a4b54a8bbbd945b36e4ac20ee7cd18d05"
+        },
+        "ready-after": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "ea49f4ee7a9834cac586893d7a0bd21a4b54a8bbbd945b36e4ac20ee7cd18d05"
+        },
+        "start-before": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "e205fa2b11d547267670e1e64611b6e6fcbbb98e5aa6d550cc56215987b70684"
+        },
+        "start-after": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "e205fa2b11d547267670e1e64611b6e6fcbbb98e5aa6d550cc56215987b70684"
+        },
+        "terminal-before": {
+          "owner": "ENDED",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "91f9befd6f1ca4b72315ce6285b24407a253843dbd1fee9b4caf8166518857dc"
+        },
+        "terminal-after": {
+          "owner": "ENDED",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "91f9befd6f1ca4b72315ce6285b24407a253843dbd1fee9b4caf8166518857dc"
+        },
+        "cold-before": {
+          "owner": "ENDED",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "91f9befd6f1ca4b72315ce6285b24407a253843dbd1fee9b4caf8166518857dc"
+        },
+        "cold-after": {
+          "owner": "ENDED",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "91f9befd6f1ca4b72315ce6285b24407a253843dbd1fee9b4caf8166518857dc"
+        },
+        "final": {
+          "owner": "ENDED",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "91f9befd6f1ca4b72315ce6285b24407a253843dbd1fee9b4caf8166518857dc"
+        },
+        "end-pending": {
+          "owner": "ACTIVE",
+          "settled": 1,
+          "held": true,
+          "claim_sha256": "e205fa2b11d547267670e1e64611b6e6fcbbb98e5aa6d550cc56215987b70684"
+        }
+      },
+      "final_journal": "0\t0000000000000000000000000000000000000000000000000000000000000000\tBIND\t65089aec-9dc4-4da1-ac11-a1c16813d488\t6ac4e7d5182cddb2c3982740504eec6e8b601c324452ca65a2c5f7d139b3feaa\t22e1f83de70fd825942bcef3657e934d96a8cce32d15bfe29ffd8798e8f16eea\td9234b7f51e88e732871de53fdb48f3193b3d08ad8fb37e995670620033a2dbd\n1\td9234b7f51e88e732871de53fdb48f3193b3d08ad8fb37e995670620033a2dbd\tPREPARE\t0\t1200\t14a0fdc4500be4a3e25bf5dcf8c69882b91b783d710d2e90fbc480369d681ff6\n2\t14a0fdc4500be4a3e25bf5dcf8c69882b91b783d710d2e90fbc480369d681ff6\tACK\t0\tAPPLIED\t1200\t54e9e4abd18bce7e69e87773c67fdf050f7063e979b65352ce658290eca36ffb\t5b712bb3cb14fbe32cb5e181bc59f2e4a0d33d3b388cfb93ccd7d05b7bd6c435\n3\t5b712bb3cb14fbe32cb5e181bc59f2e4a0d33d3b388cfb93ccd7d05b7bd6c435\tPREPARE\t1\t1240\t0b7b4eb59de4ee41acaa773a7ff0673ef1396f455a6bdd99ea288d8f44210b54\n4\t0b7b4eb59de4ee41acaa773a7ff0673ef1396f455a6bdd99ea288d8f44210b54\tACK\t1\tAPPLIED\t1240\te1bf6f7683fb4c867c3d6e72abb91934074023bc1d5d43294f43487abb67538c\t0750560499cfc71de54cedeaaf3753d2ce7e5fd1c000ebadb98a0c50ec377722\n",
+      "final_reservations": "FIXTURE\tv1\t65089aec-9dc4-4da1-ac11-a1c16813d488\t6ac4e7d5182cddb2c3982740504eec6e8b601c324452ca65a2c5f7d139b3feaa\t3bd1b4281376051352c19ecf67249924f6c024edff5685b15a86e430184b22c1\t8c26c0472ded551f951808ee53eb6b3f647d13ac216fdbb0d523a94c694ed50b\tsham\t47c41aab8b781b4e899441678f8310e6fd075b09d22525991cce95c981fd871f\nACTIVE\t65089aec-9dc4-4da1-ac11-a1c16813d488:6ac4e7d5182cddb2c3982740504eec6e8b601c324452ca65a2c5f7d139b3feaa:22e1f83de70fd825942bcef3657e934d96a8cce32d15bfe29ffd8798e8f16eea:17d6192c912a481871078652ff451f213634feb2639d5121c81c1b728934fde3:start\t4e015e775065942271de4817555503161bb676c05eaccb849bcf87eb25462198\nENDED\t65089aec-9dc4-4da1-ac11-a1c16813d488:6ac4e7d5182cddb2c3982740504eec6e8b601c324452ca65a2c5f7d139b3feaa:22e1f83de70fd825942bcef3657e934d96a8cce32d15bfe29ffd8798e8f16eea:17d6192c912a481871078652ff451f213634feb2639d5121c81c1b728934fde3:end\t54e9e4abd18bce7e69e87773c67fdf050f7063e979b65352ce658290eca36ffb\te1bf6f7683fb4c867c3d6e72abb91934074023bc1d5d43294f43487abb67538c\t01eabbf050d0165afc140d6de76a8ba9b56a05a6d285291b20066b4a3ac9c4dd\n"
+    },
+    {
+      "slot": "sham-reservation-cut",
+      "artifact": 15288388955,
+      "sha256": "2ce46307f29d1f59595ad8e0ab9bbed3498fb88f819cfdee127462d1642a3c51",
+      "bytes": 423577,
+      "status": "verified",
+      "world": "48d60ea9-700e-4490-9f1b-2b3734413be0",
+      "context": "8e5a64ce8d9185f1e17338680c7f9c5d5d95d1aee7b08dddbbb3ef5acb8fb9c6",
+      "terminal": "ACTIVE",
+      "cohort": "158741bc7925a81838ae434ec2c495bb52e1d91f978dd29eeba9683ac2ab9a9e",
+      "receiver_count": 4,
+      "proof": {
+        "ready-before": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "f1040880cfd48fdd6bc95765d1211eb8e14231ab3ce5e609e9a505c80b671791"
+        },
+        "ready-after": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "f1040880cfd48fdd6bc95765d1211eb8e14231ab3ce5e609e9a505c80b671791"
+        },
+        "start-before": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "d3ea42ecf47a331cbca8af59c2005eb36f9a4c8cb19f31905cf1025af8e33c96"
+        },
+        "start-after": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "d3ea42ecf47a331cbca8af59c2005eb36f9a4c8cb19f31905cf1025af8e33c96"
+        },
+        "terminal-before": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "d3ea42ecf47a331cbca8af59c2005eb36f9a4c8cb19f31905cf1025af8e33c96"
+        },
+        "terminal-after": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "d3ea42ecf47a331cbca8af59c2005eb36f9a4c8cb19f31905cf1025af8e33c96"
+        },
+        "cold-before": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "d3ea42ecf47a331cbca8af59c2005eb36f9a4c8cb19f31905cf1025af8e33c96"
+        },
+        "cold-after": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "d3ea42ecf47a331cbca8af59c2005eb36f9a4c8cb19f31905cf1025af8e33c96"
+        },
+        "final": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "d3ea42ecf47a331cbca8af59c2005eb36f9a4c8cb19f31905cf1025af8e33c96"
+        }
+      },
+      "final_journal": "0\t0000000000000000000000000000000000000000000000000000000000000000\tBIND\t48d60ea9-700e-4490-9f1b-2b3734413be0\tdcfbc04efbccb476184b4f0c4d84c53a4bd7348f456c92cf597d890bf1f60c5e\t127745d937c24335d1f30074c2af76716564e1dfe098014508bb62edabbd7614\tb4a4d58d7252f2cd05b6d99409f73e5fe43ccd45dbb21dfba586a69d31da75cf\n1\tb4a4d58d7252f2cd05b6d99409f73e5fe43ccd45dbb21dfba586a69d31da75cf\tPREPARE\t0\t1200\tcfad31e35a4319eecf149f1592bdfbfbd360c541661c5a3f328f6c47172719a6\n",
+      "final_reservations": "FIXTURE\tv1\t48d60ea9-700e-4490-9f1b-2b3734413be0\tdcfbc04efbccb476184b4f0c4d84c53a4bd7348f456c92cf597d890bf1f60c5e\t8e5a64ce8d9185f1e17338680c7f9c5d5d95d1aee7b08dddbbb3ef5acb8fb9c6\tf5b7e4df75cf589393db81984c1cf107053813d490824b61425e93b9d284b1c6\tsham\te0ae36b016e81bf25e0855701c112d8c37f8c2ea149628060500ca95e70e1396\nACTIVE\t48d60ea9-700e-4490-9f1b-2b3734413be0:dcfbc04efbccb476184b4f0c4d84c53a4bd7348f456c92cf597d890bf1f60c5e:127745d937c24335d1f30074c2af76716564e1dfe098014508bb62edabbd7614:122e92ce236d52f32c73230853c21b6702268f32e19db00482e21d17ce89ab96:start\tbf0c153cfad6fc7badb42ddb77500b76c37e6a9ad445e26ede74071468181772\n"
+    },
+    {
+      "slot": "sham-reservation-end-cut",
+      "artifact": 15288691995,
+      "sha256": "98b1c347f6fb16f588845847cc60ae3bedd0b72494528329f95829632f7d8ba1",
+      "bytes": 430074,
+      "status": "verified",
+      "world": "4e157f96-6506-43c2-a57e-66e743dcd713",
+      "context": "15b08044a22a9dd957a134b3a9838cec0e031f4926e348898af3b471ee3eeece",
+      "terminal": "ACTIVE",
+      "cohort": "158741bc7925a81838ae434ec2c495bb52e1d91f978dd29eeba9683ac2ab9a9e",
+      "receiver_count": 8,
+      "proof": {
+        "ready-before": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "ce8c1af6f2951e08f74135a13ae1687f38c1c710a8b47ad4fad6dc223686fe00"
+        },
+        "ready-after": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "ce8c1af6f2951e08f74135a13ae1687f38c1c710a8b47ad4fad6dc223686fe00"
+        },
+        "start-before": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "c45b9ffeaa411f219a743ebf0c1c81605f888eae243ba9908c87d6afd72aff3d"
+        },
+        "start-after": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "c45b9ffeaa411f219a743ebf0c1c81605f888eae243ba9908c87d6afd72aff3d"
+        },
+        "terminal-before": {
+          "owner": "ACTIVE",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "c45b9ffeaa411f219a743ebf0c1c81605f888eae243ba9908c87d6afd72aff3d"
+        },
+        "terminal-after": {
+          "owner": "ACTIVE",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "c45b9ffeaa411f219a743ebf0c1c81605f888eae243ba9908c87d6afd72aff3d"
+        },
+        "cold-before": {
+          "owner": "ACTIVE",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "c45b9ffeaa411f219a743ebf0c1c81605f888eae243ba9908c87d6afd72aff3d"
+        },
+        "cold-after": {
+          "owner": "ACTIVE",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "c45b9ffeaa411f219a743ebf0c1c81605f888eae243ba9908c87d6afd72aff3d"
+        },
+        "final": {
+          "owner": "ACTIVE",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "c45b9ffeaa411f219a743ebf0c1c81605f888eae243ba9908c87d6afd72aff3d"
+        },
+        "end-pending": {
+          "owner": "ACTIVE",
+          "settled": 1,
+          "held": true,
+          "claim_sha256": "c45b9ffeaa411f219a743ebf0c1c81605f888eae243ba9908c87d6afd72aff3d"
+        }
+      },
+      "final_journal": "0\t0000000000000000000000000000000000000000000000000000000000000000\tBIND\t4e157f96-6506-43c2-a57e-66e743dcd713\t35b90291f4da85d8f2e16afe90693a28f2545a43670cb98d07fc760e38608c09\t4e4296b37b2eb464de1aef83fbb5f7c7405615ce258235136f802ebb0b7cf0b2\t7d53dc98896e270ca49f2f82a2fe2a821543ac5414f43781ca533d7f2863dad1\n1\t7d53dc98896e270ca49f2f82a2fe2a821543ac5414f43781ca533d7f2863dad1\tPREPARE\t0\t1200\t3210a683533b97ceac02399bd0c472b5a99e9bc5e450ff43c2fa5331b26d6828\n2\t3210a683533b97ceac02399bd0c472b5a99e9bc5e450ff43c2fa5331b26d6828\tACK\t0\tAPPLIED\t1200\t51501679abb8d3c38e81290260147151e15d4656e141a932888189a4f48bd2fb\t2eaa59f73c942b6e1e9cf95b16634a1a3df6ac796f2edd21b4395e2495cc34c0\n3\t2eaa59f73c942b6e1e9cf95b16634a1a3df6ac796f2edd21b4395e2495cc34c0\tPREPARE\t1\t1240\t6bdfb26ad6f9277c2847bfd808fff558bed1904a5de00a03f12fd06d6eb19dcd\n4\t6bdfb26ad6f9277c2847bfd808fff558bed1904a5de00a03f12fd06d6eb19dcd\tACK\t1\tAPPLIED\t1240\t4927a28340862894bb1dd3c66fd7504a9291e39b70c9189ff1b4655d178430c2\t741fb34f55630f37d6da447e1136d90563bfe62bab675d703f98e247c9b854e5\n",
+      "final_reservations": "FIXTURE\tv1\t4e157f96-6506-43c2-a57e-66e743dcd713\t35b90291f4da85d8f2e16afe90693a28f2545a43670cb98d07fc760e38608c09\t15b08044a22a9dd957a134b3a9838cec0e031f4926e348898af3b471ee3eeece\t1d778f69268789a74b498181dfe9965909b797f736e45452204f636f2e16349f\tsham\tb6f40f5231947534fa5cd00ad1b1a20f85c85f24345df30c6cc8b1e3f03cc1dc\nACTIVE\t4e157f96-6506-43c2-a57e-66e743dcd713:35b90291f4da85d8f2e16afe90693a28f2545a43670cb98d07fc760e38608c09:4e4296b37b2eb464de1aef83fbb5f7c7405615ce258235136f802ebb0b7cf0b2:7891c817c0fe99cb1a7f87f4c8f8be1e8ceffbf69d9ee2d29b28afda165597a0:start\tad5fec55aca1e8d680a1574d75f58e9b86067dd518be8abb667e9611cf66cd1f\n"
+    },
+    {
+      "slot": "reservation-no-event",
+      "artifact": 15288810987,
+      "sha256": "b42be92af738cc238553d4510da979505c07bf904b954fd485a0f31fb67f7d44",
+      "bytes": 429197,
+      "status": "verified",
+      "world": "56f8597c-1a88-47de-a3c6-03aab1f2cf43",
+      "context": "f6b1b5337a1c90c3c86ca6071e4446dab59ed15f60386560a68cbb408c68c76d",
+      "terminal": "FIXTURE",
+      "cohort": "158741bc7925a81838ae434ec2c495bb52e1d91f978dd29eeba9683ac2ab9a9e",
+      "receiver_count": 14,
+      "proof": {
+        "ready-before": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "157052fdcccb58d18981dbbc27ef21a1ef5a067bcccf2108f8bbe821763148fa"
+        },
+        "ready-after": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "157052fdcccb58d18981dbbc27ef21a1ef5a067bcccf2108f8bbe821763148fa"
+        },
+        "start-before": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "157052fdcccb58d18981dbbc27ef21a1ef5a067bcccf2108f8bbe821763148fa"
+        },
+        "start-after": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "157052fdcccb58d18981dbbc27ef21a1ef5a067bcccf2108f8bbe821763148fa"
+        },
+        "terminal-before": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "157052fdcccb58d18981dbbc27ef21a1ef5a067bcccf2108f8bbe821763148fa"
+        },
+        "terminal-after": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "157052fdcccb58d18981dbbc27ef21a1ef5a067bcccf2108f8bbe821763148fa"
+        },
+        "cold-before": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "157052fdcccb58d18981dbbc27ef21a1ef5a067bcccf2108f8bbe821763148fa"
+        },
+        "cold-after": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "157052fdcccb58d18981dbbc27ef21a1ef5a067bcccf2108f8bbe821763148fa"
+        },
+        "final": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "157052fdcccb58d18981dbbc27ef21a1ef5a067bcccf2108f8bbe821763148fa"
+        }
+      },
+      "final_journal": "0\t0000000000000000000000000000000000000000000000000000000000000000\tBIND\t56f8597c-1a88-47de-a3c6-03aab1f2cf43\t040a9446bd96e430a016751badacf557f5e790826c5c835aba380bb616a484bd\tfa7f522fc086a008e3c1967439226cc27ad3d4d6ab9ecd04b0c46cc12ed4562b\tef537c3fd03c5e42763a30ad8de8443ed455fb3fb893d598922579bd8ed81fc7\n",
+      "final_reservations": "FIXTURE\tv1\t56f8597c-1a88-47de-a3c6-03aab1f2cf43\t040a9446bd96e430a016751badacf557f5e790826c5c835aba380bb616a484bd\tf6b1b5337a1c90c3c86ca6071e4446dab59ed15f60386560a68cbb408c68c76d\tf3beb8b6ec0cee6573b06182e901471304f4ec5311600463ac8dac295f67e422\tno_event\t1b5b8f168bd7cc9a82987f53442c83dea653d635996488dd1fc362047a73e9a7\n"
+    }
+  ]
+}
