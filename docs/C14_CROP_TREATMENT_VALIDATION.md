@@ -1,0 +1,43 @@
+# C14-02 native crop destruction
+
+[Ticket #323](https://github.com/dylandlr/hearthbound/issues/323) requires measured harvest loss and an unchanged paired control. This experiment tests the preceding operation. It compares the crops standing immediately before and after START, at END, and through tick 1261 in real Forge worlds. All seven observation boundaries precede any harvest in this protocol.
+
+## Protocol and sources
+
+The [native adapter](https://github.com/dylandlr/hearthbound/blob/7eacb65e0d2bd48588d27e4ef2c27e58762a307b/src/main/java/dev/hearthbound/world/CropTreatment.java) checks the enrolled instance, game time, scenario, and reservation. It rechecks the crop and its support immediately before each ordered write. Each write replaces mature wheat with air with native drops suppressed. END makes no material change. The independent receiver compares the observed positions to the [pre-existing expected subsets](https://github.com/dylandlr/hearthbound/blob/b2ce3f944264166e8f49c3256dd51798286d68d9/tests/fixtures/crop_context/expected.tsv).
+
+| Case | Expected standing crop or recovery outcome |
+| --- | --- |
+| Treatment at either seed | Eight mature wheat before START, four after. The coordinates depend on the seed. |
+| Sham and no-event at either seed | Eight mature wheat throughout. Sham has START and END receipts. No-event has neither. |
+| Stop after zero, one or three writes | Eight, seven or five mature wheat respectively. An independently observed partial START has a FAILED receipt and a retained reservation. |
+| Change the next target during its predecessor's neighbor notification | One crop removed, the next immature, six mature. The adapter stops before attempting the changed target. |
+| Kill after observing one removal and before the scheduler acknowledgement | The historical observation remains available. The pending START requires recovery and the controller cannot run it a second time. |
+
+The two seeds are 23001 and 23002. Each matches its world's generation seed. The enclosure spans 640 block positions, including eight crop supports, a water source and a single chest containing three stone. The frozen template SHA-256 is `771eb394e1c442d6c7c62e20c286d56d1ba899d8ebe080e714a6add92ab1a0c0`. Before arming, the controller allocates and fsyncs storage for 14 observations. Each raw record binds the full block map, native inventories and entities, eight light readings, world, dimension, run, context, phase, actual tick, hook order, sequence, and previous record hash. Replay also checks the independently saved chunk data and scheduler records.
+
+This follows [the ticket's design and reference mappings](C14_CROP_FAILURE_DESIGN.md#10-relevant-reference-applications-and-limits). Pham's delivery lifecycle motivates keeping a prepared intent, acknowledgement and independently observed effect distinct. The Project Sid and MultiAgentBench mappings motivate separate scores for the intended event, physical change, and later agent outcome. These sources supply evaluation choices. Forge observations supply the material evidence.
+
+## What the local worlds establish
+
+A development world at `e0f81fa6` reached all 14 observations. Four standing crops remained at tick 1261. Its saved chunks contained the same four surviving crops, all eight farmland supports and the original chest. This local pilot is separate from each published cohort. [Pilot record](evidence/civilization100/crop-treatment/local-pilot.json).
+
+Two fresh local worlds at [b2ce3f94](https://github.com/dylandlr/hearthbound/commit/b2ce3f944264166e8f49c3256dd51798286d68d9) lost all eight crops during setup. One was intended to exercise neighbor drift, the other a process kill after START acknowledgement. At tick 1199 both had eight air blocks over moist farmland. Neither reached START. The supplemental world's saved chunks already contained eight empty plots after its initial save. The exact cause of loss in those worlds remains unresolved. [Drift evidence](evidence/civilization100/crop-treatment/local-drift-original.json) · [Post-ACK attempt](evidence/civilization100/crop-treatment/local-post-ack-original.json).
+
+The [setup correction](https://github.com/dylandlr/hearthbound/commit/3f25f9b16905df5b1da9c03c59ee83517092a515) builds the enclosure before the single planting and checks the entire template before publication and after reopening. In the corrected drift world, the eight plots read block light 0 at tick 37 and 11 at tick 40. All eight crops were mature immediately after planting, at tick 61, and on the READY reopen. At START the observer found air at (0,64,1), age-six wheat at (1,64,0), and six mature crops. The server refused an APPLIED acknowledgement, recorded FAILED with no effect tick, and retained the active reservation. All 640 saved blocks and the chest agreed after reopening. All 20 deliberate record corruptions were rejected by the corrected receiver. [Native and saved-world replay](evidence/civilization100/crop-treatment/local-drift-corrected.json) · [Witness challenges](evidence/civilization100/crop-treatment/local-drift-challenges.json).
+
+## Published cohorts
+
+| Source | Physical workflow | Change under test |
+| --- | --- | --- |
+| [7eacb65e](https://github.com/dylandlr/hearthbound/commit/7eacb65e0d2bd48588d27e4ef2c27e58762a307b) | [Eleven slots](https://github.com/dylandlr/hearthbound/actions/runs/46211320201) | Initial native adapter and receiver. |
+| [b2ce3f94](https://github.com/dylandlr/hearthbound/commit/b2ce3f944264166e8f49c3256dd51798286d68d9) | [Eleven slots](https://github.com/dylandlr/hearthbound/actions/runs/46211559869) | Reject floating-point chest coordinates. The first receiver accepted an integer written as 5.0. |
+| [3f25f9b1](https://github.com/dylandlr/hearthbound/commit/3f25f9b16905df5b1da9c03c59ee83517092a515) | [Eleven slots](https://github.com/dylandlr/hearthbound/actions/runs/46212209453) | Require native lighting and repeated full fixture reads before arming. |
+
+The published cohorts are under verification. In the first cohort's crash world, the fourth live frame recorded one missing crop at tick 1200. The saved chunks on reopening contained all eight mature crops. START was still pending, no receipt existed, and the reservation remained active. The saved crop count alone could not distinguish this history from one in which no write occurred. [First-source physical workflow](https://github.com/dylandlr/hearthbound/actions/runs/46211320201).
+
+The final [strict Java 17 workflow](https://github.com/dylandlr/hearthbound/actions/runs/46212213869) passed 20 scheduler groups, 11 scenario groups, the reservation contracts and 70 Python/cross-language tests. A local run had two stdout byte-comparison failures after the JVM printed a performance-counter warning. A separate clean-source run with JVM performance counters disabled passed all groups and tests.
+
+## Next gate
+
+Finish the CF-13 physical cohort and the supplemental CF-14 interruption after a durable START acknowledgement and before a world save. CF-14 also requires interruption before a write and after a full mutation before its AFTER witness. The six-world CF-01/17 harvest comparison, observer I/O fault cases, actor isolation and C03 learning evaluation remain open. The native production branch remains a draft.

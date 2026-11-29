@@ -57,9 +57,13 @@ not claim that a native GitHub milestone object was created or that specializati
 
 ## Active handoff — 28 November 2026
 
-**Current ticket: C14-02 / [#323](https://github.com/dylandlr/hearthbound/issues/323).** CF-10 exclusive fixture and transition ownership passed in all four declared Forge worlds at `e7bfcf32` on [draft #355](https://github.com/dylandlr/hearthbound/pull/355). The six related CI workflows verified 37 of 37 distinct worlds, including a separate claim-before-marker interruption. Competing contexts could not acquire or release the incumbent claim. A cold reopen retained ACTIVE after both a pending START and an acknowledged END interrupted before release. No-event retained only the enclosing fixture. [Reservation validation](C14_CROP_RESERVATIONS.md).
+**Current ticket C14-02 / [#323](https://github.com/dylandlr/hearthbound/issues/323).** The bounded native destruction adapter is on [draft #355 at 3f25f9b1](https://github.com/dylandlr/hearthbound/commit/3f25f9b16905df5b1da9c03c59ee83517092a515). A corrected-source local world verified synchronous neighbor drift, exact partial effects, a FAILED receipt and unchanged guard on cold reopen. Two earlier setup failures remain recorded. [Current physical validation](C14_CROP_TREATMENT_VALIDATION.md).
 
-**Resume with the bounded treatment START and partial-write cases.** Bind the independent guard template and reserve observer capacity before the first write. Exercise the planned no-drop subset and CF-13 faults after zero, one and three changes. Keep actual crop state, scheduler status and harvested output separately scored. CF-14 restart, six-world harvest, actor information isolation and C03 learning gates remain open. Baseline #227, parallel QA #348/#353/#354 and specialization tracker #346 retain their separate scopes.
+**Resume with the physical cohort and CF-14 recovery windows.** Verify all eleven declared source-pinned slots and the supplemental post-acknowledgement interruption. Measure real wheat and seed drops separately in the later six-world harvest. Baseline #227, parallel QA #348/#353/#354 and specialization tracker #346 retain their own scopes.
+
+### Prior reservations
+
+CF-10 exclusive fixture and transition ownership passed in all four declared Forge worlds at `e7bfcf32` on [draft #355](https://github.com/dylandlr/hearthbound/pull/355). The six related CI workflows verified 37 of 37 distinct worlds, including a separate claim-before-marker interruption. Competing contexts could not acquire or release the incumbent claim. A cold reopen retained ACTIVE after both a pending START and an acknowledged END interrupted before release. No-event retained only the enclosing fixture. [Reservation validation](C14_CROP_RESERVATIONS.md).
 
 ### Prior admission and timing evidence
 

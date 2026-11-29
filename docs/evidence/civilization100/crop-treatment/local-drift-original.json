@@ -1,0 +1,35 @@
+{
+  "slot": "physical-23001-drift",
+  "local": true,
+  "source": "b2ce3f944264166e8f49c3256dd51798286d68d9",
+  "transcript_sha256": "848d373d34e702788040f4705f29b5135e0666887ee6141fd5c54febb63b81d0",
+  "status": "failed",
+  "world": "ca30eddf-cc7d-40da-9211-3080f9c721ff",
+  "error": "ValueError(\"native capture 0: ['WITNESS_HELD', '1', '0', '1199'], rejection=UNEXPECTED_CROP_STATE\")",
+  "staged_frames": [
+    {
+      "digest": "8b8ae5823907521d7e9807b9ac3aa67036a218f3e0f4845fcc8d019cb237a246",
+      "tick": 1199,
+      "phase": "before",
+      "external": false,
+      "mature": 0,
+      "air": 8,
+      "entities": [],
+      "chest": [
+        "0,minecraft:stone,3"
+      ],
+      "guard_rejection": "",
+      "light": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ]
+    }
+  ],
+  "external_frames": 0
+}

@@ -1,0 +1,33 @@
+{
+  "source": "b2ce3f944264166e8f49c3256dd51798286d68d9",
+  "protocol": "crop-physical-post-start-ack-pre-save-v1",
+  "world": "d6b16b78-f76d-4387-be8c-84d52afdfe60",
+  "slot": "physical-23001-treatment",
+  "status": "failed",
+  "error": "ValueError(\"missed witness 0: ['WITNESS_HELD', '1', '0', '1199']\")",
+  "stored_before_arm": [
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air"
+  ],
+  "captured": [
+    "0,0,minecraft:air,-1,minecraft:farmland,7",
+    "0,1,minecraft:air,-1,minecraft:farmland,7",
+    "1,0,minecraft:air,-1,minecraft:farmland,7",
+    "1,1,minecraft:air,-1,minecraft:farmland,7",
+    "2,0,minecraft:air,-1,minecraft:farmland,7",
+    "2,1,minecraft:air,-1,minecraft:farmland,7",
+    "3,0,minecraft:air,-1,minecraft:farmland,7",
+    "3,1,minecraft:air,-1,minecraft:farmland,7"
+  ],
+  "cut_reached": false,
+  "observed_tick": 1199,
+  "queued_receipts": 0,
+  "claim": "FIXTURE",
+  "save_off_confirmed": true
+}
