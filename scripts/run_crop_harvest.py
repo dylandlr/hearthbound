@@ -147,6 +147,7 @@ def suite(out, source):
         env = dict(os.environ, HEARTHBOUND_TICK_SLOT=slot, HEARTHBOUND_HARVEST_PIN=str(out/"runtime.json"))
         with (out/(slot+".log")).open("x") as stream:
             ret = subprocess.run([os.sys.executable,__file__,str(out),"--slot",slot],env=env,stdout=stream,stderr=subprocess.STDOUT)
+        print(f"{slot} exited {ret.returncode}", flush=True)
         outcomes.append(dict(slot=slot,exit=ret.returncode))
         save(out/"executions.json",outcomes)
         if run_dir.exists():

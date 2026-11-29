@@ -131,13 +131,13 @@ def block(section, x, y, z):
     return state["Name"] + ("[" + ",".join(k+"="+properties[k] for k in sorted(properties)) + "]" if properties else "")
 
 
-def check_saved_chunk(chunk, cx, cz):
+def check_saved_chunk(chunk, cx, cz, *, empty_plots=False):
     require((chunk["xPos"], chunk["zPos"]) == (cx, cz), "wrong guard chunk")
     sections = {s["Y"]: s["block_states"] for s in chunk["sections"] if "block_states" in s}
     for x, y, z in CELLS:
         if (x//16, z//16) == (cx, cz):
             expected = AIR if empty_plots and (x, y, z) in PLOTS else baseline((x, y, z))
-                require(block(sections[y//16], x, y, z) == expected, f"saved guard differs at {x},{y},{z}")
+            require(block(sections[y//16], x, y, z) == expected, f"saved guard differs at {x},{y},{z}")
 
 
 def check_saved_template(directory, world, seed, *, empty_plots=False):
@@ -151,7 +151,7 @@ def check_saved_template(directory, world, seed, *, empty_plots=False):
         decoder = {1: gzip.decompress, 2: zlib.decompress, 3: bytes}.get(payload[0])
         require(decoder is not None, "unsupported region encoding")
         chunk = ChunkReader(decoder(payload[1:])).root()
-        check_saved_chunk(chunk, cx, cz)
+        check_saved_chunk(chunk, cx, cz, empty_plots=empty_plots)
         entities.extend(be for be in chunk["block_entities"] if (be["x"], be["y"], be["z"]) in CELLS)
     require(len(entities) == 1, "unexpected saved block entities")
     chest = entities[0]
