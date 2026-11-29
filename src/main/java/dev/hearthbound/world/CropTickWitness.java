@@ -51,7 +51,8 @@ public final class CropTickWitness {
             "physical-23001-treatment", "physical-23001-sham", "physical-23001-noevent",
             "physical-23002-treatment", "physical-23002-sham", "physical-23002-noevent",
             "physical-23001-cut-0", "physical-23001-cut-1", "physical-23001-cut-3",
-            "physical-23001-drift", "physical-23001-crash-1");
+            "physical-23001-drift", "physical-23001-crash-1",
+            "physical-23001-crash-before-write", "physical-23001-crash-before-after");
     static boolean physical(String slot) { return PHYSICAL.contains(slot); }
 
     static EventScenarios.Mode expectedMode(String slot) {

@@ -1,9 +1,16 @@
 package dev.hearthbound.world;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import dev.hearthbound.experiment.EventScenarios;
 import dev.hearthbound.experiment.EventScheduler;
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -42,6 +49,56 @@ public final class CropTreatment {
     private record DriftFixture(ServerLevel level, BlockPos first, Target next) {}
     private static DriftFixture driftFixture;
     private CropTreatment() {}
+
+    /** Hold the enrolled tick until the external controller kills this disposable JVM. */
+    private static void holdForProcessKill(ServerLevel level, Path directory, CropPublicationProbe.Binding binding,
+            EventScheduler scheduler, String boundary, List<String> attempts) throws IOException {
+        if (!level.getServer().isDedicatedServer()) throw new IOException("crash fixture requires a dedicated server");
+        var row = new JsonObject();
+        row.addProperty("version", 1);
+        row.addProperty("slot", binding.scenario().trialId());
+        row.addProperty("world", scheduler.worldId());
+        row.addProperty("dimension", level.dimension().location().toString());
+        row.addProperty("run", binding.runId());
+        row.addProperty("context", binding.digest());
+        row.addProperty("tick", level.getGameTime());
+        row.addProperty("transition", scheduler.pending().transition().transitionId());
+        row.addProperty("boundary", boundary);
+        var writes = new JsonArray();
+        attempts.forEach(writes::add);
+        row.add("attempts", writes);
+        // This diagnostic has no path into the scheduler's ordinary AFTER witness or receipts.
+        row.add("guard", CropGuardWitness.capture(level, binding.scenario().choices().get(0)).evidence());
+
+        Path partial = directory.resolve("physical-crash-boundary.partial");
+        Path ready = directory.resolve("physical-crash-boundary.json");
+        try (var file = FileChannel.open(partial, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)) {
+            var bytes = ByteBuffer.wrap(row.toString().getBytes(StandardCharsets.UTF_8));
+            while (bytes.hasRemaining()) {
+                if (file.write(bytes) <= 0) throw new IOException("short crash boundary diagnostic");
+            }
+            file.force(true);
+        }
+        try {
+            // A fresh link exposes a complete record without replacing another attempt's marker.
+            Files.createLink(ready, partial);
+            try (var parent = FileChannel.open(directory, StandardOpenOption.READ)) {
+                parent.force(true);
+                try {
+                    Thread.sleep(35_000);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new IOException("crash boundary interrupted without process kill", interrupted);
+                }
+            } finally {
+                // A controller must find the same marker after killing the JVM. Timing out invalidates it.
+                Files.delete(ready);
+            }
+        } finally {
+            Files.delete(partial);
+        }
+        throw new IOException("process kill missed the declared crop boundary");
+    }
 
     /** Adversarial fixture: another writer changes the next candidate inside the first write's native callback. */
     @SubscribeEvent
@@ -94,6 +151,8 @@ public final class CropTreatment {
         }
         if (!binding.reservations().acquireTransition(scheduler)) throw new IOException("crop START already attempted");
         var attempts = new ArrayList<String>();
+        if (slot.equals("physical-23001-crash-before-write"))
+            holdForProcessKill(level, root.getParent(), binding, scheduler, "before-first-write", attempts);
         int cut = switch (slot) {
             case "physical-23001-cut-0" -> 0;
             case "physical-23001-cut-1", "physical-23001-crash-1" -> 1;
@@ -122,6 +181,8 @@ public final class CropTreatment {
                 driftFixture = null;
             }
         }
+        if (slot.equals("physical-23001-crash-before-after"))
+            holdForProcessKill(level, root.getParent(), binding, scheduler, "after-full-before-witness", attempts);
         return new Result("COMPLETE", attempts);
     }
 }

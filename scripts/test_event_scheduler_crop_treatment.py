@@ -4,7 +4,8 @@ import hashlib
 import json
 import unittest
 
-from crop_treatment_evidence import AIR, CELLS, PLOTS, STOCK, WHEAT, baseline, crop_states, fixture_sha, verify
+from crop_treatment_evidence import (AIR, CELLS, PLOTS, STOCK, WHEAT, baseline, crop_states, fixture_sha,
+                                     verify, verify_crash_boundary)
 from event_scenarios import Scenario
 from test_event_scheduler_crop_context import WORLD, fixture
 
@@ -16,9 +17,10 @@ class CropTreatmentEvidence(unittest.TestCase):
         self.context = "e" * 64
         self.prev = "c" * 64
 
-    def row(self):
+    def row(self, destroyed=None):
         # Coordinates frozen by the original six-slot admission fixture.
-        destroyed = {(0, 64, 1), (1, 64, 0), (3, 64, 0), (3, 64, 1)}
+        if destroyed is None:
+            destroyed = {(0, 64, 1), (1, 64, 0), (3, 64, 0), (3, 64, 1)}
         cells = [AIR if p in destroyed else baseline(p) for p in CELLS]
         palette = list(dict.fromkeys(cells))
         guard = dict(version=1, template=fixture_sha(), palette=palette,
@@ -57,6 +59,57 @@ class CropTreatmentEvidence(unittest.TestCase):
                 crop_states(scenario, slot, 4)
         with self.assertRaises(ValueError):
             crop_states(Scenario(fixture(), 23001, "sham", self.slot), self.slot, 3)
+
+    def test_interrupted_start_diagnostic_and_guard(self):
+        plots = [(0, 64, 1), (1, 64, 0), (3, 64, 0), (3, 64, 1)]
+        for suffix, boundary, removed in (("before-write", "before-first-write", []),
+                                          ("before-after", "after-full-before-witness", plots)):
+            self.slot = f"physical-23001-crash-{suffix}"
+            self.scenario = Scenario(fixture(), 23001, "treatment", self.slot)
+            sample = self.row(removed)
+            row = {k: sample[k] for k in ("version", "slot", "world", "dimension", "run", "context", "tick", "transition", "guard")}
+            row.update(boundary=boundary, attempts=[f"{x},{y},{z}=true" for x, y, z in removed])
+
+            def validate(**changes):
+                return verify_crash_boundary(json.dumps(dict(row, **changes)).encode(), self.slot,
+                                             self.scenario, WORLD, self.context)
+
+            self.assertEqual(sum(b == AIR for b in validate().values()), len(removed))
+            invalid_attempts = list(reversed(row["attempts"])) if removed else ["0,64,1=true"]
+            for change in (dict(attempts=invalid_attempts), dict(transition="foreign"), dict(tick=1200.0),
+                           dict(version=True), dict(guard=self.row([] if removed else plots)["guard"])):
+                with self.subTest(slot=self.slot, change=next(iter(change))), self.assertRaises(ValueError):
+                    validate(**change)
+            with self.assertRaises(ValueError):
+                verify(json.dumps(sample).encode(), 3, self.prev, self.slot, self.scenario, WORLD, self.context)
+
+    def test_receiver_ends_exactly_before_after_witness(self):
+        from run_crop_treatment import STAGE_BYTES, buffer_header, interrupted_frames
+
+        self.slot = "physical-23001-crash-before-after"
+        self.scenario = Scenario(fixture(), 23001, "treatment", self.slot)
+        key = (self.slot, "a" * 64, self.scenario.journal_run_id, WORLD, self.context)
+        image = bytearray(buffer_header(key).ljust(15 * STAGE_BYTES, b"\0"))
+        frames = []
+        prev = "genesis"
+        for index, tick in enumerate((1199, 1199, 1200)):
+            row = self.row([])
+            row.update(sequence=index, tick=tick, phase="after" if index == 1 else "before", previous=prev)
+            if index != 1:
+                row["order"] = "highest"
+            if tick == 1199:
+                del row["transition"]
+            raw = json.dumps(row, separators=(",", ":")).encode()
+            offset = (index + 1) * STAGE_BYTES
+            image[offset:offset + len(raw)] = raw
+            frames.append(raw)
+            prev = hashlib.sha256(raw).hexdigest()
+        self.assertEqual(interrupted_frames(bytes(image), key, self.scenario), frames)
+        for offset in (0, 2 * STAGE_BYTES, 4 * STAGE_BYTES):
+            changed = image.copy()
+            changed[offset] = ord("x")
+            with self.subTest(offset=offset), self.assertRaises(ValueError):
+                interrupted_frames(bytes(changed), key, self.scenario)
 
     def test_corruption_under_unchanged_observations(self):
         for path, value in [

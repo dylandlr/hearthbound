@@ -13,6 +13,10 @@ PLOTS = tuple((x, 64, z) for x in range(4) for z in range(2))
 WHEAT = "minecraft:wheat[age=7]"
 AIR = "minecraft:air"
 STOCK = ["0,minecraft:stone,3"]
+CRASH_BOUNDARIES = {
+    "physical-23001-crash-before-write": "before-first-write",
+    "physical-23001-crash-before-after": "after-full-before-witness",
+}
 
 
 def baseline(pos):
@@ -56,7 +60,11 @@ def crop_states(scenario, slot, index):
         raise ValueError("unregistered physical slot")
     case = slot[len(prefix):]
     is_fault = case in ("cut-0", "cut-1", "cut-3", "crash-1", "drift")
-    if is_fault:
+    if slot in CRASH_BOUNDARIES:
+        if not 0 <= index < 3:
+            raise ValueError("the crash precedes the START AFTER observation")
+        mode = "treatment"
+    elif is_fault:
         if seed != 23001 or index > 3:
             raise ValueError("unexpected fault cohort or chronology")
         mode = "treatment"
@@ -134,3 +142,24 @@ def verify(raw, index, previous, slot, scenario, world, context):
     if order not in allowed or expected != row or any(type(row[k]) is not int for k in ("version", "sequence", "tick")):
         raise ValueError("native chronology, context, or measured plots or materials differ")
     return hashlib.sha256(raw).hexdigest()
+
+
+def verify_crash_boundary(raw, slot, scenario, world, context):
+    """Check the out-of-band diagnostic independently of the three scheduled observations."""
+    if not 0 < len(raw) <= 4096 or slot not in CRASH_BOUNDARIES:
+        raise ValueError("invalid crash boundary")
+    states = crop_states(scenario, slot, 2)
+    selected = registered_subsets()[scenario.seed, scenario.mode] if CRASH_BOUNDARIES[slot] == "after-full-before-witness" else ()
+    states.update(dict.fromkeys(selected, AIR))
+    row = json.loads(raw, object_pairs_hook=strict_object)
+    if type(row) is not dict:
+        raise ValueError("invalid crash diagnostic")
+    verify_guard(row.pop("guard", None), states)
+    start = scenario.schedule.timeline[0]
+    expected = dict(version=1, slot=slot, world=world, dimension="minecraft:overworld",
+                    run=scenario.journal_run_id, context=context, tick=start.tick,
+                    transition=f"{world}:{scenario.journal_run_id}:{start.transition_id}",
+                    boundary=CRASH_BOUNDARIES[slot], attempts=[f"{x},{y},{z}=true" for x, y, z in selected])
+    if row != expected or type(row["version"]) is not int or type(row["tick"]) is not int:
+        raise ValueError("crash diagnostic disagrees with the registered boundary")
+    return states

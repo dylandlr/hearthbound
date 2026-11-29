@@ -10,7 +10,8 @@ import time
 import zipfile
 
 import crop_fixture_registry as registry
-from crop_treatment_evidence import crop_states, fixture_sha, registered_subsets, strict_object, verify, verify_guard
+from crop_treatment_evidence import (CRASH_BOUNDARIES, WHEAT, crop_states, fixture_sha, registered_subsets,
+                                     strict_object, verify, verify_crash_boundary, verify_guard)
 from run_cf07_native import FILES, ROOT, WORLD, native, save, server, sha
 from run_crop_tick_witness import check, persist, probe, run
 
@@ -21,6 +22,7 @@ FAULTS = {"physical-23001-"+label for label in ("cut-0", "cut-1", "cut-3", "drif
 MODES.update(dict.fromkeys(sorted(FAULTS), "treatment"))
 GUARD = "x=-3,y=61,z=-3,dx=9,dy=7,dz=7"
 STAGING = WORLD.parent / "physical-witness"
+BOUNDARY_FILE = WORLD.parent / "physical-crash-boundary.json"
 WHEAT_LOOT = "data/minecraft/loot_tables/blocks/wheat.json"
 RULES = {"doMobSpawning":"false", "doTileDrops":"true", "randomTickSpeed":"0", "mobGriefing":"false"}
 STAGE_BYTES = 4096
@@ -134,9 +136,13 @@ def setup(r, scenario, out):
     verify_template(r, scenario, out, "physical-template", "setup-settled")
 
 
-def reserve_buffer(key):
+def buffer_header(key):
     _, _, run_id, world, context = key
-    header = f"HB-PHYSICAL-1\n{world}\n{run_id}\n{context}\n".encode("ascii")
+    return f"HB-PHYSICAL-1\n{world}\n{run_id}\n{context}\n".encode("ascii")
+
+
+def reserve_buffer(key):
+    header = buffer_header(key)
     with STAGING.open("xb", buffering=0) as f:
         os.posix_fallocate(f.fileno(), 0, 15 * STAGE_BYTES)
         check(f.write(header) == len(header), "receiver header short write")
@@ -173,6 +179,8 @@ def retained_state(out, stage):
     for key, path in FILES.items():
         shutil.copyfile(path, directory/key)
     shutil.copyfile(STAGING, directory/"physical-witness")
+    if BOUNDARY_FILE.exists():
+        shutil.copyfile(BOUNDARY_FILE, directory / BOUNDARY_FILE.name)
     shutil.copyfile(WORLD/"level.dat", directory/"level.dat")
     identity = WORLD/"data/hearthbound_world_identity_v1.dat"
     shutil.copyfile(identity, directory/identity.name)
@@ -296,14 +304,107 @@ def physical_trial(out, password, scenario, key):
                 cold_ages=ages, harvest_performed=False)
 
 
+def interrupted_frames(staged, key, scenario):
+    slot, _, _, world, context = key
+    check(len(staged) == 15 * STAGE_BYTES and staged[:STAGE_BYTES] == buffer_header(key).ljust(STAGE_BYTES, b"\0"),
+          "invalid physical receiver size or enrollment")
+    check(not any(staged[4 * STAGE_BYTES:]), "unexpected START AFTER or later witness")
+    previous = "genesis"
+    frames = []
+    for index in range(3):
+        row = staged[(index + 1) * STAGE_BYTES:(index + 2) * STAGE_BYTES].rstrip(b"\0")
+        previous = verify(row, index, previous, slot, scenario, world, context)
+        frames.append(row)
+    return frames
+
+
+def crash_boundary_trial(out, password, scenario, key):
+    slot, _, run_id, world, context = key
+    check(not BOUNDARY_FILE.exists(), "prior crash diagnostic")
+    receiver = out / "receiver"
+    receiver.mkdir()
+    reserve_buffer(key)
+    registry.record(out / "owner.sqlite", "begin-attempt", *key)
+    with server(out, "observe", "inspect", password) as (boot, r):
+        pid = int(native(r, "inspect", "READY")[1])
+        r.require("save-off", "automatic saving is now disabled")
+        r.require("save-off", "saving is already turned off")
+        for name, value in RULES.items():
+            r.require("gamerule " + name, value)
+        retained_state(out, "pre-arm-disk")
+        verify_template(r, scenario, out, "physical-guard", "ready-before-arm")
+        check(probe(r, "arm").startswith("RUNNING "), "arm refused")
+        # The server thread parks at the registered boundary. RCON cannot service a query there.
+        deadline = time.monotonic() + 110
+        while not BOUNDARY_FILE.exists():
+            check(boot.process.poll() is None and time.monotonic() < deadline, "native crash boundary missing")
+            time.sleep(.05)
+        # The server links a fully written file. Flush the directory from the observing process
+        # too, since the link can be visible before the publishing thread finishes its own fsync.
+        parent_fd = os.open(BOUNDARY_FILE.parent, os.O_DIRECTORY)
+        try:
+            os.fsync(parent_fd)
+        finally:
+            os.close(parent_fd)
+        raw = BOUNDARY_FILE.read_bytes()
+        persist(out / BOUNDARY_FILE.name, raw)
+        live = verify_crash_boundary(raw, slot, scenario, world, context)
+        boot.end(r, pid)
+        save(out / "kill.json", dict(signal="SIGKILL", server_pid=pid, gradle_exit_code=boot.process.returncode,
+                                    boundary_sha256=sha(raw)))
+        check(BOUNDARY_FILE.read_bytes() == raw, "native boundary expired before the process kill")
+
+    retained_state(out, "stopped")
+    stopped = out / "stopped"
+    frames = interrupted_frames((stopped / "physical-witness").read_bytes(), key, scenario)
+    for index, row in enumerate(frames):
+        persist(receiver / f"{index:02}.json", row)
+    start = scenario.schedule.timeline[0]
+    with scenario.open_scheduler(stopped / "journal", world) as owner:
+        pending = owner.pending
+        check(pending and pending.recovery_required and not pending.executable and pending.index == 0
+              and pending.observed_tick == start.tick and pending.transition.phase == "start"
+              and pending.transition.transition_id == f"{world}:{run_id}:{start.transition_id}"
+              and not owner.receipts, "interrupted START was changed or settled")
+    names = ["level.dat", *(f"chunk_{x}_{z}.anvil" for x in (-1, 0) for z in (-1, 0))]
+    same = {name: (out / "pre-arm-disk" / name).read_bytes() == (stopped / name).read_bytes() for name in names}
+    save(out / "disk-comparison.json", same)
+    check(all(same.values()), "world or guard chunks changed on disk during the save-disabled interval")
+
+    with server(out, "cold", "inspect", password) as (boot, r):
+        owner_reply = native(r, "reservation-status", f"OWNER {context} ACTIVE 8")
+        rearm = probe(r, "arm")
+        save(out / "cold-admission.json", dict(owner=owner_reply[0], rearm=rearm))
+        check(rearm == "REFUSED java.io.IOException: fixture has transition history",
+              "cold server did not refuse rearm on the retained claim")
+        verify_template(r, scenario, out, "physical-guard", "cold-guard")
+        ages = cold_scene(r, out)
+        check(ages == [7] * 8, "cold plots differ from the last saved template")
+        boot.end(r)
+    retained_state(out, "cold-state")
+    for name in (*FILES, "physical-witness"):
+        check((out / "cold-state" / name).read_bytes() == (stopped / name).read_bytes(), "reopen altered " + name)
+    check(BOUNDARY_FILE.read_bytes() == raw, "reopen changed the diagnostic")
+    enrollment = registry.inspect(out / "owner.sqlite", slot)
+    check(tuple(enrollment[k] for k in ("trial", "cohort", "run", "world", "context", "attempted")) == (*key, 1),
+          "registry no longer owns the single attempt")
+    return dict(status="passed", world=world, seed=scenario.seed, mode=scenario.mode,
+                boundary=CRASH_BOUNDARIES[slot], live_mature=sum(block == WHEAT for block in live.values()),
+                cold_ages=ages, captured=len(frames), external_copies_after_kill=len(frames),
+                acknowledged=0, scheduler_receipts=0,
+                pending_start=True, claim="ACTIVE", rearm=rearm, harvest_performed=False)
+
+
 def trial(out, password, scenario, key):
     try:
+        if key[0] in CRASH_BOUNDARIES:
+            return crash_boundary_trial(out, password, scenario, key)
         return physical_trial(out, password, scenario, key)
     except Exception:
         # The server context manager has stopped its process before this snapshot.
         failed = out / "failure-state"
         failed.mkdir()
-        for path in (*FILES.values(), STAGING):
+        for path in (*FILES.values(), STAGING, BOUNDARY_FILE):
             if path.exists():
                 shutil.copyfile(path, failed/path.name)
         raise
@@ -311,10 +412,12 @@ def trial(out, password, scenario, key):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("slot", choices=MODES)
+    parser.add_argument("slot", choices=(*MODES, *CRASH_BOUNDARIES))
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
-    run(args.slot, args.output.resolve(), list(MODES), trial, modes=MODES, protocol="crop-physical-start-v1",
-        seeds={k:int(k.split("-")[1]) for k in MODES}, resource_inputs=inputs, build_fixture=setup,
+    modes = dict.fromkeys(CRASH_BOUNDARIES, "treatment") if args.slot in CRASH_BOUNDARIES else MODES
+    protocol = "crop-physical-crash-boundaries-v1" if args.slot in CRASH_BOUNDARIES else "crop-physical-start-v1"
+    run(args.slot, args.output.resolve(), list(modes), trial, modes=modes, protocol=protocol,
+        seeds={k:int(k.split("-")[1]) for k in modes}, resource_inputs=inputs, build_fixture=setup,
         measurement=Path(__file__))
