@@ -19,10 +19,12 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -36,14 +38,15 @@ public final class CropPublicationProbe {
         String mode = System.getenv("HEARTHBOUND_CF07_MODE");
         if (!"setup".equals(mode) && !"publish".equals(mode) && !"inspect".equals(mode)) return;
         var node = Commands.literal("hb-cf07").requires(s -> s.hasPermission(4));
+        boolean physical = CropTickWitness.physical(String.valueOf(System.getenv("HEARTHBOUND_TICK_SLOT")));
         var verbs = switch (mode) {
             case "setup" -> "reservation-claim-cut".equals(System.getenv("HEARTHBOUND_TICK_SLOT"))
-                ? new String[]{"identity", "incomplete", "claim-only"} : new String[]{"identity", "incomplete"};
+                ? new String[]{"identity", "incomplete", "claim-only"}
+                : physical ? new String[]{"identity", "incomplete", "physical-light", "physical-template"} : new String[]{"identity", "incomplete"};
             case "publish" -> new String[]{"sidecar", "journal", "ready"};
             default -> RESERVATION_TESTS.contains(String.valueOf(System.getenv("HEARTHBOUND_TICK_SLOT")))
                 ? new String[]{"inspect", "preflight", "reservation-status", "reservation-foreign", "reservation-foreign-acquire", "reservation-foreign-release"}
-                : CropTickWitness.physical(String.valueOf(System.getenv("HEARTHBOUND_TICK_SLOT")))
-                    ? new String[]{"inspect", "preflight", "reservation-status", "physical-guard"}
+                : physical ? new String[]{"inspect", "preflight", "reservation-status", "physical-guard", "physical-light"}
                     : new String[]{"inspect", "preflight", "reservation-status"};
         };
         for (String verb : verbs) node.then(Commands.literal(verb).executes(ctx -> {
@@ -143,6 +146,17 @@ public final class CropPublicationProbe {
         return new Enrollment(world, context, fields);
     }
 
+    private static String plotLight(ServerLevel level, EventScenarios.Choice choice) throws IOException {
+        var frame = new StringBuilder("LIGHT ").append(level.getGameTime());
+        for (var p : choice.targets()) {
+            if (p.x() < 0 || p.x() >= 4 || p.y() != 64 || p.z() < 0 || p.z() >= 2
+                    || level.getChunkSource().getChunkNow(p.x() >> 4, p.z() >> 4) == null)
+                throw new IOException("unavailable physical light probe");
+            frame.append(' ').append(level.getBrightness(LightLayer.BLOCK, new BlockPos(p.x(), p.y(), p.z())));
+        }
+        return frame.toString();
+    }
+
     private static String apply(ServerLevel level, Path root, String verb, EventScenarios.Scenario scenario) throws IOException {
         return apply(level, root, verb, scenario, enrollment(level, root, scenario));
     }
@@ -158,6 +172,16 @@ public final class CropPublicationProbe {
         var claimFile = root.resolve("cf07-reservations");
         var storage = level.getDataStorage();
         MarkerData marker = storage.get(MarkerData::load, MARKER);
+        if ("setup".equals(System.getenv("HEARTHBOUND_CF07_MODE"))
+                && (verb.equals("physical-light") || verb.equals("physical-template"))) {
+            if (!CropTickWitness.physical(scenario.trialId()) || !scenario.trialId().equals(System.getenv("HEARTHBOUND_TICK_SLOT"))
+                    || marker != null || !Files.notExists(root.resolve("data/" + MARKER + ".dat"))
+                    || !Files.notExists(side) || !Files.notExists(journal) || !Files.notExists(claimFile))
+                throw new IOException("unverified or previously published setup");
+            var choice = scenario.choices().get(0);
+            return verb.equals("physical-light") ? plotLight(level, choice)
+                    : "GUARD " + CropGuardWitness.capture(level, choice).evidence();
+        }
         if (verb.equals("incomplete") || verb.equals("claim-only")) {
             if (verb.equals("claim-only") && !scenario.trialId().equals("reservation-claim-cut"))
                 throw new IOException("wrong publication cut slot");
@@ -178,12 +202,13 @@ public final class CropPublicationProbe {
         }
         if (!world.toString().equals(marker.world) || !run.equals(marker.run) || !context.digest().equals(marker.digest))
             throw new IOException("marker binding disagreement");
-        if (verb.equals("physical-guard")) {
+        if (verb.equals("physical-guard") || verb.equals("physical-light")) {
             if (!CropTickWitness.physical(scenario.trialId()) || !scenario.trialId().equals(System.getenv("HEARTHBOUND_TICK_SLOT"))
                     || !marker.state.equals("READY") || !Arrays.equals(read(side, 8192), context.canonical()))
                 throw new IOException("unverified physical observer");
             reservations.state();
-            return "GUARD " + CropGuardWitness.capture(level, scenario.choices().get(0)).evidence();
+            var choice = scenario.choices().get(0);
+            return verb.equals("physical-light") ? plotLight(level, choice) : "GUARD " + CropGuardWitness.capture(level, choice).evidence();
         }
         if (verb.startsWith("reservation-")) {
             if (!marker.state.equals("READY") || !Arrays.equals(read(side, 8192), context.canonical()))

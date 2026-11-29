@@ -50,7 +50,7 @@ def persist(path, payload):
 
 
 def run(slot, out, cases=CASES, sham_trial=None, *, configs=None, protocol=None, measurement=None, setup=None, modes=None,
-        seeds=None, resource_inputs=None):
+        seeds=None, resource_inputs=None, build_fixture=None):
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     check(commit == os.environ["HEARTHBOUND_EXPECTED_COMMIT"] and slot == os.environ["HEARTHBOUND_TICK_SLOT"],
           "workflow and checkout disagree")
@@ -96,12 +96,15 @@ def run(slot, out, cases=CASES, sham_trial=None, *, configs=None, protocol=None,
             (INPUT / "binding").write_text("\n".join((world, *resources, key[-1], "")))
             shutil.copyfile(INPUT / "binding", out / "binding")
             result["world"] = world
-            prepare_plots(r)
-            r.run("forceload add -3 -3 6 4")
-            r.run("setblock 5 64 3 minecraft:chest")
-            r.run("item replace block 5 64 3 container.0 with minecraft:stone 3")
-            r.run("kill @e[type=item,x=-3,y=61,z=-3,dx=9,dy=7,dz=7]")
-            vanilla(r)
+            if build_fixture is None:
+                prepare_plots(r)
+                r.run("forceload add -3 -3 6 4")
+                r.run("setblock 5 64 3 minecraft:chest")
+                r.run("item replace block 5 64 3 container.0 with minecraft:stone 3")
+                r.run("kill @e[type=item,x=-3,y=61,z=-3,dx=9,dy=7,dz=7]")
+                vanilla(r)
+            else:
+                build_fixture(r, s, out)
             if setup is not None:
                 setup(r, s)
             native(r, "incomplete", "incomplete")

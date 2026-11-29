@@ -82,19 +82,56 @@ def inputs(out, r, pid, props, source, cohort):
     return cohort, fixture_sha(), sha(canonical(build)), sha(canonical(no_harvest)), sha(canonical(measure))
 
 
-def setup(r, scenario):
+def wait_for_light(r, minimum_tick=0):
+    deadline = time.monotonic() + 20
+    while True:
+        reply = native(r, "physical-light", r"LIGHT (\d+)((?: \d+){8})")
+        tick = int(reply[1])
+        values = [int(v) for v in reply[2].split()]
+        check(tick <= 1000 and time.monotonic() < deadline, "physical light readiness deadline")
+        if min(values) >= 9 and tick >= minimum_tick:
+            return dict(tick=tick, lights=values)
+        time.sleep(.1)
+
+
+def verify_template(r, scenario, out, command, stage):
+    raw = native(r, command, r"GUARD (.+)")[1].encode()
+    persist(out/(stage+".json"), raw)
+    verify_guard(json.loads(raw, object_pairs_hook=strict_object), crop_states(scenario, scenario.trial_id, 0))
+
+
+def setup(r, scenario, out):
     for name, value in RULES.items():
         r.require(f"gamerule {name} {value}", value)
-    r.run("fill -3 61 -3 6 68 4 minecraft:stone")
-    r.run("fill -2 64 -2 5 67 3 minecraft:air")
-    r.run("fill -3 68 -3 6 68 4 minecraft:glowstone")
-    r.run("setblock -1 63 -1 minecraft:water[level=0]")
-    r.run("fill 0 63 0 3 63 1 minecraft:farmland[moisture=7]")
-    r.run("fill 0 64 0 3 64 1 minecraft:wheat[age=7]")
-    r.run("setblock 5 64 3 minecraft:chest[facing=north,type=single,waterlogged=false]")
-    r.run("item replace block 5 64 3 container.0 with minecraft:stone 3")
-    r.run(f"kill @e[type=!minecraft:player,{GUARD}]")
+    r.require("forceload add -3 -3 6 4", "force loaded")
+    deadline = time.monotonic()+20
+    for x,z in ((-3,-3),(-3,4),(6,-3),(6,4)):
+        while "test passed" not in r.run(f"execute if loaded {x} 64 {z}").lower():
+            check(time.monotonic() < deadline, "fixture guard chunks unavailable")
+            time.sleep(.1)
+
+    # Clear only preexisting loose items, before constructing or planting any plot.
+    initial = r.run(f"execute if entity @e[type=minecraft:item,{GUARD}]")
+    if "test passed" in initial.lower():
+        r.require(f"kill @e[type=minecraft:item,{GUARD}]", "killed")
+    else:
+        check("test failed" in initial.lower(), "unexpected item census response")
     r.require(f"execute unless entity @e[{GUARD}]", "test passed")
+    r.require("fill -3 61 -3 6 68 4 minecraft:stone", "successfully filled")
+    r.require("fill -2 64 -2 5 67 3 minecraft:air", "successfully filled 192 block")
+    r.require("fill -3 68 -3 6 68 4 minecraft:glowstone", "successfully filled 80 block")
+    r.require("setblock -1 63 -1 minecraft:water[level=0]", "changed the block")
+    r.require("fill 0 63 0 3 63 1 minecraft:farmland[moisture=7]", "successfully filled 8 block")
+    r.require("setblock 5 64 3 minecraft:chest[facing=north,type=single,waterlogged=false]", "changed the block")
+    r.require("item replace block 5 64 3 container.0 with minecraft:stone 3", "replaced a slot")
+    before = wait_for_light(r)
+    save(out/"light-before-plant.json", before)
+    r.require("fill 0 64 0 3 64 1 minecraft:wheat[age=7]", "successfully filled 8 block")
+    verify_template(r, scenario, out, "physical-template", "setup-immediate")
+    first = wait_for_light(r)
+    settled = wait_for_light(r, first["tick"]+20)
+    save(out/"light-after-plant.json", dict(first=first,settled=settled))
+    verify_template(r, scenario, out, "physical-template", "setup-settled")
 
 
 def reserve_buffer(key):
@@ -188,6 +225,7 @@ def physical_trial(out, password, scenario, key):
         pid = int(native(r, "inspect", "READY")[1])
         for name, value in RULES.items():
             r.require("gamerule "+name, value)
+        verify_template(r, scenario, out, "physical-guard", "ready-before-arm")
         check(probe(r, "arm").startswith("RUNNING "), "arm refused")
         deadline = time.monotonic()+110
         for index in range(nrows):
@@ -278,5 +316,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     run(args.slot, args.output.resolve(), list(MODES), trial, modes=MODES, protocol="crop-physical-start-v1",
-        seeds={k:int(k.split("-")[1]) for k in MODES}, resource_inputs=inputs, setup=setup,
+        seeds={k:int(k.split("-")[1]) for k in MODES}, resource_inputs=inputs, build_fixture=setup,
         measurement=Path(__file__))
