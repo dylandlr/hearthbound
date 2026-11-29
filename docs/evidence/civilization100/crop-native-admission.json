@@ -1,0 +1,1279 @@
+{
+  "final": {
+    "geometry": {
+      "source": "ae33d6b1731400352d36d60e2c0b3235f34d8582",
+      "run": "46202101614",
+      "attempt": "1",
+      "all_verified": true,
+      "verified": 5,
+      "planned": 5,
+      "slots": [
+        {
+          "slot": "sham-unloaded",
+          "artifact": 15287770104,
+          "archive_sha256": "01ac9869459344352fca03d70c02d12945b51065981992608d232d599a018d7d",
+          "status": "verified",
+          "world": "16bb5a3d-08bb-4774-833d-f8b91d92487b",
+          "cohort": "50a681f41072bb1c677007c4909fe1a572b8835ed39fd6fc9f5739dc51f394bb",
+          "rejection": "UNLOADED 200000 200000",
+          "held_tick": 1200,
+          "journal_sha256": "60f29dfa5dc6beb2695e5ab08c03673a442ce5653b5df4203c20dbd0f48a0e05",
+          "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+        },
+        {
+          "slot": "sham-guard-edge",
+          "artifact": 15286679217,
+          "archive_sha256": "a3c46926644c7bde688e53b841a1a031d7c05044eb22c0439c0b0abc7028e2dc",
+          "status": "verified",
+          "world": "1d4b881a-e4ea-4bac-8ca0-099679d3da16",
+          "cohort": "50a681f41072bb1c677007c4909fe1a572b8835ed39fd6fc9f5739dc51f394bb",
+          "rejection": "UNLOADED 20003 20000",
+          "held_tick": 1200,
+          "journal_sha256": "8f937e0152a7230528ff5b172a12f4f32cc239e6bf1ce85627b5e1766eb92a66",
+          "forced_tickets": "5 force loaded chunks were found in minecraft:overworld at: [0, -1], [-1, -1], [0, 0], [-1, 0], [20000, 20000]"
+        },
+        {
+          "slot": "sham-build-height",
+          "artifact": 15287397521,
+          "archive_sha256": "346a191bda4cc2535d576f31b13bf6ce209fa40c71321a9d86b67af3d1cb4325",
+          "status": "verified",
+          "world": "41852429-f8b4-4b6d-a909-5d7f913ad695",
+          "cohort": "50a681f41072bb1c677007c4909fe1a572b8835ed39fd6fc9f5739dc51f394bb",
+          "rejection": "BOUNDS",
+          "held_tick": 1200,
+          "journal_sha256": "84b988dfbfca4d571af117fc51d53f49a65e84e0a3240ac448efc31f565e25c4",
+          "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+        },
+        {
+          "slot": "sham-world-limit",
+          "artifact": 15286409629,
+          "archive_sha256": "310618ac16fa4884c4caeb76e6fdeaf7f67c8a9b846f3c4d33d391489cb6e8b6",
+          "status": "verified",
+          "world": "de303df5-cf9c-4f82-aee9-c957beb0f465",
+          "cohort": "50a681f41072bb1c677007c4909fe1a572b8835ed39fd6fc9f5739dc51f394bb",
+          "rejection": "BOUNDS",
+          "held_tick": 1200,
+          "journal_sha256": "8a645b0f1842b5c3aa908ccf9129b3733ea4330d14e47fa26fc224ece8cd8d48",
+          "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+        },
+        {
+          "slot": "sham-packed",
+          "artifact": 15286349264,
+          "archive_sha256": "88261741d6ebf369376475010b6d61e85cac126b940cc4adba53fab6d0220fc0",
+          "status": "verified",
+          "world": "514a3ea1-9d22-4891-b076-ea6381855f5b",
+          "cohort": "50a681f41072bb1c677007c4909fe1a572b8835ed39fd6fc9f5739dc51f394bb",
+          "rejection": "BOUNDS",
+          "held_tick": 1200,
+          "journal_sha256": "0dfae81199f6b03f762eb34ac7dd926bb384a8ce082c8bf133f02c58abcfc119",
+          "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+        }
+      ]
+    },
+    "custody": {
+      "source": "ae33d6b1731400352d36d60e2c0b3235f34d8582",
+      "run_id": "46202101584",
+      "attempt": "1",
+      "all_verified": false,
+      "slots": [
+        {
+          "slot": "sham-custody-farm",
+          "artifact_id": 15287286023,
+          "archive_sha256": "9aabc737237dee5155c4bf8e7cc6f5ca17259c9fd473c049c1cb6bf3615ec9cf",
+          "verified": false,
+          "runner_status": "no native result",
+          "build_status": "TIMED_OUT",
+          "process_exit_code": 124,
+          "build_exit_code": null,
+          "errors": [
+            "TimeoutExpired: Command '['/home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.8/bin/gradle', '--no-daemon', '--console=plain', '--stacktrace', '--info', '-PhearthboundBuildEvidenceDir=/home/runner/work/hearthbound/hearthbound/tick-build', 'captureHearthboundBuildEnvironment', 'compileJava', 'compileTestJava']' timed out after 1200 seconds"
+          ],
+          "log_finalized": false,
+          "archive_log_sha256": "7ebbc46a55e932390341993021d5220771025b643ccfb67403e326032851be9f",
+          "world": null
+        },
+        {
+          "slot": "sham-custody-orphan",
+          "artifact_id": 15286403352,
+          "archive_sha256": "4f4f9a2a17b07fc843d292072ab49514d1a6d9dba5ebc0b29e0ab97bc372022c",
+          "world": "35c57ba1-5206-43e0-9d55-50efe6d7534f",
+          "context": "18a4a7f662ea4e7c53833ba968c2a79392483a857f3ace894eef1d65416e8ebf",
+          "journal_sha256": "646de1c4173aa133c269017042d387cd7f7a11fb823656e11a36389c5b4acf0d",
+          "verified": true,
+          "phases": [
+            "HARVESTING"
+          ],
+          "citizen": "9477f35f-381f-4700-b026-d6ab4a2101a6",
+          "seed_in_cargo": 1,
+          "cold_reopen": true,
+          "origin": "manually seeded orphan HARVESTING state; recovery compatibility only"
+        }
+      ]
+    },
+    "sham_recovery": {
+      "source": "ae33d6b1731400352d36d60e2c0b3235f34d8582",
+      "run": "46202101566",
+      "attempt": "1",
+      "all_verified": true,
+      "slots": [
+        {
+          "slot": "sham-nominal",
+          "world": "9d7e8416-e30c-46a3-94e7-3ffaf52142ec",
+          "artifact": 15287085462,
+          "sha256": "289700af1851e13e9ea39ca2d519cc0b95d56e4334f6d5dbf08f05667f70c4e5",
+          "durable": 14,
+          "interrupted": {
+            "settled": 2,
+            "held": false
+          },
+          "final": {
+            "settled": 2,
+            "held": false
+          },
+          "rejected_edits": [
+            [
+              "start",
+              "transition"
+            ],
+            [
+              "start",
+              "previous"
+            ],
+            [
+              "start",
+              "tick"
+            ],
+            [
+              "start",
+              "chest"
+            ],
+            [
+              "end",
+              "transition"
+            ],
+            [
+              "end",
+              "previous"
+            ],
+            [
+              "end",
+              "tick"
+            ],
+            [
+              "end",
+              "chest"
+            ]
+          ],
+          "verified": true
+        },
+        {
+          "slot": "sham-start-capture",
+          "world": "831ec722-749b-40f9-b940-ddd0fe763eaf",
+          "artifact": 15287425909,
+          "sha256": "c2a90800d9af7e3c621370bde35f7c57eb0f83d10e78f014f64b0bd46b496992",
+          "durable": 3,
+          "interrupted": {
+            "settled": 0,
+            "held": true
+          },
+          "final": {
+            "settled": 0,
+            "held": true
+          },
+          "rejected_edits": [],
+          "verified": true
+        },
+        {
+          "slot": "sham-start-receipt",
+          "world": "5e0cb4e2-e087-4db7-a81b-cc16c6f5e35d",
+          "artifact": 15286124509,
+          "sha256": "63bd5d10d20ed9e72d3a6f93962d6f10af784268fa2b31ad9d3dbfb89378430a",
+          "durable": 4,
+          "interrupted": {
+            "settled": 0,
+            "held": true
+          },
+          "final": {
+            "settled": 1,
+            "held": false
+          },
+          "rejected_edits": [],
+          "verified": true
+        },
+        {
+          "slot": "sham-start-ack",
+          "world": "b44d357c-af2e-4d75-ac2f-39a1f22e3816",
+          "artifact": 15287116020,
+          "sha256": "27f0f428012513028dc2f9746df60faa1103a7d32cddc0c2309a48a810c88c4f",
+          "durable": 4,
+          "interrupted": {
+            "settled": 1,
+            "held": false
+          },
+          "final": {
+            "settled": 1,
+            "held": false
+          },
+          "rejected_edits": [],
+          "verified": true
+        },
+        {
+          "slot": "sham-end-capture",
+          "world": "5a3ab2cd-9fbd-4e0f-9abf-2bc1981e2ab3",
+          "artifact": 15287411732,
+          "sha256": "7833f41d7b3d22e2ed229d041822067c6ab2e4b26bca0eb351d2aed748eff9aa",
+          "durable": 7,
+          "interrupted": {
+            "settled": 1,
+            "held": true
+          },
+          "final": {
+            "settled": 1,
+            "held": true
+          },
+          "rejected_edits": [],
+          "verified": true
+        },
+        {
+          "slot": "sham-end-receipt",
+          "world": "48837b76-d5a5-400d-a6c0-55259ce49a9f",
+          "artifact": 15287071468,
+          "sha256": "2052002e2dcd74fff1ea0e9957fea2e288402cba8fe698ee9dda7368e0b7308c",
+          "durable": 8,
+          "interrupted": {
+            "settled": 1,
+            "held": true
+          },
+          "final": {
+            "settled": 2,
+            "held": false
+          },
+          "rejected_edits": [],
+          "verified": true
+        },
+        {
+          "slot": "sham-end-ack",
+          "world": "88a4098a-ca67-4fb7-a860-919981dee34b",
+          "artifact": 15287635023,
+          "sha256": "4556ebc731c60e5761f20a9751cef1c3a45b776d80950fa654914c7355c63e52",
+          "durable": 8,
+          "interrupted": {
+            "settled": 2,
+            "held": false
+          },
+          "final": {
+            "settled": 2,
+            "held": false
+          },
+          "rejected_edits": [],
+          "verified": true
+        }
+      ]
+    },
+    "sham_preflight": {
+      "world": "5e1c2eb9-6cea-4a4e-99ab-8d1539affcb5",
+      "sha256": "bac3df4b9e0972f53133f23fd7605ac087abe56391a83d6549b0c9b1215ca152",
+      "artifact": 15287291996,
+      "checks": [
+        "ADMITTED",
+        "BOUNDS",
+        "ADMITTED",
+        "SUPPORT 3 64 1",
+        "CROP 3 64 1",
+        "CROP 3 64 1",
+        "CROP 3 64 1"
+      ],
+      "observed_tick": 1200
+    }
+  },
+  "local": [
+    {
+      "attempt": null,
+      "disposition": "PREFLIGHT_HELD",
+      "observed_tick": 1200,
+      "rejection": "UNLOADED 200000 200000",
+      "run_id": null,
+      "slot": "sham-unloaded",
+      "source": "ae33d6b1731400352d36d60e2c0b3235f34d8582",
+      "status": "passed",
+      "world": "4d3fc525-1b9a-4446-af06-125c8f971e1d",
+      "scheduled_refusal": "UNLOADED 200000 200000",
+      "journal_sha256": "886a2dfe971855dd38338a4207366a409ea6d2bca115076f52daf37a6f631a08",
+      "transcript_sha256": "4955e71f2f54930995199b5222d3cc7e136ea14e832aa132814f42233fa1efec",
+      "cold_files": {
+        "before": {
+          "chunk": [
+            200000,
+            200000
+          ],
+          "files": []
+        },
+        "after": {
+          "chunk": [
+            200000,
+            200000
+          ],
+          "files": []
+        }
+      }
+    },
+    {
+      "attempt": null,
+      "disposition": "PREFLIGHT_HELD",
+      "observed_tick": 1200,
+      "rejection": "UNLOADED 20003 20000",
+      "run_id": null,
+      "slot": "sham-guard-edge",
+      "source": "ae33d6b1731400352d36d60e2c0b3235f34d8582",
+      "status": "passed",
+      "world": "fca48b81-0e12-449c-bf98-4145703b7522",
+      "scheduled_refusal": "UNLOADED 20003 20000",
+      "journal_sha256": "a8bcf549d8fe15aaa2a7851e6a0308e703cbc883648d068e3b2155b2c3a8981f",
+      "transcript_sha256": "f2eb7a9d33ae41135154feb9ee7749e5842ce3520f2e2e7bf949d096577ec0d2",
+      "forced_reads": [
+        "5 force loaded chunks were found in minecraft:overworld at: [0, -1], [-1, -1], [0, 0], [-1, 0], [20000, 20000]",
+        "5 force loaded chunks were found in minecraft:overworld at: [0, -1], [-1, -1], [0, 0], [-1, 0], [20000, 20000]"
+      ]
+    },
+    {
+      "attempt": null,
+      "phases": [
+        "FARM_SEED",
+        "FARM_CROP",
+        "FARM_RETURN_SEED",
+        "HELD"
+      ],
+      "run_id": null,
+      "slot": "sham-custody-farm",
+      "source": "ae33d6b1731400352d36d60e2c0b3235f34d8582",
+      "start": "PREFLIGHT_HELD 2 0 1200",
+      "status": "passed",
+      "world": "22b57710-14dc-4279-ab24-72decb876882",
+      "scheduled_refusal": "CUSTODY_LEASE",
+      "journal_sha256": "6cf49836dbefad8bf7810e1008d077ca954159c16912fdaead87288462e2f05d",
+      "transcript_sha256": "fc4db9c425c8a9e2f1ca1679b831a00e972fccd64cb486d2f1159fa73c8e88eb",
+      "paired_observations": [
+        {
+          "after": {
+            "active": true,
+            "actor_uuid": "Aster · harvest replant has the following entity data: [I; -2009422312, -1520743188, -1129224770, 760659203]\n",
+            "cargo": {},
+            "cargo_nbt": "Found no elements matching ForgeData.\"hearthbound.village_economy.v0_23\".cargo",
+            "citizen": "883aa618-a55b-4cec-bcb1-65be2d56bd03",
+            "depot_nbt": "5, 64, -4 has the following block data: [{Slot: 0b, id: \"minecraft:wheat_seeds\", Count: 2b}]\n",
+            "learning_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "leases": {
+              "crop:274877907008": "671b2a19-e07c-47b4-b4ad-50e13dda3c44",
+              "wheat:1649267425344": "671b2a19-e07c-47b4-b4ad-50e13dda3c44"
+            },
+            "option": "Aster · harvest replant has the following entity data: [I; 1729833497, -528726092, -1263709983, 1037712452]\n",
+            "phase": "FARM_SEED",
+            "reason": "",
+            "samples": 0
+          },
+          "before": {
+            "active": true,
+            "actor_uuid": "Aster · harvest replant has the following entity data: [I; -2009422312, -1520743188, -1129224770, 760659203]\n",
+            "cargo": {},
+            "cargo_nbt": "Found no elements matching ForgeData.\"hearthbound.village_economy.v0_23\".cargo",
+            "citizen": "883aa618-a55b-4cec-bcb1-65be2d56bd03",
+            "depot_nbt": "5, 64, -4 has the following block data: [{Slot: 0b, id: \"minecraft:wheat_seeds\", Count: 2b}]\n",
+            "learning_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "leases": {
+              "crop:274877907008": "671b2a19-e07c-47b4-b4ad-50e13dda3c44",
+              "wheat:1649267425344": "671b2a19-e07c-47b4-b4ad-50e13dda3c44"
+            },
+            "option": "Aster · harvest replant has the following entity data: [I; 1729833497, -528726092, -1263709983, 1037712452]\n",
+            "phase": "FARM_SEED",
+            "reason": "",
+            "samples": 0
+          },
+          "phase": "FARM_SEED"
+        },
+        {
+          "after": {
+            "active": true,
+            "actor_uuid": "Aster · harvest replant has the following entity data: [I; -2009422312, -1520743188, -1129224770, 760659203]\n",
+            "cargo": {
+              "minecraft:wheat_seeds": 1
+            },
+            "cargo_nbt": "Aster · harvest replant has the following entity data: [{id: \"minecraft:wheat_seeds\", Count: 1b}]",
+            "citizen": "883aa618-a55b-4cec-bcb1-65be2d56bd03",
+            "depot_nbt": "5, 64, -4 has the following block data: [{Slot: 0b, id: \"minecraft:wheat_seeds\", Count: 1b}]\n",
+            "learning_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "leases": {
+              "crop:274877907008": "671b2a19-e07c-47b4-b4ad-50e13dda3c44",
+              "wheat:1649267425344": "671b2a19-e07c-47b4-b4ad-50e13dda3c44"
+            },
+            "option": "Aster · harvest replant has the following entity data: [I; 1729833497, -528726092, -1263709983, 1037712452]\n",
+            "phase": "FARM_CROP",
+            "reason": "",
+            "samples": 0
+          },
+          "before": {
+            "active": true,
+            "actor_uuid": "Aster · harvest replant has the following entity data: [I; -2009422312, -1520743188, -1129224770, 760659203]\n",
+            "cargo": {
+              "minecraft:wheat_seeds": 1
+            },
+            "cargo_nbt": "Aster · harvest replant has the following entity data: [{id: \"minecraft:wheat_seeds\", Count: 1b}]",
+            "citizen": "883aa618-a55b-4cec-bcb1-65be2d56bd03",
+            "depot_nbt": "5, 64, -4 has the following block data: [{Slot: 0b, id: \"minecraft:wheat_seeds\", Count: 1b}]\n",
+            "learning_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "leases": {
+              "crop:274877907008": "671b2a19-e07c-47b4-b4ad-50e13dda3c44",
+              "wheat:1649267425344": "671b2a19-e07c-47b4-b4ad-50e13dda3c44"
+            },
+            "option": "Aster · harvest replant has the following entity data: [I; 1729833497, -528726092, -1263709983, 1037712452]\n",
+            "phase": "FARM_CROP",
+            "reason": "",
+            "samples": 0
+          },
+          "phase": "FARM_CROP"
+        },
+        {
+          "after": {
+            "active": true,
+            "actor_uuid": "Aster · harvest replant has the following entity data: [I; -2009422312, -1520743188, -1129224770, 760659203]\n",
+            "cargo": {
+              "minecraft:wheat_seeds": 1
+            },
+            "cargo_nbt": "Aster · harvest replant has the following entity data: [{id: \"minecraft:wheat_seeds\", Count: 1b}]",
+            "citizen": "883aa618-a55b-4cec-bcb1-65be2d56bd03",
+            "depot_nbt": "5, 64, -4 has the following block data: [{Slot: 0b, id: \"minecraft:wheat_seeds\", Count: 1b}]\n",
+            "learning_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "leases": {
+              "crop:274877907008": "671b2a19-e07c-47b4-b4ad-50e13dda3c44",
+              "wheat:1649267425344": "671b2a19-e07c-47b4-b4ad-50e13dda3c44"
+            },
+            "option": "Aster · harvest replant has the following entity data: [I; 1729833497, -528726092, -1263709983, 1037712452]\n",
+            "phase": "FARM_RETURN_SEED",
+            "reason": "",
+            "samples": 0
+          },
+          "before": {
+            "active": true,
+            "actor_uuid": "Aster · harvest replant has the following entity data: [I; -2009422312, -1520743188, -1129224770, 760659203]\n",
+            "cargo": {
+              "minecraft:wheat_seeds": 1
+            },
+            "cargo_nbt": "Aster · harvest replant has the following entity data: [{id: \"minecraft:wheat_seeds\", Count: 1b}]",
+            "citizen": "883aa618-a55b-4cec-bcb1-65be2d56bd03",
+            "depot_nbt": "5, 64, -4 has the following block data: [{Slot: 0b, id: \"minecraft:wheat_seeds\", Count: 1b}]\n",
+            "learning_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "leases": {
+              "crop:274877907008": "671b2a19-e07c-47b4-b4ad-50e13dda3c44",
+              "wheat:1649267425344": "671b2a19-e07c-47b4-b4ad-50e13dda3c44"
+            },
+            "option": "Aster · harvest replant has the following entity data: [I; 1729833497, -528726092, -1263709983, 1037712452]\n",
+            "phase": "FARM_RETURN_SEED",
+            "reason": "",
+            "samples": 0
+          },
+          "phase": "FARM_RETURN_SEED"
+        },
+        {
+          "after": {
+            "active": true,
+            "actor_uuid": "Aster · harvest replant has the following entity data: [I; -2009422312, -1520743188, -1129224770, 760659203]\n",
+            "cargo": {
+              "minecraft:wheat_seeds": 1
+            },
+            "cargo_nbt": "Aster · harvest replant has the following entity data: [{id: \"minecraft:wheat_seeds\", Count: 1b}]",
+            "citizen": "883aa618-a55b-4cec-bcb1-65be2d56bd03",
+            "depot_nbt": "5, 64, -4 has the following block data: [{Slot: 0b, id: \"minecraft:wheat_seeds\", Count: 1b}]\n",
+            "learning_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "leases": {
+              "crop:274877907008": "671b2a19-e07c-47b4-b4ad-50e13dda3c44",
+              "wheat:1649267425344": "671b2a19-e07c-47b4-b4ad-50e13dda3c44"
+            },
+            "option": "Aster · harvest replant has the following entity data: [I; 1729833497, -528726092, -1263709983, 1037712452]\n",
+            "phase": "HELD",
+            "reason": "OPERATOR_STOP_WITH_OWNED_WORK",
+            "samples": 0
+          },
+          "before": {
+            "active": true,
+            "actor_uuid": "Aster · harvest replant has the following entity data: [I; -2009422312, -1520743188, -1129224770, 760659203]\n",
+            "cargo": {
+              "minecraft:wheat_seeds": 1
+            },
+            "cargo_nbt": "Aster · harvest replant has the following entity data: [{id: \"minecraft:wheat_seeds\", Count: 1b}]",
+            "citizen": "883aa618-a55b-4cec-bcb1-65be2d56bd03",
+            "depot_nbt": "5, 64, -4 has the following block data: [{Slot: 0b, id: \"minecraft:wheat_seeds\", Count: 1b}]\n",
+            "learning_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "leases": {
+              "crop:274877907008": "671b2a19-e07c-47b4-b4ad-50e13dda3c44",
+              "wheat:1649267425344": "671b2a19-e07c-47b4-b4ad-50e13dda3c44"
+            },
+            "option": "Aster · harvest replant has the following entity data: [I; 1729833497, -528726092, -1263709983, 1037712452]\n",
+            "phase": "HELD",
+            "reason": "OPERATOR_STOP_WITH_OWNED_WORK",
+            "samples": 0
+          },
+          "phase": "HELD"
+        }
+      ]
+    },
+    {
+      "world": "48c1c2d0-348c-4853-af8a-314b31ed4bb9",
+      "source": "ae33d6b1731400352d36d60e2c0b3235f34d8582",
+      "slot": "border-hold",
+      "status": "passed",
+      "terminal": "PREFLIGHT_HELD",
+      "at_tick": 1200,
+      "rejection": "BOUNDS",
+      "receipts": 0,
+      "pending": false,
+      "cursor": -1,
+      "snapshots": [
+        {
+          "phase": "before",
+          "tick": 1199,
+          "sha256": "78bca46eef069bfd0d1893ced21ca6825b13bcb1d1c0f134b8ff0396d843a17c"
+        },
+        {
+          "phase": "after",
+          "tick": 1199,
+          "sha256": "a449aa2fe5414cfccafb810403b404e3834cace5b6b913843ffe9e937216af03"
+        }
+      ],
+      "ready_and_final_journal_sha256": "2322bd8e99681d02b316c8d80ceed8212a11e10deee652323221380a9a10d09c",
+      "rcon_sha256": "2e69d6267c67fae09776d5aa0effa64e085de8122c72a9c6c9912aa08059b708"
+    }
+  ],
+  "earlier": {
+    "46201887031": {
+      "source": "562fbb07e0a7c159e317ee208cfbd6700f41cefb",
+      "run": "46201887031",
+      "attempt": "1",
+      "all_verified": true,
+      "verified": 5,
+      "planned": 5,
+      "slots": [
+        {
+          "slot": "sham-unloaded",
+          "artifact": 15287140227,
+          "archive_sha256": "269c9154455dbfc45e2f8454d916a04b462890cd58563c90db7c669d9cd66c69",
+          "status": "verified",
+          "world": "d2e8ac43-54f4-497b-bc13-736911eb0173",
+          "cohort": "467aa4ae3380188388781166109d5a21c5401e409e42ad029c6c45891aaf9501",
+          "rejection": "UNLOADED 200000 200000",
+          "held_tick": 1200,
+          "journal_sha256": "2c3f204f73b53a66387c8ac47f2304e9bf271f167b8b43748aa7eaba01ef273f",
+          "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+        },
+        {
+          "slot": "sham-guard-edge",
+          "artifact": 15285504688,
+          "archive_sha256": "27eff76c5d614a6652c92a453da09fcff94b446d751aa72359ed264b4df054bf",
+          "status": "verified",
+          "world": "00c82a5a-b74d-45f8-b3f1-170f174a6eba",
+          "cohort": "467aa4ae3380188388781166109d5a21c5401e409e42ad029c6c45891aaf9501",
+          "rejection": "UNLOADED 20003 20000",
+          "held_tick": 1200,
+          "journal_sha256": "7709ad4fd6a7a192564088ed562aac8d3f6c1480cf51161de916495477fc9b09",
+          "forced_tickets": "5 force loaded chunks were found in minecraft:overworld at: [0, -1], [-1, -1], [0, 0], [-1, 0], [20000, 20000]"
+        },
+        {
+          "slot": "sham-build-height",
+          "artifact": 15286192991,
+          "archive_sha256": "1d69d9cad47b72a09ce599ba4bcff762af8ded9eaad4dc191a0027a9166f1d68",
+          "status": "verified",
+          "world": "07990e9c-aeef-4e19-a708-a4eb023ca917",
+          "cohort": "467aa4ae3380188388781166109d5a21c5401e409e42ad029c6c45891aaf9501",
+          "rejection": "BOUNDS",
+          "held_tick": 1200,
+          "journal_sha256": "cd162f29eb49423fe85a740fb539e4b880193dfb89dc1ab957b0e5ad56859452",
+          "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+        },
+        {
+          "slot": "sham-world-limit",
+          "artifact": 15286183367,
+          "archive_sha256": "c861c6ecd48f7d7cbcf198743e55741de566599a267b7ab6b00ff0441466485a",
+          "status": "verified",
+          "world": "c12da4a0-b68c-42ab-ba11-24930342d5b9",
+          "cohort": "467aa4ae3380188388781166109d5a21c5401e409e42ad029c6c45891aaf9501",
+          "rejection": "BOUNDS",
+          "held_tick": 1200,
+          "journal_sha256": "cf8e6c32d006af639fe7a7fa2c1ed4ed045d4331d333c98cc3ec273d875e2844",
+          "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+        },
+        {
+          "slot": "sham-packed",
+          "artifact": 15286936149,
+          "archive_sha256": "ebc0ac4287e91691625f725c442a1588810d7917c8487dea61d3db13c7646788",
+          "status": "verified",
+          "world": "6909a85d-be1a-4fa7-af1f-27e50f91be25",
+          "cohort": "467aa4ae3380188388781166109d5a21c5401e409e42ad029c6c45891aaf9501",
+          "rejection": "BOUNDS",
+          "held_tick": 1200,
+          "journal_sha256": "be5947adbc1c95857704e2059c21d23efe86e7db0e890143531963742a4fb486",
+          "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+        }
+      ]
+    },
+    "46201966376": {
+      "source": "d6878ba73d88ef3b73c875a6f9f21d753a48769a",
+      "run": "46201966376",
+      "attempt": "1",
+      "all_verified": true,
+      "verified": 5,
+      "planned": 5,
+      "slots": [
+        {
+          "slot": "sham-unloaded",
+          "artifact": 15286904183,
+          "archive_sha256": "1b8f869ffe9072bed08a4eefe970b04c673ba57d2ff5e0e0cdcbf0651935299f",
+          "status": "verified",
+          "world": "0e29a6bf-e725-4599-86e1-b779d89565a4",
+          "cohort": "5c43a3b48bba22fc16e8c418e692b4b03d2b80aa914c6bc5c9e8cf35703d7117",
+          "rejection": "UNLOADED 200000 200000",
+          "held_tick": 1200,
+          "journal_sha256": "be11d95d0660eed36054948f55a41ab7fa6046c670c2fc220f5b3b703c562066",
+          "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+        },
+        {
+          "slot": "sham-guard-edge",
+          "artifact": 15287236103,
+          "archive_sha256": "d0f2f9ee6a8b69b2aae60f8e9a89bf084e6b4cadb53e7d95d60873dfc8c8525b",
+          "status": "verified",
+          "world": "792a74c8-8747-40b7-8139-e7bf9415204a",
+          "cohort": "5c43a3b48bba22fc16e8c418e692b4b03d2b80aa914c6bc5c9e8cf35703d7117",
+          "rejection": "UNLOADED 20003 20000",
+          "held_tick": 1200,
+          "journal_sha256": "20e1a62452c7a232b68940651ceb8539893791575aacdfb43a4ab8588ef7d78a",
+          "forced_tickets": "5 force loaded chunks were found in minecraft:overworld at: [0, -1], [-1, -1], [0, 0], [-1, 0], [20000, 20000]"
+        },
+        {
+          "slot": "sham-build-height",
+          "artifact": 15287247070,
+          "archive_sha256": "5fc323d937f41f0106fc8f4d3ea9442d4f5dcea7f4aa8aa3d9e870d40d0a6616",
+          "status": "verified",
+          "world": "5b1fe396-0e4a-4003-a8c2-7ae7dfa94260",
+          "cohort": "5c43a3b48bba22fc16e8c418e692b4b03d2b80aa914c6bc5c9e8cf35703d7117",
+          "rejection": "BOUNDS",
+          "held_tick": 1200,
+          "journal_sha256": "77bc6e05b09c13d336e3fac77cd48d13d20d901efec34045088e039b807d1004",
+          "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+        },
+        {
+          "slot": "sham-world-limit",
+          "artifact": 15287256492,
+          "archive_sha256": "cd9ebd06929d7e4bbe13b19bcfcd45ee7f96362d1dcec9f144fdc914fb9eceb0",
+          "status": "verified",
+          "world": "c540d34c-9a36-4b2d-8733-e4848c864124",
+          "cohort": "5c43a3b48bba22fc16e8c418e692b4b03d2b80aa914c6bc5c9e8cf35703d7117",
+          "rejection": "BOUNDS",
+          "held_tick": 1200,
+          "journal_sha256": "0749d30138de40cf0bcfb164f90b51c084712f030317341abff1314935c16474",
+          "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+        },
+        {
+          "slot": "sham-packed",
+          "artifact": 15287191573,
+          "archive_sha256": "e194781b034863cf403f7d5c9a51f184125c4add4cdd8ac8d429a2aba4c43a82",
+          "status": "verified",
+          "world": "aeab8294-dd0d-457b-a35b-5497674e0b8d",
+          "cohort": "5c43a3b48bba22fc16e8c418e692b4b03d2b80aa914c6bc5c9e8cf35703d7117",
+          "rejection": "BOUNDS",
+          "held_tick": 1200,
+          "journal_sha256": "64299a05d9f7c6c64acd22a44b4b452e126edac24dd85607492ce6c0f4073101",
+          "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+        }
+      ]
+    },
+    "46201966455": {
+      "source": "d6878ba73d88ef3b73c875a6f9f21d753a48769a",
+      "run_id": "46201966455",
+      "attempt": "1",
+      "all_verified": true,
+      "slots": [
+        {
+          "slot": "sham-custody-farm",
+          "artifact_id": 15286386637,
+          "archive_sha256": "b89c56bf912ff8245fbd30597e06dfc1e45353ce472e0bb553d7c98f3e2510a8",
+          "world": "85b96897-dafb-477f-8007-f2428ee6887d",
+          "context": "7c8372d8222494f86227296597cef2c3ad3bcc01b4d38d8ba464b97bae60a0f7",
+          "journal_sha256": "d21de74fc346227c529257b8e91935b6f4bb2fbeeb0869732deed41487b213c3",
+          "verified": true,
+          "phases": [
+            "FARM_SEED",
+            "FARM_CROP",
+            "FARM_RETURN_SEED",
+            "HELD"
+          ],
+          "citizen": "a904caad-4668-40e5-a9ed-0c40127b2216",
+          "option": "482b09c1-3731-4045-a3b4-48d6dd58ab53",
+          "leases": {
+            "crop:274877907008": "482b09c1-3731-4045-a3b4-48d6dd58ab53",
+            "wheat:1649267425344": "482b09c1-3731-4045-a3b4-48d6dd58ab53"
+          },
+          "held_at": 1200,
+          "seed_before": 2,
+          "seed_after": 1,
+          "seed_in_cargo": 1,
+          "origin": "live enrolled farm option with fixture-directed motion, crop change, and stop"
+        },
+        {
+          "slot": "sham-custody-orphan",
+          "artifact_id": 15286570858,
+          "archive_sha256": "b218bbcf82eff97d427b3b3b55d872a1104926d41333fd47c0f4f05fe4e48804",
+          "world": "5591a74d-5743-463c-bbbc-7cdd211e1770",
+          "context": "0a8b015b582b174433d93c899cd1c0e46de7635eee7038a7861c8ffab7a9be91",
+          "journal_sha256": "f2e9c5f47a1d18df28febb49f85d7c2ebee4061889fba7ff3ef670b82900187c",
+          "verified": true,
+          "phases": [
+            "HARVESTING"
+          ],
+          "citizen": "68b86e3e-2b1d-4c23-bdad-f229e2b8dffa",
+          "seed_in_cargo": 1,
+          "cold_reopen": true,
+          "origin": "manually seeded orphan HARVESTING state; recovery compatibility only"
+        }
+      ]
+    },
+    "46201820050": {
+      "source": "0059a05b341341578b78e82d5cbf111794ba6d19",
+      "run_id": "46201820050",
+      "attempt": "1",
+      "planned": 9,
+      "verified": 9,
+      "all_verified": true,
+      "slots": [
+        {
+          "slot": "nominal",
+          "artifact_id": 15285848255,
+          "archive_sha256": "0c0696185edae2afd8f26004e4c0013d463f0da59a01e5c9fc7e7ed5609ee958",
+          "archive_bytes": 424532,
+          "status": "verified",
+          "cohort": "d75c2b5bf3071df14fc42512d70c772ecfc9f2526f5ad477f7f66e0d90d01e64",
+          "world": "2c4c1fb8-698d-4d50-8f2e-9c57be2829de",
+          "disposition": "COMPLETE",
+          "captured": 14,
+          "durable": 14,
+          "acknowledged": 14,
+          "armed_at": 89,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": [
+            "world",
+            "tick",
+            "dimension",
+            "plots",
+            "support",
+            "items",
+            "chest",
+            "order",
+            "previous",
+            "sequence",
+            "phase",
+            "truncated"
+          ]
+        },
+        {
+          "slot": "duplicate",
+          "artifact_id": 15285739484,
+          "archive_sha256": "083d7df746bbb429dd2b8b32d575179b56d5e5b6454b8f7f8f7abc19281e3a66",
+          "archive_bytes": 417997,
+          "status": "verified",
+          "cohort": "d75c2b5bf3071df14fc42512d70c772ecfc9f2526f5ad477f7f66e0d90d01e64",
+          "world": "55662928-88bd-4f45-a9dc-46d1189220fa",
+          "disposition": "DUPLICATE",
+          "captured": 3,
+          "durable": 3,
+          "acknowledged": 0,
+          "armed_at": 75,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "backward",
+          "artifact_id": 15285869265,
+          "archive_sha256": "565b3e428831520143051c75410aae950032d3851521da89f445040aefb416c3",
+          "archive_bytes": 417838,
+          "status": "verified",
+          "cohort": "d75c2b5bf3071df14fc42512d70c772ecfc9f2526f5ad477f7f66e0d90d01e64",
+          "world": "4ef29be7-929e-455c-90b8-c69dd40d5417",
+          "disposition": "BACKWARD",
+          "captured": 3,
+          "durable": 3,
+          "acknowledged": 0,
+          "armed_at": 85,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "border-hold",
+          "artifact_id": 15287016639,
+          "archive_sha256": "cb33a13f884fc4f90ebaaaae9041d63a938c9e660cb7a89ccba9cfb8f55ab448",
+          "archive_bytes": 417659,
+          "status": "verified",
+          "cohort": "d75c2b5bf3071df14fc42512d70c772ecfc9f2526f5ad477f7f66e0d90d01e64",
+          "world": "5f656f0f-10f7-4f70-bf12-f5107ccb21c1",
+          "disposition": "PREFLIGHT_HELD",
+          "captured": 2,
+          "durable": 2,
+          "acknowledged": 0,
+          "armed_at": 92,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "miss-start",
+          "artifact_id": 15286775532,
+          "archive_sha256": "f269780a524bd83606742195b0af0ceb97aa41667fb8c0bc2cd8aa3160ec6388",
+          "archive_bytes": 417360,
+          "status": "verified",
+          "cohort": "d75c2b5bf3071df14fc42512d70c772ecfc9f2526f5ad477f7f66e0d90d01e64",
+          "world": "1007b4bb-1458-4ea0-9ddf-53683d8e672a",
+          "disposition": "MISSED",
+          "captured": 2,
+          "durable": 2,
+          "acknowledged": 0,
+          "armed_at": 78,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "miss-end",
+          "artifact_id": 15285883492,
+          "archive_sha256": "25e5cae63bd4b0f0a91859d5fe0949973a0ffaa338b669018fc268d826f34a72",
+          "archive_bytes": 419836,
+          "status": "verified",
+          "cohort": "d75c2b5bf3071df14fc42512d70c772ecfc9f2526f5ad477f7f66e0d90d01e64",
+          "world": "57d72b57-ba1b-4cf0-ae6e-bedbc3ca95e2",
+          "disposition": "MISSED",
+          "captured": 6,
+          "durable": 6,
+          "acknowledged": 0,
+          "armed_at": 47,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "late-arm",
+          "artifact_id": 15286289609,
+          "archive_sha256": "9c6862b1bdf3c96e7eb533beb0e262e1ab575f91ee5af8cbd0453aae98fdc52d",
+          "archive_bytes": 415981,
+          "status": "verified",
+          "cohort": "d75c2b5bf3071df14fc42512d70c772ecfc9f2526f5ad477f7f66e0d90d01e64",
+          "world": "460c7fa9-7d1d-44bf-9d40-b33505afecf5",
+          "disposition": "LATE_ARM",
+          "captured": 0,
+          "durable": 0,
+          "acknowledged": 0,
+          "armed_at": 1012,
+          "hook_orders": [],
+          "rejected_edits": []
+        },
+        {
+          "slot": "receiver-failure",
+          "artifact_id": 15286995461,
+          "archive_sha256": "995fb25579fe312593fbc2d96b2780db6a9de02386e360ef0e55903107be17ad",
+          "archive_bytes": 417346,
+          "status": "verified",
+          "cohort": "d75c2b5bf3071df14fc42512d70c772ecfc9f2526f5ad477f7f66e0d90d01e64",
+          "world": "9016ab07-c12f-4b40-932c-5180ee576aff",
+          "disposition": "RECEIVER_FAILED",
+          "captured": 14,
+          "durable": 2,
+          "acknowledged": 2,
+          "armed_at": 18,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "lost-ack",
+          "artifact_id": 15286827166,
+          "archive_sha256": "5a4eae55da07652c5266412d8c7bd4d50f556340b605837c53c3dd81b74a743a",
+          "archive_bytes": 424684,
+          "status": "verified",
+          "cohort": "d75c2b5bf3071df14fc42512d70c772ecfc9f2526f5ad477f7f66e0d90d01e64",
+          "world": "da16b40e-d97d-4ff2-8cbf-b42737c02240",
+          "disposition": "AWAITING_ACK",
+          "captured": 14,
+          "durable": 14,
+          "acknowledged": 13,
+          "armed_at": 58,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        }
+      ]
+    },
+    "46201820048": {
+      "source": "0059a05b341341578b78e82d5cbf111794ba6d19",
+      "run": "46201820048",
+      "attempt": "1",
+      "all_verified": false,
+      "slots": [
+        {
+          "slot": "sham-nominal",
+          "world": "746a5833-a4db-4198-9cf5-843924587515",
+          "artifact": 15285924735,
+          "sha256": "966ef2dd1112d00ed1c06350dbe994edad08cf8c1676740e567c28d6ac40ce69",
+          "durable": 14,
+          "interrupted": {
+            "settled": 2,
+            "held": false
+          },
+          "final": {
+            "settled": 2,
+            "held": false
+          },
+          "rejected_edits": [
+            [
+              "start",
+              "transition"
+            ],
+            [
+              "start",
+              "previous"
+            ],
+            [
+              "start",
+              "tick"
+            ],
+            [
+              "start",
+              "chest"
+            ],
+            [
+              "end",
+              "transition"
+            ],
+            [
+              "end",
+              "previous"
+            ],
+            [
+              "end",
+              "tick"
+            ],
+            [
+              "end",
+              "chest"
+            ]
+          ],
+          "verified": true
+        },
+        {
+          "slot": "sham-start-capture",
+          "world": "a80b000e-82af-4a3a-af42-1d94e6d80ac6",
+          "artifact": 15286476887,
+          "sha256": "ea9a5ee33bbdf44d516c30f8d0a29a192e878e91a2e8f3336a469e228f62f643",
+          "durable": 3,
+          "interrupted": {
+            "settled": 0,
+            "held": true
+          },
+          "final": {
+            "settled": 0,
+            "held": true
+          },
+          "rejected_edits": [],
+          "verified": true
+        },
+        {
+          "slot": "sham-start-receipt",
+          "world": "d3e1e4d2-5a22-490a-ba39-7f696d1d4da3",
+          "artifact": 15286067914,
+          "sha256": "203dc5d9873af56f60b1c4555190d0965a10ab6120f5bfb52465fc8124b5ebfb",
+          "durable": 4,
+          "interrupted": {
+            "settled": 0,
+            "held": true
+          },
+          "final": {
+            "settled": 1,
+            "held": false
+          },
+          "rejected_edits": [],
+          "verified": true
+        },
+        {
+          "slot": "sham-start-ack",
+          "world": "bd656dce-4fde-4a4e-a725-c694f5e0650e",
+          "artifact": 15285948836,
+          "sha256": "810d267de9e6eecc60ec7c411e3129db3e847c5bcff178a2bb340f96920342f8",
+          "durable": 4,
+          "interrupted": {
+            "settled": 1,
+            "held": false
+          },
+          "final": {
+            "settled": 1,
+            "held": false
+          },
+          "rejected_edits": [],
+          "verified": true
+        },
+        {
+          "slot": "sham-end-capture",
+          "world": "d8e631bd-4d26-49b6-957a-b79552c6dadc",
+          "artifact": 15286341980,
+          "sha256": "ac0405b82e351d6e4dcdcd7c9609ac4af7a0d526aa4568b2df9360133fe47b6d",
+          "durable": 7,
+          "interrupted": {
+            "settled": 1,
+            "held": true
+          },
+          "final": {
+            "settled": 1,
+            "held": true
+          },
+          "rejected_edits": [],
+          "verified": true
+        },
+        {
+          "slot": "sham-end-receipt",
+          "world": "4f348fd7-5b01-4535-9ba2-e1b55f21f42d",
+          "artifact": 15286586862,
+          "sha256": "ab643025a2a3ded03dd8ab6735847808ec400f3f59874ba731836c63dd1c0b09",
+          "durable": 8,
+          "interrupted": {
+            "settled": 1,
+            "held": true
+          },
+          "final": {
+            "settled": 2,
+            "held": false
+          },
+          "rejected_edits": [],
+          "verified": true
+        },
+        {
+          "slot": "sham-end-ack",
+          "verified": false,
+          "error": "KeyError(\"There is no item named 'sham-evidence/result.json' in the archive\")"
+        }
+      ]
+    },
+    "46201886973": {
+      "source": "562fbb07e0a7c159e317ee208cfbd6700f41cefb",
+      "run_id": "46201886973",
+      "attempt": "1",
+      "planned": 9,
+      "verified": 9,
+      "all_verified": true,
+      "slots": [
+        {
+          "slot": "nominal",
+          "artifact_id": 15287215909,
+          "archive_sha256": "2d8e0f171d52e3bfd126099d2bf4bfa610f9e5008eb6b639ac96a0c5d38fa796",
+          "archive_bytes": 424641,
+          "status": "verified",
+          "cohort": "2e6d1186a5c10ef552d38ec4c6e982d0449ec321855c4bcdfae5c19973bf6377",
+          "world": "0b89a530-bd7e-4a55-ae73-76c9424cde5e",
+          "disposition": "COMPLETE",
+          "captured": 14,
+          "durable": 14,
+          "acknowledged": 14,
+          "armed_at": 78,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": [
+            "world",
+            "tick",
+            "dimension",
+            "plots",
+            "support",
+            "items",
+            "chest",
+            "order",
+            "previous",
+            "sequence",
+            "phase",
+            "truncated"
+          ]
+        },
+        {
+          "slot": "duplicate",
+          "artifact_id": 15287027998,
+          "archive_sha256": "0ace57a1338023a46b39f5c7e7c866521a9eaa66e041cc17f676b7f728a96973",
+          "archive_bytes": 417955,
+          "status": "verified",
+          "cohort": "2e6d1186a5c10ef552d38ec4c6e982d0449ec321855c4bcdfae5c19973bf6377",
+          "world": "bb770e79-72d0-4ddb-8513-096617c8c1fd",
+          "disposition": "DUPLICATE",
+          "captured": 3,
+          "durable": 3,
+          "acknowledged": 0,
+          "armed_at": 70,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "backward",
+          "artifact_id": 15287590456,
+          "archive_sha256": "be302a582863816db96f86835a6b5ab8251c284fc42e65ab04600f51c6920609",
+          "archive_bytes": 417961,
+          "status": "verified",
+          "cohort": "2e6d1186a5c10ef552d38ec4c6e982d0449ec321855c4bcdfae5c19973bf6377",
+          "world": "8094929c-b8a7-4785-9c5e-e4566ec4ef57",
+          "disposition": "BACKWARD",
+          "captured": 3,
+          "durable": 3,
+          "acknowledged": 0,
+          "armed_at": 47,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "border-hold",
+          "artifact_id": 15287063243,
+          "archive_sha256": "65a697abb0a72a7c68f1300874c427de9bb17ef82842cbf6fdcf4f555087088e",
+          "archive_bytes": 417720,
+          "status": "verified",
+          "cohort": "2e6d1186a5c10ef552d38ec4c6e982d0449ec321855c4bcdfae5c19973bf6377",
+          "world": "583f78f1-acd9-4ac9-8212-86377ab8be2c",
+          "disposition": "PREFLIGHT_HELD",
+          "captured": 2,
+          "durable": 2,
+          "acknowledged": 0,
+          "armed_at": 56,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "miss-start",
+          "artifact_id": 15286572729,
+          "archive_sha256": "fd7d27d142da82f0d4427d80e2950cec70d8ecbfb2ba84c51406e2db1b5e3426",
+          "archive_bytes": 417423,
+          "status": "verified",
+          "cohort": "2e6d1186a5c10ef552d38ec4c6e982d0449ec321855c4bcdfae5c19973bf6377",
+          "world": "9a48acbc-d262-4747-b425-142eb7705b16",
+          "disposition": "MISSED",
+          "captured": 2,
+          "durable": 2,
+          "acknowledged": 0,
+          "armed_at": 33,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "miss-end",
+          "artifact_id": 15286319216,
+          "archive_sha256": "c08eb91d91e8883c029059ff39ba4039f50bb0a7270be7e8f4356db671a15d17",
+          "archive_bytes": 419694,
+          "status": "verified",
+          "cohort": "2e6d1186a5c10ef552d38ec4c6e982d0449ec321855c4bcdfae5c19973bf6377",
+          "world": "7ab1623b-1afd-4687-8b35-cca322cfd2b3",
+          "disposition": "MISSED",
+          "captured": 6,
+          "durable": 6,
+          "acknowledged": 0,
+          "armed_at": 62,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "late-arm",
+          "artifact_id": 15286479584,
+          "archive_sha256": "85d78cc4453e2a96e1d9098a12f23d06b934a6c048de11afb5c039b07bf4dca6",
+          "archive_bytes": 416084,
+          "status": "verified",
+          "cohort": "2e6d1186a5c10ef552d38ec4c6e982d0449ec321855c4bcdfae5c19973bf6377",
+          "world": "f323d54f-d6d3-4b47-988e-efbb626d3271",
+          "disposition": "LATE_ARM",
+          "captured": 0,
+          "durable": 0,
+          "acknowledged": 0,
+          "armed_at": 1009,
+          "hook_orders": [],
+          "rejected_edits": []
+        },
+        {
+          "slot": "receiver-failure",
+          "artifact_id": 15286178901,
+          "archive_sha256": "d32e806d2f1dec7e0bdbb330d2981c531d22d3d4b90cee00f52805ec1c22c3a4",
+          "archive_bytes": 417502,
+          "status": "verified",
+          "cohort": "2e6d1186a5c10ef552d38ec4c6e982d0449ec321855c4bcdfae5c19973bf6377",
+          "world": "e3723338-7818-44c3-905e-814e8996fb4b",
+          "disposition": "RECEIVER_FAILED",
+          "captured": 14,
+          "durable": 2,
+          "acknowledged": 2,
+          "armed_at": 33,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "lost-ack",
+          "artifact_id": 15287108058,
+          "archive_sha256": "66fbff0b5dbf246fd4f2f79275378046a18107d7e35d8f28c2c22ebba8861e40",
+          "archive_bytes": 424494,
+          "status": "verified",
+          "cohort": "2e6d1186a5c10ef552d38ec4c6e982d0449ec321855c4bcdfae5c19973bf6377",
+          "world": "bf991fac-be4c-4d0a-929f-09ec92af36db",
+          "disposition": "AWAITING_ACK",
+          "captured": 14,
+          "durable": 14,
+          "acknowledged": 13,
+          "armed_at": 60,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        }
+      ]
+    }
+  },
+  "failures": [
+    {
+      "source": "0059a05b341341578b78e82d5cbf111794ba6d19",
+      "run": "46201820048",
+      "slot": "sham-end-ack",
+      "attempt": "1",
+      "world": null,
+      "artifact": 15286663950,
+      "archive_sha256": "fbd3d5096908f2554366edb15fee577d77fcbeecce51fbf76a7fc11bcecddbb9",
+      "build_status": "TIMED_OUT",
+      "http_429_log_lines": 950,
+      "native_status": "unrun",
+      "error": null
+    },
+    {
+      "source": "ae33d6b1731400352d36d60e2c0b3235f34d8582",
+      "run": "46202101584",
+      "slot": "sham-custody-farm",
+      "attempt": "1",
+      "world": null,
+      "artifact": 15287286023,
+      "archive_sha256": "9aabc737237dee5155c4bf8e7cc6f5ca17259c9fd473c049c1cb6bf3615ec9cf",
+      "build_status": "TIMED_OUT",
+      "http_429_log_lines": 799,
+      "native_status": "unrun",
+      "error": null
+    }
+  ]
+}
