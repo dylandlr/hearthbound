@@ -63,6 +63,8 @@ At [f108b69f on draft #355](https://github.com/dylandlr/hearthbound/commit/f108b
 
 **Resume C14-02 with the six-world CF-01/17 harvest.** Freeze one compiled runtime, verify the loaded JAR hashes, and use fresh save directories for the three arms at each seed. The earlier nominal worlds had six different raw hashes for the generated mapped Forge JAR. Measure actual wheat and seed drops. Baseline #227, parallel QA #348/#353/#354, actor isolation, C03 learning and specialization tracker #346 retain their own scopes.
 
+The [registered CF-01/17 harvest](evidence/civilization100/native-harvest/plan.json) now runs six fresh saves sequentially on one compiled runtime. [Draft implementation](https://github.com/dylandlr/hearthbound/commit/9fa541ddebece6d0659e0baee062a00dd9dc419e) · [Native workflow](https://github.com/dylandlr/hearthbound/actions/runs/46286522131). The initial verifier revision contained a Python import error. The corrected Java 17 contract suite passed. Material acceptance requires replay of all six native outcomes.
+
 ### Prior reservations
 
 CF-10 exclusive fixture and transition ownership passed in all four declared Forge worlds at `e7bfcf32` on [draft #355](https://github.com/dylandlr/hearthbound/pull/355). The six related CI workflows verified 37 of 37 distinct worlds, including a separate claim-before-marker interruption. Competing contexts could not acquire or release the incumbent claim. A cold reopen retained ACTIVE after both a pending START and an acknowledged END interrupted before release. No-event retained only the enclosing fixture. [Reservation validation](C14_CROP_RESERVATIONS.md).
