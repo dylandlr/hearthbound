@@ -13,6 +13,7 @@ import java.nio.file.StandardOpenOption;
 import java.util.Arrays;
 import java.util.UUID;
 import java.util.Set;
+import java.util.List;
 import java.util.HexFormat;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -41,7 +42,9 @@ public final class CropPublicationProbe {
             case "publish" -> new String[]{"sidecar", "journal", "ready"};
             default -> RESERVATION_TESTS.contains(String.valueOf(System.getenv("HEARTHBOUND_TICK_SLOT")))
                 ? new String[]{"inspect", "preflight", "reservation-status", "reservation-foreign", "reservation-foreign-acquire", "reservation-foreign-release"}
-                : new String[]{"inspect", "preflight", "reservation-status"};
+                : CropTickWitness.physical(String.valueOf(System.getenv("HEARTHBOUND_TICK_SLOT")))
+                    ? new String[]{"inspect", "preflight", "reservation-status", "physical-guard"}
+                    : new String[]{"inspect", "preflight", "reservation-status"};
         };
         for (String verb : verbs) node.then(Commands.literal(verb).executes(ctx -> {
             try {
@@ -92,15 +95,18 @@ public final class CropPublicationProbe {
         }
     }
 
-    record Binding(String runId, String digest, EventScenarios.Scenario scenario, CropReservations reservations) {}
+    record Binding(String runId, String digest, EventScenarios.Scenario scenario, CropReservations reservations, CropFixtureContext fixture) {
+        List<EventScenarios.Position> intendedSubset() { return fixture.intendedSubset(); }
+    }
 
     static Binding inspectTickSlot(ServerLevel level, Path root, String slot) throws IOException {
         var scenario = readScenario(root);
-        if (!"READY".equals(apply(level, root, "inspect", scenario))) throw new IOException("fixture not ready");
-        if (!scenario.trialId().equals(slot) || scenario.mode() != (slot.startsWith("sham-") ? EventScenarios.Mode.SHAM : EventScenarios.Mode.NO_EVENT))
+        var enrollment = enrollment(level, root, scenario);
+        if (!"READY".equals(apply(level, root, "inspect", scenario, enrollment))) throw new IOException("fixture not ready");
+        if (!scenario.trialId().equals(slot) || scenario.mode() != CropTickWitness.expectedMode(slot))
             throw new IOException("unexpected timing scenario");
-        MarkerData marker = level.getDataStorage().get(MarkerData::load, MARKER);
-        return new Binding(marker.run, marker.digest, scenario, new CropReservations(root, UUID.fromString(marker.world), marker.digest, scenario));
+        return new Binding(scenario.journalRunId(), enrollment.context.digest(), scenario,
+                new CropReservations(root, enrollment.world, enrollment.context.digest(), scenario), enrollment.context);
     }
 
     private static EventScenarios.Scenario readScenario(Path root) throws IOException {
@@ -112,7 +118,9 @@ public final class CropPublicationProbe {
         return apply(level, root, verb, readScenario(root));
     }
 
-    private static String apply(ServerLevel level, Path root, String verb, EventScenarios.Scenario scenario) throws IOException {
+    private record Enrollment(UUID world, CropFixtureContext context, String[] fields) {}
+
+    private static Enrollment enrollment(ServerLevel level, Path root, EventScenarios.Scenario scenario) throws IOException {
         Path input = root.getParent().resolve("cf07-input");
         var fields = new String(read(input.resolve("binding"), 1024), StandardCharsets.US_ASCII).split("\n", -1);
         if (fields.length != 8 || !fields[7].isEmpty()) throw new IOException("invalid owner binding");
@@ -120,9 +128,31 @@ public final class CropPublicationProbe {
         if (world == null || !world.toString().equals(fields[0])) throw new IOException("foreign world");
         var context = new CropFixtureContext(scenario, world,
             new CropFixtureContext.Inputs(fields[1], fields[2], fields[3], fields[4], fields[5]));
-        String run = scenario.journalRunId(), dimension = level.dimension().location().toString();
+        String dimension = level.dimension().location().toString();
         if (!context.digest().equals(fields[6]) || !dimension.equals(scenario.choices().get(0).scope().dimension()))
             throw new IOException("enrollment or level mismatch");
+        if (CropTickWitness.physical(scenario.trialId())) {
+            var choice = scenario.choices().get(0);
+            long seed = scenario.trialId().startsWith("physical-23001-") ? 23001 : 23002;
+            if (!fields[2].equals(CropGuardWitness.templateDigest()) || scenario.seed() != seed
+                    || scenario.mode() != CropTickWitness.expectedMode(scenario.trialId())
+                    || choice.onset() != 1200 || choice.duration() != 40 || choice.intendedPpm() != 500000
+                    || choice.targets().size() != 8 || context.intendedSubset().size() != 4)
+                throw new IOException("physical fixture differs from enrolled cohort");
+        }
+        return new Enrollment(world, context, fields);
+    }
+
+    private static String apply(ServerLevel level, Path root, String verb, EventScenarios.Scenario scenario) throws IOException {
+        return apply(level, root, verb, scenario, enrollment(level, root, scenario));
+    }
+
+    private static String apply(ServerLevel level, Path root, String verb, EventScenarios.Scenario scenario,
+            Enrollment enrollment) throws IOException {
+        UUID world = enrollment.world;
+        var fields = enrollment.fields;
+        var context = enrollment.context;
+        String run = scenario.journalRunId(), dimension = level.dimension().location().toString();
         Path side = root.resolve("cf07-context"), journal = root.resolve("cf07-journal");
         var reservations = new CropReservations(root, world, context.digest(), scenario);
         var claimFile = root.resolve("cf07-reservations");
@@ -148,6 +178,13 @@ public final class CropPublicationProbe {
         }
         if (!world.toString().equals(marker.world) || !run.equals(marker.run) || !context.digest().equals(marker.digest))
             throw new IOException("marker binding disagreement");
+        if (verb.equals("physical-guard")) {
+            if (!CropTickWitness.physical(scenario.trialId()) || !scenario.trialId().equals(System.getenv("HEARTHBOUND_TICK_SLOT"))
+                    || !marker.state.equals("READY") || !Arrays.equals(read(side, 8192), context.canonical()))
+                throw new IOException("unverified physical observer");
+            reservations.state();
+            return "GUARD " + CropGuardWitness.capture(level, scenario.choices().get(0)).evidence();
+        }
         if (verb.startsWith("reservation-")) {
             if (!marker.state.equals("READY") || !Arrays.equals(read(side, 8192), context.canonical()))
                 throw new IOException("fixture ownership is unverified");

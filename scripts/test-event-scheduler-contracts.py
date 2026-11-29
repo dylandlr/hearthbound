@@ -50,6 +50,7 @@ def main():
         "event_scheduler.py", "event_scenarios.py", "test_event_scheduler.py", "test_event_scheduler_parity.py",
         "test_event_scheduler_scenarios.py", "test_event_scheduler_crop_context.py",
         "crop_fixture_registry.py", "test_event_scheduler_crop_registry.py",
+        "crop_tick_evidence.py", "crop_treatment_evidence.py", "test_event_scheduler_crop_treatment.py",
         "test-event-scheduler-contracts.py")]
     tracked_inputs += [root / "docs/C14_EVENT_SCHEDULER_CONTRACT.md", root / "docs/C14_SEEDED_SCENARIO_CONTRACT.md",
                        root / "docs/C14_CROP_FIXTURE_CONTEXT.md", root / "docs/C00_03_CROP_RECOVERY.md"]

@@ -49,7 +49,8 @@ def persist(path, payload):
         os.close(directory)
 
 
-def run(slot, out, cases=CASES, sham_trial=None, *, configs=None, protocol=None, measurement=None, setup=None, modes=None):
+def run(slot, out, cases=CASES, sham_trial=None, *, configs=None, protocol=None, measurement=None, setup=None, modes=None,
+        seeds=None, resource_inputs=None):
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     check(commit == os.environ["HEARTHBOUND_EXPECTED_COMMIT"] and slot == os.environ["HEARTHBOUND_TICK_SLOT"],
           "workflow and checkout disagree")
@@ -60,10 +61,15 @@ def run(slot, out, cases=CASES, sham_trial=None, *, configs=None, protocol=None,
         measurement = ROOT / "scripts/run_crop_sham.py" if sham_trial else Path(__file__)
     if modes is None:
         modes = dict.fromkeys(cases, "sham" if sham_trial else "no_event")
-    scenarios = {k: Scenario(configs[k], SEED, modes[k], k) for k in cases}
+    if seeds is None:
+        seeds = dict.fromkeys(cases, SEED)
+    scenarios = {k: Scenario(configs[k], seeds[k], modes[k], k) for k in cases}
     s = scenarios[slot]
     plan = dict(protocol=protocol or ("crop-sham-v1" if sham_trial else "crop-tick-witness-v1"), source=commit, seed=SEED, slots=cases,
                 manifests={k: v.manifest_digest for k, v in scenarios.items()})
+    if len(set(seeds.values())) > 1:
+        del plan["seed"]
+        plan["seeds"] = seeds
     save(out / "cohort.json", plan)
     manifests = out / "manifests"
     manifests.mkdir()
@@ -80,7 +86,10 @@ def run(slot, out, cases=CASES, sham_trial=None, *, configs=None, protocol=None,
         resources = (cohort, s.config.digest, sha((commit + "\n" + props).encode()),
                      sha(b"no-event witness, no harvesting v1\n"), sha(measurement.read_bytes()))
         with server(out, "setup", "setup", password) as (boot, r):
-            world = native(r, "identity", r"identity ([0-9a-f-]{36})")[1]
+            identity = native(r, "identity", r"identity ([0-9a-f-]{36})")
+            world = identity[1]
+            if resource_inputs is not None:
+                resources = resource_inputs(out, r, int(identity[2]), props, commit, cohort)
             canonical, _ = oracle(s, world, resources)
             key = (slot, cohort, s.journal_run_id, world, sha(canonical))
             registry.record(db, "enroll", *key)

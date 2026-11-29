@@ -120,7 +120,7 @@ def stopped(output, name, stage, scenario, key, canonical, attempted=0):
     for p in [WORLD / "level.dat", DATA / "hearthbound_world_identity_v1.dat", *FILES.values()]:
         if p.exists():
             shutil.copyfile(p, folder / p.name)
-    metadata = world_evidence(WORLD, WORLD.name, SEED)
+    metadata = world_evidence(WORLD, WORLD.name, scenario.seed)
     if metadata["world_uuid"] != key[3]:
         raise ValueError("foreign saved world")
     actual = {label for label, path in FILES.items() if path.exists()}
@@ -158,7 +158,7 @@ def prepare_world(scenario):
         raise ValueError("refusing to reuse a world or fixture input")
     WORLD.parent.mkdir(exist_ok=True)
     password = secrets.token_hex(24)
-    props = (f"server-ip=127.0.0.1\nonline-mode=false\nlevel-name={WORLD.name}\nlevel-seed={SEED}\n"
+    props = (f"server-ip=127.0.0.1\nonline-mode=false\nlevel-name={WORLD.name}\nlevel-seed={scenario.seed}\n"
              "level-type=minecraft:flat\nenable-rcon=true\nrcon.port=25575\n")
     with (WORLD.parent / "server.properties").open("x") as f:
         f.write(props + "rcon.password=" + password + "\n")

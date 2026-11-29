@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Set;
+import java.util.HashSet;
 import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -35,7 +36,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** Private, read-only, disposable Forge timing fixture. No subscriptions perform crop actions. */
+/** Private timing fixture; physical writes require an enrolled, explicitly named treatment slot. */
 @Mod.EventBusSubscriber(modid = "hearthbound")
 public final class CropTickWitness {
     private static final long[] TICKS = {1199, 1200, 1201, 1240, 1241, 1260, 1261};
@@ -46,6 +47,21 @@ public final class CropTickWitness {
             "sham-end-receipt", "sham-end-ack", "sham-unloaded", "sham-guard-edge",
             "sham-build-height", "sham-world-limit", "sham-packed", "sham-custody-farm",
             "sham-reservation", "sham-reservation-cut", "sham-reservation-end-cut", "reservation-no-event");
+    private static final Set<String> PHYSICAL = Set.of(
+            "physical-23001-treatment", "physical-23001-sham", "physical-23001-noevent",
+            "physical-23002-treatment", "physical-23002-sham", "physical-23002-noevent",
+            "physical-23001-cut-0", "physical-23001-cut-1", "physical-23001-cut-3",
+            "physical-23001-drift", "physical-23001-crash-1");
+    static boolean physical(String slot) { return PHYSICAL.contains(slot); }
+
+    static EventScenarios.Mode expectedMode(String slot) {
+        if (physical(slot)) {
+            if (slot.endsWith("-noevent")) return EventScenarios.Mode.NO_EVENT;
+            return slot.endsWith("-sham") ? EventScenarios.Mode.SHAM : EventScenarios.Mode.TREATMENT;
+        }
+        return slot.startsWith("sham-") ? EventScenarios.Mode.SHAM : EventScenarios.Mode.NO_EVENT;
+    }
+
     private static final String SLOT = System.getenv("HEARTHBOUND_TICK_SLOT");
     private static CropTickWitness trial;
 
@@ -59,6 +75,10 @@ public final class CropTickWitness {
     private CropReservations reservations;
     private String foreignEndProof;
     private boolean open;
+    private CropPublicationProbe.Binding binding;
+    private CropWitnessStore physicalStore;
+    private CropTreatment.Result treatment;
+    private CropGuardWitness.Snapshot guard;
     private EventScenarios.Choice cropChoice;
     private EventScheduler scheduler;
     private EventScheduler.Intent transition;
@@ -72,7 +92,7 @@ public final class CropTickWitness {
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
-        if (SLOT == null || !CASES.contains(SLOT) || !"inspect".equals(System.getenv("HEARTHBOUND_CF07_MODE"))) return;
+        if (SLOT == null || (!CASES.contains(SLOT) && !physical(SLOT)) || !"inspect".equals(System.getenv("HEARTHBOUND_CF07_MODE"))) return;
         var root = Commands.literal("hb-tick").requires(s -> s.hasPermission(4));
         root.then(Commands.literal("arm").executes(c -> {
             var source = c.getSource();
@@ -83,9 +103,12 @@ public final class CropTickWitness {
             try {
                 var binding = CropPublicationProbe.inspectTickSlot(level, path, SLOT);
                 trial = new CropTickWitness(level, binding.runId(), binding.digest());
+                trial.binding = binding;
+                if (physical(SLOT) && trial.state.equals("RUNNING"))
+                    trial.physicalStore = CropWitnessStore.open(path.getParent().resolve("physical-witness"), trial.world, trial.run, trial.context);
                 trial.reservations = binding.reservations();
                 trial.cropChoice = binding.scenario().choices().get(0);
-                if (binding.scenario().mode() == EventScenarios.Mode.SHAM && trial.state.equals("RUNNING")) {
+                if (binding.scenario().mode() != EventScenarios.Mode.NO_EVENT && trial.state.equals("RUNNING")) {
                     trial.scheduler = binding.scenario().openScheduler(path.resolve("cf07-journal"), trial.world);
                 }
                 return reply(source, trial.state + " " + level.getGameTime());
@@ -104,42 +127,66 @@ public final class CropTickWitness {
                     int i = IntegerArgumentType.getInteger(c, "index");
                     return reply(c.getSource(), trial != null && i < trial.records.size() ? trial.records.get(i) : "ABSENT");
                 })));
-        root.then(Commands.literal("ack").then(Commands.argument("digest", StringArgumentType.word()).executes(c -> {
-            if (trial == null || !trial.active() || trial.received >= trial.hashes.size()
-                    || !trial.hashes.get(trial.received).equals(StringArgumentType.getString(c,"digest")))
-                return reply(c.getSource(), "REFUSED");
-            if (trial.scheduler != null && (trial.received == 3 || trial.received == 7)) {
-                try {
-                    var pending = trial.scheduler.pending();
-                    long tick = TICKS[trial.received / 2];
-                    if (pending == null || !pending.executable() || pending.transition().tick() != tick)
-                        throw new IOException("foreign pending transition");
-                    if (trial.reservations.state() != CropReservations.State.ACTIVE) throw new IOException("missing transition ownership");
-                    trial.scheduler.acknowledge(pending.transition().transitionId(), EventScheduler.Outcome.APPLIED,
-                            trial.hashes.get(trial.received), tick);
-                    if (pending.transition().phase().equals("end")) {
-                        if (SLOT.equals("sham-reservation-end-cut")) {
-                            trial.state = "HELD";
-                            return reply(c.getSource(), "END_ACK_HELD");
-                        }
-                        if (SLOT.equals("sham-reservation")) {
-                            Path rootPath = trial.level.getServer().getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-                            trial.foreignEndProof = CropPublicationProbe.apply(trial.level, rootPath, "reservation-foreign-release-proof");
-                        }
-                        trial.reservations.releaseTransition(trial.scheduler);
-                    }
-                } catch (IOException | RuntimeException e) { trial.state = "HELD"; return reply(c.getSource(), "HELD"); }
-            }
-            trial.received++;
-            if (trial.boundary == TICKS.length && trial.received == 2 * TICKS.length) trial.state = "COMPLETE";
-            return reply(c.getSource(), "ACK " + trial.received);
-        })));
+        root.then(Commands.literal("ack").then(Commands.argument("digest", StringArgumentType.word()).executes(c ->
+                acknowledge(c.getSource(), StringArgumentType.getString(c, "digest"), false))));
+        if (physical(SLOT)) {
+            root.then(Commands.literal("ack-failed").then(Commands.argument("digest", StringArgumentType.word()).executes(c ->
+                    acknowledge(c.getSource(), StringArgumentType.getString(c, "digest"), true))));
+            root.then(Commands.literal("treatment").executes(c -> {
+                if (trial == null || trial.treatment == null) return reply(c.getSource(), "ABSENT");
+                var row = new JsonObject();
+                row.addProperty("disposition", trial.treatment.disposition());
+                var attempts = new JsonArray();
+                trial.treatment.attempts().forEach(attempts::add);
+                row.add("attempts", attempts);
+                return reply(c.getSource(), row.toString());
+            }));
+        }
         root.then(Commands.literal("receiver-failed").executes(c -> {
             if (trial == null || !trial.active()) return reply(c.getSource(), "REFUSED");
             trial.state = "RECEIVER_FAILED";
             return reply(c.getSource(), trial.state);
         }));
         d.register(root);
+    }
+
+    private static int acknowledge(CommandSourceStack source, String digest, boolean failed) {
+        if (trial == null || !trial.active() || trial.received >= trial.hashes.size()
+                || !trial.hashes.get(trial.received).equals(digest))
+            return reply(source, "REFUSED");
+        boolean partial = trial.state.equals("AWAITING_FAILURE") && trial.received == 3;
+        if (failed != partial) return reply(source, "REFUSED");
+        if (trial.scheduler != null && (trial.received == 3 || trial.received == 7)) {
+            try {
+                var pending = trial.scheduler.pending();
+                long tick = TICKS[trial.received / 2];
+                if (pending == null || !pending.executable() || pending.transition().tick() != tick)
+                    throw new IOException("foreign pending transition");
+                if (trial.reservations.state() != CropReservations.State.ACTIVE) throw new IOException("missing transition ownership");
+                if (partial) {
+                    trial.scheduler.acknowledge(pending.transition().transitionId(), EventScheduler.Outcome.FAILED,
+                            trial.hashes.get(trial.received), null);
+                    trial.state = "QUARANTINED";
+                    return reply(source, "ACK " + (++trial.received));
+                }
+                trial.scheduler.acknowledge(pending.transition().transitionId(), EventScheduler.Outcome.APPLIED,
+                        trial.hashes.get(trial.received), tick);
+                if (pending.transition().phase().equals("end")) {
+                    if (SLOT.equals("sham-reservation-end-cut")) {
+                        trial.state = "HELD";
+                        return reply(source, "END_ACK_HELD");
+                    }
+                    if (SLOT.equals("sham-reservation")) {
+                        Path rootPath = trial.level.getServer().getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
+                        trial.foreignEndProof = CropPublicationProbe.apply(trial.level, rootPath, "reservation-foreign-release-proof");
+                    }
+                    trial.reservations.releaseTransition(trial.scheduler);
+                }
+            } catch (IOException | RuntimeException e) { trial.state = "HELD"; return reply(source, "HELD"); }
+        }
+        trial.received++;
+        if (trial.boundary == TICKS.length && trial.received == 2 * TICKS.length) trial.state = "COMPLETE";
+        return reply(source, "ACK " + trial.received);
     }
 
     static boolean challengeForeign(ServerLevel level, CropReservations foreign, Path path, UUID world,
@@ -164,11 +211,14 @@ public final class CropTickWitness {
         return 1;
     }
 
-    private boolean active() { return state.equals("RUNNING") || state.equals("AWAITING_ACK"); }
+    private boolean active() { return state.equals("RUNNING") || state.equals("AWAITING_ACK") || state.equals("AWAITING_FAILURE"); }
 
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) {
         try {
-            if (trial != null && trial.scheduler != null) trial.scheduler.close();
+            if (trial != null) {
+                try { if (trial.scheduler != null) trial.scheduler.close(); }
+                finally { if (trial.physicalStore != null) trial.physicalStore.close(); }
+            }
         } catch (IOException e) { throw new IllegalStateException(e); }
         finally { trial = null; }
     }
@@ -210,9 +260,13 @@ public final class CropTickWitness {
                 }
                 if (scheduler != null) {
                     transition = scheduler.poll(now);
-                    if (transition == null || !transition.executable() || transition.transition().severity() != 0)
-                        throw new IOException("unexpected sham transition");
-                    if (now == 1200 && !reservations.acquireTransition(scheduler))
+                    var event = cropChoice.event();
+                    if (transition == null || !transition.executable() || event == null
+                            || !transition.transition().eventId().equals(event.eventId()) || transition.transition().severity() != event.severity()
+                            || !transition.transition().phase().equals(now == 1200 ? "start" : "end")
+                            || transition.transition().tick() != now)
+                        throw new IOException("unexpected bound transition");
+                    if (now == 1200 && binding.scenario().mode() == EventScenarios.Mode.SHAM && !reservations.acquireTransition(scheduler))
                         throw new IOException("transition ownership already consumed");
                 }
             }
@@ -221,6 +275,11 @@ public final class CropTickWitness {
         order.add("highest");
         open = true;
         capture("before");
+        if (state.equals("RUNNING") && now == 1200 && binding.scenario().mode() == EventScenarios.Mode.TREATMENT) {
+            try {
+                treatment = CropTreatment.apply(level, binding, scheduler, SLOT);
+            } catch (IOException | RuntimeException e) { state = "HELD"; }
+        }
     }
 
     public static void mark(ServerLevel level, String handler) {
@@ -237,7 +296,41 @@ public final class CropTickWitness {
         t.order.add("lowest");
         t.capture("after");
         t.open = false;
+        if (t.state.equals("RUNNING") && t.observed == 1200 && t.treatment != null && !t.treatment.complete())
+            t.state = t.knownFailure() ? "AWAITING_FAILURE" : "HELD";
         if (t.state.equals("RUNNING") && ++t.boundary == TICKS.length) t.state = "AWAITING_ACK";
+    }
+
+    private boolean knownFailure() {
+        return switch (treatment.disposition()) {
+            case "CUT_0", "CUT_1", "CUT_3", "DRIFT" -> true;
+            default -> false;
+        };
+    }
+
+    private boolean guardMatches() {
+        var mature = new HashSet<BlockPos>();
+        for (var p : cropChoice.targets()) mature.add(new BlockPos(p.x(), p.y(), p.z()));
+        String allowedRejection = null;
+        if (treatment != null) {
+            var subset = binding.intendedSubset();
+            int removed = switch (treatment.disposition()) {
+                case "COMPLETE" -> subset.size();
+                case "CUT_0" -> 0;
+                case "CUT_1" -> 1;
+                case "CUT_3" -> 3;
+                case "DRIFT" -> 2; // first is gone; second is immature
+                default -> -1;
+            };
+            if (removed < 0 || removed > subset.size()) return false;
+            for (var p : subset.subList(0, removed)) mature.remove(new BlockPos(p.x(), p.y(), p.z()));
+            if (treatment.disposition().equals("DRIFT")) {
+                var p = subset.get(1);
+                if (!new BlockPos(p.x(), p.y(), p.z()).equals(guard.soleImmature())) return false;
+                allowedRejection = "GUARD_BLOCK " + p.x() + " " + p.y() + " " + p.z();
+            }
+        }
+        return java.util.Objects.equals(allowedRejection, guard.rejection()) && mature.equals(new HashSet<>(guard.mature()));
     }
 
     private void capture(String phase) {
@@ -251,39 +344,67 @@ public final class CropTickWitness {
             row.addProperty("previous",hashes.isEmpty() ? "genesis" : hashes.get(hashes.size()-1));
             if (transition != null) row.addProperty("transition", transition.transition().transitionId());
             row.addProperty("order",String.join(",",order));
-            for (int x : new int[]{-3,6}) for (int z : new int[]{-3,4})
-                if (!level.hasChunkAt(new BlockPos(x,64,z))) throw new IllegalStateException("unloaded guard");
+            if (physicalStore != null) {
+                guard = CropGuardWitness.capture(level, cropChoice);
+                row.add("guard", guard.evidence());
+            }
+            if (physicalStore == null) {
+                for (int x : new int[]{-3,6}) for (int z : new int[]{-3,4})
+                    if (!level.hasChunkAt(new BlockPos(x,64,z))) throw new IllegalStateException("unloaded guard");
+            }
             JsonArray plots = new JsonArray();
             for (int x=0;x<4;x++) for (int z=0;z<2;z++) {
                 BlockPos p = new BlockPos(x,64,z);
-                var crop = level.getBlockState(p);
-                var soil = level.getBlockState(p.below());
+                var chunk = level.getChunkSource().getChunkNow(x >> 4, z >> 4);
+                if (chunk == null) throw new IllegalStateException("unloaded witness plot");
+                var crop = chunk.getBlockState(p);
+                var soil = chunk.getBlockState(p.below());
                 plots.add(x + "," + z + "," + BuiltInRegistries.BLOCK.getKey(crop.getBlock()) + ","
                         + (crop.hasProperty(CropBlock.AGE) ? crop.getValue(CropBlock.AGE) : -1) + ","
                         + BuiltInRegistries.BLOCK.getKey(soil.getBlock()) + ","
                         + (soil.hasProperty(FarmBlock.MOISTURE) ? soil.getValue(FarmBlock.MOISTURE) : -1));
             }
             row.add("plots",plots);
-            JsonArray items = new JsonArray();
-            var drops = level.getEntitiesOfClass(ItemEntity.class,new AABB(-3,61,-3,7,69,5));
-            if (drops.size() > 32) throw new IllegalStateException("item capacity");
-            for (var drop : drops) items.add(drop.getUUID()+","+BuiltInRegistries.ITEM.getKey(drop.getItem().getItem())
-                    +","+drop.getItem().getCount()+","+drop.getX()+","+drop.getY()+","+drop.getZ());
-            row.add("items",items);
-            var be = level.getBlockEntity(new BlockPos(5,64,3));
-            if (!(be instanceof Container chest) || chest.getContainerSize()!=27) throw new IllegalStateException("missing chest");
-            JsonArray stock = new JsonArray();
-            for (int i=0;i<chest.getContainerSize();i++) {
-                var stack=chest.getItem(i);
-                if (!stack.isEmpty()) stock.add(i+","+BuiltInRegistries.ITEM.getKey(stack.getItem())+","+stack.getCount());
+            JsonArray stock = new JsonArray(), items = new JsonArray();
+            if (physicalStore != null) {
+                for (var element : guard.evidence().getAsJsonArray("entities")) {
+                    var e = element.getAsJsonObject();
+                    if (e.has("item")) items.add(e.get("uuid").getAsString() + "," + e.get("item").getAsString()
+                            + "," + e.get("count") + "," + e.get("x") + "," + e.get("y") + "," + e.get("z"));
+                }
+                for (var element : guard.evidence().getAsJsonArray("blockEntities")) {
+                    var e = element.getAsJsonObject();
+                    if (e.get("x").getAsInt() == 5 && e.get("y").getAsInt() == 64 && e.get("z").getAsInt() == 3)
+                        stock.addAll(e.getAsJsonArray("stock"));
+                }
+            } else {
+                var drops = level.getEntitiesOfClass(ItemEntity.class,new AABB(-3,61,-3,7,69,5));
+                if (drops.size() > 32) throw new IllegalStateException("item capacity");
+                for (var drop : drops) items.add(drop.getUUID()+","+BuiltInRegistries.ITEM.getKey(drop.getItem().getItem())
+                        +","+drop.getItem().getCount()+","+drop.getX()+","+drop.getY()+","+drop.getZ());
+                var be = level.getBlockEntity(new BlockPos(5,64,3));
+                if (!(be instanceof Container chest) || chest.getContainerSize()!=27) throw new IllegalStateException("missing chest");
+                for (int i=0;i<chest.getContainerSize();i++) {
+                    var stack=chest.getItem(i);
+                    if (!stack.isEmpty()) stock.add(i+","+BuiltInRegistries.ITEM.getKey(stack.getItem())+","+stack.getCount());
+                }
             }
+            row.add("items",items);
             row.add("chest",stock);
             String raw = row.toString();
             byte[] bytes = raw.getBytes(StandardCharsets.UTF_8);
             if (bytes.length>3500 || records.size()>=14) throw new IllegalStateException("capture capacity");
             String hash=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+            if (physicalStore != null) physicalStore.capture(records.size(), bytes);
             records.add(raw);
             hashes.add(hash);
-        } catch (Exception ex) { state="CAPTURE_FAILED"; }
+            if (physicalStore != null && !guardMatches()) {
+                rejection = guard.rejection() == null ? "UNEXPECTED_CROP_STATE" : guard.rejection();
+                state = "WITNESS_HELD";
+            }
+        } catch (Exception ex) {
+            rejection = ex.getClass().getSimpleName() + " " + ex.getMessage();
+            state = "CAPTURE_FAILED";
+        }
     }
 }

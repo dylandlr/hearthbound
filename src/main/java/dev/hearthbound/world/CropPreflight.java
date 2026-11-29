@@ -51,7 +51,7 @@ final class CropPreflight {
         return VillageEconomyRuntime.inspectCropFixture(level, guard);
     }
 
-    private static boolean hasBlockEntity(LevelChunk chunk, BlockPos pos) {
+    static boolean hasBlockEntity(LevelChunk chunk, BlockPos pos) {
         // getBlockEntity can consume pending NBT and register it with the level.
         return chunk.getBlockEntities().containsKey(pos) || chunk.getBlockEntityNbt(pos) != null;
     }
