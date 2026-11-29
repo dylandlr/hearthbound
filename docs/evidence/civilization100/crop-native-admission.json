@@ -284,6 +284,189 @@
         "CROP 3 64 1"
       ],
       "observed_tick": 1200
+    },
+    "no_event_timing": {
+      "source": "ae33d6b1731400352d36d60e2c0b3235f34d8582",
+      "run_id": "46202101572",
+      "attempt": "1",
+      "planned": 9,
+      "verified": 9,
+      "all_verified": true,
+      "slots": [
+        {
+          "slot": "nominal",
+          "artifact_id": 15287562566,
+          "archive_sha256": "0dfcc2ac7051be6a16c839f5161aecf62c6adbeea21217bb911a98b0c14b7cc0",
+          "archive_bytes": 424447,
+          "status": "verified",
+          "cohort": "2d27e48d5ce46949c3919842f89e6de35e0e48c0992832aa2a007f855009f7d6",
+          "world": "31347cec-1a9b-4c01-926b-2dbc966df0af",
+          "disposition": "COMPLETE",
+          "captured": 14,
+          "durable": 14,
+          "acknowledged": 14,
+          "armed_at": 75,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": [
+            "world",
+            "tick",
+            "dimension",
+            "plots",
+            "support",
+            "items",
+            "chest",
+            "order",
+            "previous",
+            "sequence",
+            "phase",
+            "truncated"
+          ]
+        },
+        {
+          "slot": "duplicate",
+          "artifact_id": 15287133639,
+          "archive_sha256": "c74c830c015b1700fd7372ae5da630537792bdd6b2776087d16ddd44344e8fac",
+          "archive_bytes": 417949,
+          "status": "verified",
+          "cohort": "2d27e48d5ce46949c3919842f89e6de35e0e48c0992832aa2a007f855009f7d6",
+          "world": "1953b04e-04a6-4829-a06e-fc61b892eafb",
+          "disposition": "DUPLICATE",
+          "captured": 3,
+          "durable": 3,
+          "acknowledged": 0,
+          "armed_at": 56,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "backward",
+          "artifact_id": 15288095229,
+          "archive_sha256": "b2ef4facd20ec046aaa37649d6d6612a67876550a6ead5b9281d934cd39b8948",
+          "archive_bytes": 417750,
+          "status": "verified",
+          "cohort": "2d27e48d5ce46949c3919842f89e6de35e0e48c0992832aa2a007f855009f7d6",
+          "world": "87c9992b-dbd0-4213-95e4-8c2ef432e98a",
+          "disposition": "BACKWARD",
+          "captured": 3,
+          "durable": 3,
+          "acknowledged": 0,
+          "armed_at": 65,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "border-hold",
+          "artifact_id": 15287308462,
+          "archive_sha256": "2823229df41e88b70e14065aeb442203c9ac02eae076997069684a3f0b204b96",
+          "archive_bytes": 417497,
+          "status": "verified",
+          "cohort": "2d27e48d5ce46949c3919842f89e6de35e0e48c0992832aa2a007f855009f7d6",
+          "world": "088078ce-8dce-4bc8-9b34-391f8c91eb38",
+          "disposition": "PREFLIGHT_HELD",
+          "captured": 2,
+          "durable": 2,
+          "acknowledged": 0,
+          "armed_at": 57,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "miss-start",
+          "artifact_id": 15287991143,
+          "archive_sha256": "d3c6d1b487d168e79f017b10ad34b74fd39846684ed9f5304a06032463c3abcf",
+          "archive_bytes": 417299,
+          "status": "verified",
+          "cohort": "2d27e48d5ce46949c3919842f89e6de35e0e48c0992832aa2a007f855009f7d6",
+          "world": "584e299c-f77c-4a22-9e79-d48d25722eee",
+          "disposition": "MISSED",
+          "captured": 2,
+          "durable": 2,
+          "acknowledged": 0,
+          "armed_at": 96,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "miss-end",
+          "artifact_id": 15287414506,
+          "archive_sha256": "b98b5a2a9fc868de945ec8b30b1588810737a9f4d93cd736f2eac592065c5676",
+          "archive_bytes": 419742,
+          "status": "verified",
+          "cohort": "2d27e48d5ce46949c3919842f89e6de35e0e48c0992832aa2a007f855009f7d6",
+          "world": "cf402974-414b-4ea8-bde7-e04b542931f3",
+          "disposition": "MISSED",
+          "captured": 6,
+          "durable": 6,
+          "acknowledged": 0,
+          "armed_at": 108,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "late-arm",
+          "artifact_id": 15287323861,
+          "archive_sha256": "a6531b2b24963d5024d8c7edd844415b53355acd2386fee03c5c4116dddaa67c",
+          "archive_bytes": 416025,
+          "status": "verified",
+          "cohort": "2d27e48d5ce46949c3919842f89e6de35e0e48c0992832aa2a007f855009f7d6",
+          "world": "d47e48cd-ef0f-4fbc-8cc8-8b2afeb60549",
+          "disposition": "LATE_ARM",
+          "captured": 0,
+          "durable": 0,
+          "acknowledged": 0,
+          "armed_at": 1015,
+          "hook_orders": [],
+          "rejected_edits": []
+        },
+        {
+          "slot": "receiver-failure",
+          "artifact_id": 15287224903,
+          "archive_sha256": "04c1920869d3bf199e6164baab688fa34835c231565c75dd4717a6f853c2c6e5",
+          "archive_bytes": 417496,
+          "status": "verified",
+          "cohort": "2d27e48d5ce46949c3919842f89e6de35e0e48c0992832aa2a007f855009f7d6",
+          "world": "a4b01d68-28e3-4365-bd4a-3115ca7c7dfd",
+          "disposition": "RECEIVER_FAILED",
+          "captured": 14,
+          "durable": 2,
+          "acknowledged": 2,
+          "armed_at": 88,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        },
+        {
+          "slot": "lost-ack",
+          "artifact_id": 15287273810,
+          "archive_sha256": "3f2d49c50de7bfa669cae45ad09bcee0389043fe94bf7b8c51c548bd9d1a0071",
+          "archive_bytes": 424422,
+          "status": "verified",
+          "cohort": "2d27e48d5ce46949c3919842f89e6de35e0e48c0992832aa2a007f855009f7d6",
+          "world": "f45d3d5c-8d69-4f03-8ad1-3d2b1e177ed8",
+          "disposition": "AWAITING_ACK",
+          "captured": 14,
+          "durable": 14,
+          "acknowledged": 13,
+          "armed_at": 51,
+          "hook_orders": [
+            "highest,perception-watch,communication,lowest"
+          ],
+          "rejected_edits": []
+        }
+      ]
     }
   },
   "local": [
@@ -1274,6 +1457,78 @@
       "http_429_log_lines": 799,
       "native_status": "unrun",
       "error": null
+    }
+  ],
+  "ci_inventory": [
+    {
+      "run": 46201820050,
+      "source": "0059a05",
+      "declared": 9,
+      "verified": 9,
+      "unverified": 0
+    },
+    {
+      "run": 46201820048,
+      "source": "0059a05",
+      "declared": 8,
+      "verified": 7,
+      "unverified": 1
+    },
+    {
+      "run": 46201887031,
+      "source": "562fbb0",
+      "declared": 5,
+      "verified": 5,
+      "unverified": 0
+    },
+    {
+      "run": 46201886973,
+      "source": "562fbb0",
+      "declared": 9,
+      "verified": 9,
+      "unverified": 0
+    },
+    {
+      "run": 46201966376,
+      "source": "d6878ba",
+      "declared": 5,
+      "verified": 5,
+      "unverified": 0
+    },
+    {
+      "run": 46201966455,
+      "source": "d6878ba",
+      "declared": 2,
+      "verified": 2,
+      "unverified": 0
+    },
+    {
+      "run": 46202101614,
+      "source": "ae33d6b",
+      "declared": 5,
+      "verified": 5,
+      "unverified": 0
+    },
+    {
+      "run": 46202101584,
+      "source": "ae33d6b",
+      "declared": 2,
+      "verified": 1,
+      "unverified": 1
+    },
+    {
+      "run": 46202101572,
+      "source": "ae33d6b",
+      "declared": 9,
+      "verified": 9,
+      "unverified": 0
+    },
+    {
+      "run": 46202101566,
+      "source": "ae33d6b",
+      "declared": 8,
+      "verified": 8,
+      "unverified": 0
     }
   ]
 }

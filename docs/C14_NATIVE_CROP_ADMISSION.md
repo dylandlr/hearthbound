@@ -10,6 +10,18 @@ At the shared observation tick of 1200, sham and no-event both run admission. A 
 
 The implementation review used the official Minecraft 1.20.1 server (SHA-1 `84194a2f286ef7c14ed7ce0090dba59902951553`), its [server mappings](https://piston-data.mojang.com/v1/objects/0b4dba049482496c507b2387a73a913230ebbd76/server.txt), and Forge 47.4.10. In this version `ServerChunkCache.hasChunk` checks the holder ticket level. `getChunkNow` tests immediate full-chunk availability. This distinction motivated retaining the returned chunks for every subsequent crop read. Vanilla's `execute if loaded` also checks entity ticking, so the guard-only test pairs vanilla observations with the exact native refusal. The transfer limit is the reviewed server version and level-END/command execution path.
 
+## Final verification
+
+| Source ae33d6b1 | Verified fresh GitHub worlds | Planned |
+| --- | ---: | ---: |
+| Native geometry | 5 | 5 |
+| No-event timing and receiver cases | 9 | 9 |
+| Sham preflight and recovery | 8 | 8 |
+| Native village custody | 1 | 2 |
+| **Total** | **23** | **24** |
+
+The no-event border world held at tick 1200 with two durable tick-1199 records, zero acknowledgements and an unchanged, empty transition journal. The nominal no-event world completed its observation sequence with the same empty transition journal. Four additional local worlds independently exercised the final source. Across all ten source-specific GitHub cohorts, 60 distinct saved worlds were verified out of 62 declared slots, including both retained build timeouts. Repeated cohorts exercise the same controlled seed and protocols. The clean checkout also passed the 20 Java scheduler groups, 11 scenario groups and 68 Python and cross-language tests. [Final timing CI](https://github.com/dylandlr/hearthbound/actions/runs/46202101572).
+
 ## Native geometry evidence
 
 The five independently enrolled worlds use seed 23001. The translated edge fixture keeps every crop and support on a readable chunk and puts only the eastern guard over its boundary. Vanilla block reads witness those remote plots. The timing hook's two earlier snapshots observe the origin sentinel. The entirely unvisited fixture occupies a different remote region. Its test inspects the stopped save before and after the trial for terrain, entity and point-of-interest files. The external checks also compare the forced-chunk list and cold scheduler journal.
