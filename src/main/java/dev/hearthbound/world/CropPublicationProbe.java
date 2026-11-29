@@ -12,6 +12,10 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.Arrays;
 import java.util.UUID;
+import java.util.Set;
+import java.util.HexFormat;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.nbt.CompoundTag;
@@ -24,6 +28,7 @@ import net.minecraft.world.level.storage.LevelResource;
 /** CF-07 dedicated disposable-world fixture. Contains no event dispatch or crop action. */
 public final class CropPublicationProbe {
     private static final String MARKER = "hearthbound_cf07_v1";
+    private static final Set<String> RESERVATION_TESTS = Set.of("sham-reservation", "sham-reservation-cut", "sham-reservation-end-cut", "reservation-no-event");
     private CropPublicationProbe() {}
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
@@ -31,9 +36,12 @@ public final class CropPublicationProbe {
         if (!"setup".equals(mode) && !"publish".equals(mode) && !"inspect".equals(mode)) return;
         var node = Commands.literal("hb-cf07").requires(s -> s.hasPermission(4));
         var verbs = switch (mode) {
-            case "setup" -> new String[]{"identity", "incomplete"};
+            case "setup" -> "reservation-claim-cut".equals(System.getenv("HEARTHBOUND_TICK_SLOT"))
+                ? new String[]{"identity", "incomplete", "claim-only"} : new String[]{"identity", "incomplete"};
             case "publish" -> new String[]{"sidecar", "journal", "ready"};
-            default -> new String[]{"inspect", "preflight"};
+            default -> RESERVATION_TESTS.contains(String.valueOf(System.getenv("HEARTHBOUND_TICK_SLOT")))
+                ? new String[]{"inspect", "preflight", "reservation-status", "reservation-foreign", "reservation-foreign-acquire", "reservation-foreign-release"}
+                : new String[]{"inspect", "preflight", "reservation-status"};
         };
         for (String verb : verbs) node.then(Commands.literal(verb).executes(ctx -> {
             try {
@@ -84,7 +92,7 @@ public final class CropPublicationProbe {
         }
     }
 
-    record Binding(String runId, String digest, EventScenarios.Scenario scenario) {}
+    record Binding(String runId, String digest, EventScenarios.Scenario scenario, CropReservations reservations) {}
 
     static Binding inspectTickSlot(ServerLevel level, Path root, String slot) throws IOException {
         var scenario = readScenario(root);
@@ -92,14 +100,14 @@ public final class CropPublicationProbe {
         if (!scenario.trialId().equals(slot) || scenario.mode() != (slot.startsWith("sham-") ? EventScenarios.Mode.SHAM : EventScenarios.Mode.NO_EVENT))
             throw new IOException("unexpected timing scenario");
         MarkerData marker = level.getDataStorage().get(MarkerData::load, MARKER);
-        return new Binding(marker.run, marker.digest, scenario);
+        return new Binding(marker.run, marker.digest, scenario, new CropReservations(root, UUID.fromString(marker.world), marker.digest, scenario));
     }
 
     private static EventScenarios.Scenario readScenario(Path root) throws IOException {
         return EventScenarios.fromManifest(read(root.getParent().resolve("cf07-input/manifest"), EventScenarios.MAX_MANIFEST_BYTES));
     }
 
-    private static String apply(ServerLevel level, Path root, String verb) throws IOException {
+    static String apply(ServerLevel level, Path root, String verb) throws IOException {
         if (verb.equals("identity")) return "identity " + HearthboundWorldIdentity.get(level);
         return apply(level, root, verb, readScenario(root));
     }
@@ -116,11 +124,17 @@ public final class CropPublicationProbe {
         if (!context.digest().equals(fields[6]) || !dimension.equals(scenario.choices().get(0).scope().dimension()))
             throw new IOException("enrollment or level mismatch");
         Path side = root.resolve("cf07-context"), journal = root.resolve("cf07-journal");
+        var reservations = new CropReservations(root, world, context.digest(), scenario);
+        var claimFile = root.resolve("cf07-reservations");
         var storage = level.getDataStorage();
         MarkerData marker = storage.get(MarkerData::load, MARKER);
-        if (verb.equals("incomplete")) {
+        if (verb.equals("incomplete") || verb.equals("claim-only")) {
+            if (verb.equals("claim-only") && !scenario.trialId().equals("reservation-claim-cut"))
+                throw new IOException("wrong publication cut slot");
             if (marker != null || Files.exists(root.resolve("data/" + MARKER + ".dat"))
                     || Files.exists(side) || Files.exists(journal)) throw new IOException("existing publication");
+            reservations.createNewFixture();
+            if (verb.equals("claim-only")) return verb;
             marker = new MarkerData(world.toString(), run, context.digest(), "INCOMPLETE");
             storage.set(MARKER, marker);
             marker.setDirty();
@@ -128,19 +142,56 @@ public final class CropPublicationProbe {
         }
         if (marker == null) {
             if (verb.equals("inspect") && Files.notExists(root.resolve("data/" + MARKER + ".dat"))
-                    && Files.notExists(side) && Files.notExists(journal)) return "ABSENT";
+                    && Files.notExists(side) && Files.notExists(journal))
+                return Files.notExists(claimFile) ? "ABSENT" : "HELD";
             throw new IOException("missing marker");
         }
         if (!world.toString().equals(marker.world) || !run.equals(marker.run) || !context.digest().equals(marker.digest))
             throw new IOException("marker binding disagreement");
+        if (verb.startsWith("reservation-")) {
+            if (!marker.state.equals("READY") || !Arrays.equals(read(side, 8192), context.canonical()))
+                throw new IOException("fixture ownership is unverified");
+            var state = reservations.state();
+            if (verb.equals("reservation-status"))
+                return "OWNER " + context.digest() + " " + state + " " + scenario.choices().get(0).targets().size();
+            if (!RESERVATION_TESTS.contains(scenario.trialId()) || !scenario.trialId().equals(System.getenv("HEARTHBOUND_TICK_SLOT")))
+                throw new IOException("wrong reservation test");
+            // Change only the measurement input, producing a distinct context over the same world and candidates.
+            String otherMeasurement = (fields[5].charAt(0) == '0' ? "1" : "0") + fields[5].substring(1);
+            var other = new CropFixtureContext(scenario, world,
+                    new CropFixtureContext.Inputs(fields[1], fields[2], fields[3], fields[4], otherMeasurement));
+            var foreign = new CropReservations(root, world, other.digest(), scenario);
+            byte[] before = read(claimFile, 65536);
+            boolean refused;
+            if (verb.equals("reservation-foreign")) {
+                try {
+                    foreign.createFixture();
+                    refused = false;
+                } catch (IOException conflict) { refused = true; }
+            } else if (verb.equals("reservation-foreign-acquire") || verb.equals("reservation-foreign-release")
+                    || verb.equals("reservation-foreign-release-proof")) {
+                refused = CropTickWitness.challengeForeign(level, foreign, root, world, scenario, verb.equals("reservation-foreign-acquire"));
+            } else throw new IllegalArgumentException("unknown reservation probe");
+            if (!refused) throw new IOException("foreign request succeeded");
+            if (reservations.state() != state || !Arrays.equals(before, read(claimFile, 65536)))
+                throw new IOException("foreign request altered reservation");
+            if (verb.equals("reservation-foreign-release-proof")) {
+                try {
+                    return "REFUSED_ACTIVE " + HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(before));
+                } catch (NoSuchAlgorithmException e) { throw new AssertionError(e); }
+            }
+            return "CONFLICT";
+        }
         if (verb.equals("inspect") || verb.equals("preflight")) {
             if (marker.state.equals("INCOMPLETE")) return "HELD";
             if (!marker.state.equals("READY")) throw new IOException("unknown marker state");
+            reservations.requireFixture();
             context.verifyBeforeFirstDispatch(fields[6], world, dimension,
                 new CropFixtureContext.Marker(world, run, marker.digest, true), read(side, 8192), journal);
             return verb.equals("preflight") ? CropPreflight.inspect(level, scenario.choices().get(0)) : "READY";
         }
         if (!marker.state.equals("INCOMPLETE")) throw new IOException("publication already finalized");
+        reservations.requireFixture();
         if (verb.equals("sidecar")) {
             if (Files.exists(journal)) throw new IOException("unexpected journal");
             try (var file = FileChannel.open(side, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)) {

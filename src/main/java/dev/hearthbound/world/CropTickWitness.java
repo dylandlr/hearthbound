@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -43,7 +44,8 @@ public final class CropTickWitness {
             "lost-ack", "late-arm", "border-hold", "sham-nominal", "sham-preflight",
             "sham-start-capture", "sham-start-receipt", "sham-start-ack", "sham-end-capture",
             "sham-end-receipt", "sham-end-ack", "sham-unloaded", "sham-guard-edge",
-            "sham-build-height", "sham-world-limit", "sham-packed", "sham-custody-farm");
+            "sham-build-height", "sham-world-limit", "sham-packed", "sham-custody-farm",
+            "sham-reservation", "sham-reservation-cut", "sham-reservation-end-cut", "reservation-no-event");
     private static final String SLOT = System.getenv("HEARTHBOUND_TICK_SLOT");
     private static CropTickWitness trial;
 
@@ -54,6 +56,8 @@ public final class CropTickWitness {
     private int boundary, received;
     private String state = "RUNNING";
     private String rejection;
+    private CropReservations reservations;
+    private String foreignEndProof;
     private boolean open;
     private EventScenarios.Choice cropChoice;
     private EventScheduler scheduler;
@@ -79,6 +83,7 @@ public final class CropTickWitness {
             try {
                 var binding = CropPublicationProbe.inspectTickSlot(level, path, SLOT);
                 trial = new CropTickWitness(level, binding.runId(), binding.digest());
+                trial.reservations = binding.reservations();
                 trial.cropChoice = binding.scenario().choices().get(0);
                 if (binding.scenario().mode() == EventScenarios.Mode.SHAM && trial.state.equals("RUNNING")) {
                     trial.scheduler = binding.scenario().openScheduler(path.resolve("cf07-journal"), trial.world);
@@ -90,6 +95,10 @@ public final class CropTickWitness {
                 : trial.state + " " + trial.records.size() + " " + trial.received + " " + trial.observed)));
         root.then(Commands.literal("rejection").executes(c -> reply(c.getSource(),
                 trial != null && trial.rejection != null ? trial.rejection : "ABSENT")));
+        if (SLOT.equals("sham-reservation")) {
+            root.then(Commands.literal("foreign-release").executes(c -> reply(c.getSource(),
+                    trial != null && trial.foreignEndProof != null ? trial.foreignEndProof : "ABSENT")));
+        }
         root.then(Commands.literal("record").then(Commands.argument("index", IntegerArgumentType.integer(0,13))
                 .executes(c -> {
                     int i = IntegerArgumentType.getInteger(c, "index");
@@ -105,8 +114,20 @@ public final class CropTickWitness {
                     long tick = TICKS[trial.received / 2];
                     if (pending == null || !pending.executable() || pending.transition().tick() != tick)
                         throw new IOException("foreign pending transition");
+                    if (trial.reservations.state() != CropReservations.State.ACTIVE) throw new IOException("missing transition ownership");
                     trial.scheduler.acknowledge(pending.transition().transitionId(), EventScheduler.Outcome.APPLIED,
                             trial.hashes.get(trial.received), tick);
+                    if (pending.transition().phase().equals("end")) {
+                        if (SLOT.equals("sham-reservation-end-cut")) {
+                            trial.state = "HELD";
+                            return reply(c.getSource(), "END_ACK_HELD");
+                        }
+                        if (SLOT.equals("sham-reservation")) {
+                            Path rootPath = trial.level.getServer().getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
+                            trial.foreignEndProof = CropPublicationProbe.apply(trial.level, rootPath, "reservation-foreign-release-proof");
+                        }
+                        trial.reservations.releaseTransition(trial.scheduler);
+                    }
                 } catch (IOException | RuntimeException e) { trial.state = "HELD"; return reply(c.getSource(), "HELD"); }
             }
             trial.received++;
@@ -119,6 +140,23 @@ public final class CropTickWitness {
             return reply(c.getSource(), trial.state);
         }));
         d.register(root);
+    }
+
+    static boolean challengeForeign(ServerLevel level, CropReservations foreign, Path path, UUID world,
+            EventScenarios.Scenario scenario, boolean acquire) throws IOException {
+        if (trial != null && trial.level == level && trial.scheduler != null)
+            return foreignRefused(foreign, trial.scheduler, acquire);
+        try (var scheduler = scenario.openScheduler(path.resolve("cf07-journal"), world.toString())) {
+            return foreignRefused(foreign, scheduler, acquire);
+        }
+    }
+
+    private static boolean foreignRefused(CropReservations foreign, EventScheduler scheduler, boolean acquire) {
+        try {
+            if (acquire) foreign.acquireTransition(scheduler);
+            else foreign.releaseTransition(scheduler);
+            return false;
+        } catch (IOException conflict) { return true; }
     }
 
     private static int reply(CommandSourceStack s, String msg) {
@@ -153,8 +191,15 @@ public final class CropTickWitness {
         observed = now;
         if (now != TICKS[boundary]) return;
         transition = null;
-        if (now == 1200 || now == 1240) {
-            try {
+        try {
+            var ownership = reservations.state();
+            if (scheduler == null || now <= 1200) {
+                if (ownership != CropReservations.State.FIXTURE) throw new IOException("fixture ownership mismatch");
+            } else if (ownership != CropReservations.State.ACTIVE
+                    && !(now > 1240 && ownership == CropReservations.State.ENDED)) {
+                throw new IOException("transition ownership mismatch");
+            }
+            if (now == 1200 || now == 1240) {
                 if (now == 1200) {
                     String result = CropPreflight.inspect(level, cropChoice);
                     if (!result.equals("ADMITTED")) {
@@ -167,9 +212,11 @@ public final class CropTickWitness {
                     transition = scheduler.poll(now);
                     if (transition == null || !transition.executable() || transition.transition().severity() != 0)
                         throw new IOException("unexpected sham transition");
+                    if (now == 1200 && !reservations.acquireTransition(scheduler))
+                        throw new IOException("transition ownership already consumed");
                 }
-            } catch (IOException | RuntimeException e) { state = "HELD"; return; }
-        }
+            }
+        } catch (IOException | RuntimeException e) { state = "HELD"; return; }
         order.clear();
         order.add("highest");
         open = true;

@@ -4,6 +4,7 @@ on:
     branches: ['feature/C14-02-native-context']
     paths:
       - 'src/main/java/dev/hearthbound/world/CropPublicationProbe.java'
+      - 'src/main/java/dev/hearthbound/world/CropReservations.java'
       - 'scripts/run_cf07_native.py'
       - '.github/workflows/cf07-native.yml'
   workflow_dispatch:
@@ -16,9 +17,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        slot: [before-incomplete, after-incomplete, before-sidecar, after-sidecar, before-journal, after-journal, before-ready, after-ready]
+        slot: [before-incomplete, after-incomplete, before-sidecar, after-sidecar, before-journal, after-journal, before-ready, after-ready, reservation-claim-cut]
     env:
       HEARTHBOUND_EXPECTED_COMMIT: ${{ github.sha }}
+      HEARTHBOUND_TICK_SLOT: ${{ matrix.slot }}
       SLOT: ${{ matrix.slot }}
     steps:
       - uses: actions/checkout@v4

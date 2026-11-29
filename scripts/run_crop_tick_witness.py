@@ -49,7 +49,7 @@ def persist(path, payload):
         os.close(directory)
 
 
-def run(slot, out, cases=CASES, sham_trial=None, *, configs=None, protocol=None, measurement=None, setup=None):
+def run(slot, out, cases=CASES, sham_trial=None, *, configs=None, protocol=None, measurement=None, setup=None, modes=None):
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     check(commit == os.environ["HEARTHBOUND_EXPECTED_COMMIT"] and slot == os.environ["HEARTHBOUND_TICK_SLOT"],
           "workflow and checkout disagree")
@@ -58,7 +58,9 @@ def run(slot, out, cases=CASES, sham_trial=None, *, configs=None, protocol=None,
         configs = dict.fromkeys(cases, default)
     if measurement is None:
         measurement = ROOT / "scripts/run_crop_sham.py" if sham_trial else Path(__file__)
-    scenarios = {k: Scenario(configs[k], SEED, "sham" if sham_trial else "no_event", k) for k in cases}
+    if modes is None:
+        modes = dict.fromkeys(cases, "sham" if sham_trial else "no_event")
+    scenarios = {k: Scenario(configs[k], SEED, modes[k], k) for k in cases}
     s = scenarios[slot]
     plan = dict(protocol=protocol or ("crop-sham-v1" if sham_trial else "crop-tick-witness-v1"), source=commit, seed=SEED, slots=cases,
                 manifests={k: v.manifest_digest for k, v in scenarios.items()})

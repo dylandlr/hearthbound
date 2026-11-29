@@ -23,12 +23,14 @@ CONFIG = ROOT / "tests/fixtures/crop_context/eight-plots.config"
 STAGES = ("incomplete", "sidecar", "journal", "ready")
 SLOTS = {f"{edge}-{stage}": index + (edge == "after")
          for index, stage in enumerate(STAGES) for edge in ("before", "after")}
+CLAIM_CUT = "reservation-claim-cut"
+SLOTS[CLAIM_CUT] = 0
 SEED = 23001
 WORLD = ROOT / "run/cf07-world"
 DATA = WORLD / "data"
 INPUT = WORLD.parent / "cf07-input"
 FILES = {"marker": DATA / "hearthbound_cf07_v1.dat", "sidecar": WORLD / "cf07-context",
-         "journal": WORLD / "cf07-journal"}
+         "journal": WORLD / "cf07-journal", "reservations": WORLD / "cf07-reservations"}
 
 
 def sha(payload):
@@ -123,8 +125,16 @@ def stopped(output, name, stage, scenario, key, canonical, attempted=0):
         raise ValueError("foreign saved world")
     actual = {label for label, path in FILES.items() if path.exists()}
     expected = set(("marker", "sidecar", "journal")[:min(stage, 3)])
+    has_claim = stage > 0 or key[0] == CLAIM_CUT
+    if has_claim:
+        expected.add("reservations")
     if actual != expected:
         raise ValueError(f"publication prefix differs: {actual} vs {expected}")
+    if has_claim:
+        payload = "\t".join(("FIXTURE", "v1", key[3], key[2], key[4], scenario.manifest_digest, scenario.mode)).encode("ascii")
+        expected_claim = payload + b"\t" + sha(payload).encode("ascii") + b"\n"
+        if FILES["reservations"].read_bytes() != expected_claim:
+            raise ValueError("fixture claim differs from independently enrolled owner")
     if stage:
         marker = NbtReader(gzip.decompress(FILES["marker"].read_bytes())).root()["data"]
         want = dict(world=key[3], run=key[2], digest=key[4], state="READY" if stage == 4 else "INCOMPLETE")
@@ -181,7 +191,7 @@ def run(slot, out):
     config = Config.from_bytes(CONFIG.read_bytes())
     scenarios = {name: Scenario(config, SEED, "no_event", name) for name in SLOTS}
     scenario = scenarios[slot]
-    cohort = dict(schema="cf07-v1", source=commit, seed=SEED, mode="no_event", slots=SLOTS,
+    cohort = dict(schema="cf07-reservation-v2", orphan_claim_slot=CLAIM_CUT, source=commit, seed=SEED, mode="no_event", slots=SLOTS,
                   manifests={k: v.manifest_digest for k, v in scenarios.items()})
     save(out / "cohort.json", cohort)
     manifests = out / "manifests"
@@ -208,7 +218,9 @@ def run(slot, out):
             (INPUT / "binding").write_text("\n".join((world, *resources, key[-1], "")))
             shutil.copyfile(INPUT / "binding", out / "binding")
             prepare_plots(rcon)
-            if stage:
+            if slot == CLAIM_CUT:
+                native(rcon, "claim-only", "claim-only")
+            elif stage:
                 native(rcon, "incomplete", "incomplete")
             rcon.require("save-all flush", "saved")
             boot.end(rcon, pid if stage <= 1 else None)
@@ -221,7 +233,17 @@ def run(slot, out):
                     rcon.require("save-all flush", "saved")
                 boot.end(rcon, pid)
             hashes = stopped(out, "after-kill", stage, scenario, key, canonical)
-        expected = "ABSENT" if stage == 0 else "READY" if stage == 4 else "HELD"
+        expected = "READY" if stage == 4 else "HELD"
+        if stage == 0 and slot != CLAIM_CUT:
+            expected = "ABSENT"
+        if slot == CLAIM_CUT:
+            with server(out, "orphan-retry", "setup", password) as (boot, rcon):
+                reply = rcon.run("hb-cf07 incomplete")
+                if "CF07 REJECTED" not in reply:
+                    raise ValueError(f"orphan claim was adopted: {reply!r}")
+                boot.end(rcon)
+            if stopped(out, "after-retry", stage, scenario, key, canonical) != hashes:
+                raise ValueError("setup retry rewrote orphan claim")
         with server(out, "cold-reopen", "inspect", password) as (boot, rcon):
             native(rcon, "inspect", expected)
             plots(rcon)

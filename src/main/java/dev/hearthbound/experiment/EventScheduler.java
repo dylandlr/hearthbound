@@ -238,6 +238,12 @@ public final class EventScheduler implements AutoCloseable {
         return true;
     }
 
+    /** Compare the live locked inode without opening a second journal descriptor. */
+    public synchronized boolean ownsJournal(Path expected) throws IOException {
+        healthy();
+        return fileKey.equals(key(expected));
+    }
+
     public synchronized long clock() { healthy(); return clock; }
     public synchronized int nextIndex() { healthy(); return nextIndex; }
     public synchronized Intent pending() { healthy(); return pending; }

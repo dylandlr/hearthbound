@@ -4,6 +4,8 @@ on:
     paths:
       - 'src/main/java/dev/hearthbound/experiment/**'
       - 'src/test/java/dev/hearthbound/experiment/**'
+      - 'src/main/java/dev/hearthbound/world/CropReservations.java'
+      - 'src/test/java/dev/hearthbound/world/CropReservationsTest.java'
       - 'scripts/event_scheduler.py'
       - 'scripts/event_scenarios.py'
       - 'scripts/crop_fixture_registry.py'
@@ -20,6 +22,8 @@ on:
     paths:
       - 'src/main/java/dev/hearthbound/experiment/**'
       - 'src/test/java/dev/hearthbound/experiment/**'
+      - 'src/main/java/dev/hearthbound/world/CropReservations.java'
+      - 'src/test/java/dev/hearthbound/world/CropReservationsTest.java'
       - 'scripts/event_scheduler.py'
       - 'scripts/event_scenarios.py'
       - 'scripts/crop_fixture_registry.py'

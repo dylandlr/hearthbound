@@ -44,6 +44,8 @@ def main():
     javac = shutil.which("javac")
     sources = sorted((root / "src/main/java/dev/hearthbound/experiment").glob("*.java"))
     sources += sorted((root / "src/test/java/dev/hearthbound/experiment").glob("*.java"))
+    sources += [root / "src/main/java/dev/hearthbound/world/CropReservations.java",
+                root / "src/test/java/dev/hearthbound/world/CropReservationsTest.java"]
     tracked_inputs = sources + [root / "scripts" / name for name in (
         "event_scheduler.py", "event_scenarios.py", "test_event_scheduler.py", "test_event_scheduler_parity.py",
         "test_event_scheduler_scenarios.py", "test_event_scheduler_crop_context.py",
@@ -66,7 +68,8 @@ def main():
         "native_physical_effects_tested": False, "learned_adaptation_tested": False,
         "native_scope_enforcement_tested": False, "native_sham_state_preservation_tested": False,
         "stages": [{"name": name, "status": "not_run", "exit_code": None}
-                   for name in ("compile_java17", "java_contracts", "java_scenario_contracts", "python_and_cross_language_contracts")],
+                   for name in ("compile_java17", "java_contracts", "java_scenario_contracts", "python_and_cross_language_contracts",
+                                "java_crop_reservations")],
     }
 
     def save():
@@ -111,6 +114,8 @@ def main():
                 [java, "-ea", "-cp", output, "dev.hearthbound.experiment.EventScenariosTest"],
                 [sys.executable, "-m", "unittest", "discover", "-s", "scripts",
                  "-p", "test_event_scheduler*.py", "-v"],
+                [java, "-ea", "-cp", output, "dev.hearthbound.world.CropReservationsTest",
+                 str(root / "tests/fixtures/crop_context/eight-plots.config"), output],
             ]
             env = dict(os.environ, HEARTHBOUND_EVENT_JAVA_CLASSPATH=output)
             for index, command in enumerate(commands):
