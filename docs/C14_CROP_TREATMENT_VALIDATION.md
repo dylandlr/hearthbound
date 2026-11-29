@@ -71,6 +71,27 @@ The default exit code checks whether every disposition was accounted for. Adding
 
 The final [strict Java 17 workflow](https://github.com/dylandlr/hearthbound/actions/runs/46212213869) passed 20 scheduler groups, 11 scenario groups, the reservation contracts and 70 Python/cross-language tests. A local run had two stdout byte-comparison failures after the JVM printed a performance-counter warning. A separate clean-source run with JVM performance counters disabled passed all groups and tests.
 
+## Two further crashes inside the native START
+
+[Implementation f108b69f](https://github.com/dylandlr/hearthbound/commit/f108b69f55a1ee144b1bb9b1b5eab84145f96ac2) holds the enrolled test world on the server thread, once just before the first crop write and once just after all four selected writes. In each fresh world the controller read the separate full-guard diagnostic and killed that dedicated JVM while its ordinary START observation was incomplete. Automatic saves were disabled for this interval.
+
+| Interruption at tick 1200 | Live mature wheat in the diagnostic | Mature wheat after reopen | Ordinary START AFTER records | Scheduler receipts |
+| --- | ---: | ---: | ---: | ---: |
+| Before the first write | 8 | 8 | 0 | 0 |
+| After the fourth write, before the AFTER observation | 4 | 8 | 0 | 0 |
+
+Both worlds had three normal observations staged through START BEFORE. The external controller copied those three records after killing the process. The separate diagnostic identified zero or four ordered writes and gave an independent read of all 640 guard blocks. The four missing crops in the second world matched the preregistered subset. Offline replay checked the saved chunk bytes against the pre-arm snapshot, decoded the reopened blocks and chest, and reconstructed the single pending START from the journal. Both reservations remained ACTIVE and both cold servers refused another attempt. These outcomes demonstrate why the recovered crop count alone cannot establish whether the event executed. [Native run](https://github.com/dylandlr/hearthbound/actions/runs/46229340106).
+
+All thirteen declared slots passed on their first attempt at the new source. Independent replay covered the two new crash windows and eleven regression worlds, including the neighbor-drift case. It verified 110 scheduled observations, two separate crash diagnostics and 12 scheduler receipts. All thirteen saved-world UUIDs were distinct from one another and from the 38 earlier UUIDs checked. Eight edited crash archives challenged the missing AFTER record, killed process identity, saved block data and journal. All eight were rejected. [Per-world replay and archive identities](evidence/civilization100/crop-treatment/cf14-boundaries/attempt-1-replay.json).
+
+The original two crash archives are retained alongside the [offline replay tool](evidence/civilization100/crop-treatment/cf14-boundaries/replay_workflow.py). From that directory, the following command replays both archived worlds with the source checkout at `f108b69f55a1ee144b1bb9b1b5eab84145f96ac2`.
+
+```sh
+python replay_workflow.py /path/to/f108b69f-checkout . boundary-replay.json --boundaries-only
+```
+
+The clean source passed all five stages of the local Java 17 contract suite, including 20 delivery groups, 11 scenario groups, the reservation checks, and 77 Python and cross-language tests. A separate local cold build of the previous source was stopped during dependency setup before a world started. The dedicated worlds above ran on GitHub Actions. [Contract logs and input hashes](evidence/civilization100/crop-treatment/f108b69f-contracts.zip).
+
 ## Next gate
 
-CF-13 now has observed zero-, one- and three-write failures and the neighbor-drift case at `3f25f9b1`. [Implementation f108b69f](https://github.com/dylandlr/hearthbound/commit/f108b69f55a1ee144b1bb9b1b5eab84145f96ac2) instruments the two remaining CF-14 windows, before the first write and after the fourth write but before the ordinary AFTER observation. The [native workflow](https://github.com/dylandlr/hearthbound/actions/runs/46229340106) will determine whether the diagnostic, disk and recovered scheduler establish each case. The six-world CF-01/17 harvest comparison, observer I/O fault cases, actor isolation and C03 learning evaluation remain open. The native production branch remains a draft.
+Measure actual yield under CF-01/17. Use a single build with its loaded JAR hashes pinned before arming, separate fresh world directories and registries, and six distinct persistent world UUIDs. At each of the two registered seeds, retain every treatment, sham and no-event result. Count physical wheat and seed drops separately at the scheduled native harvest. Observer I/O faults, actor information isolation, baseline integration and C03 learning remain open. The implementation is on a draft branch.
