@@ -101,8 +101,9 @@ def verify_guard(guard, states):
     chest = {"x": 5, "y": 64, "z": 3, "type": "minecraft:chest", "stock": STOCK, "extra": False}
     if guard["entities"] != [] or guard["blockEntities"] != [chest]:
         raise ValueError("unexpected entity or inventory")
-    if guard["blockEntities"][0]["extra"] is not False:
-        raise ValueError("invalid container metadata")
+    observed = guard["blockEntities"][0]
+    if observed["extra"] is not False or any(type(observed[k]) is not int for k in ("x", "y", "z")):
+        raise ValueError("invalid container metadata or coordinate type")
     light = guard["light"]
     if type(light) is not list or len(light) != len(PLOTS) or any(type(v) is not int or not 9 <= v <= 15 for v in light):
         raise ValueError("plot light outside registered bounds")

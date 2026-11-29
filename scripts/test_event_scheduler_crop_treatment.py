@@ -64,7 +64,8 @@ class CropTreatmentEvidence(unittest.TestCase):
             (("sequence",), 3.0), (("phase",), "before"), (("transition",), "unbound"),
             (("guard","palette",0), AIR), (("guard","blocks"), ""), (("guard","light",0), True),
             (("guard","entities"), [{"type":"minecraft:item"}]), (("guard","blockEntities",0,"extra"), 0),
-            (("guard","blockEntities",0,"stock"), []), (("guard","rejection"), "GUARD_ENTITY"),
+            (("guard","blockEntities",0,"x"), 5.0), (("guard","blockEntities",0,"y"), 64.0),
+            (("guard","blockEntities",0,"z"), 3.0), (("guard","blockEntities",0,"stock"), []), (("guard","rejection"), "GUARD_ENTITY"),
             (("plots",0), "0,0,minecraft:wheat,7,minecraft:dirt,-1"), (("chest",), []), (("items",), ["wheat"])]:
             with self.subTest(path=path):
                 row = self.row()
