@@ -26,6 +26,12 @@ Two fresh local worlds at [b2ce3f94](https://github.com/dylandlr/hearthbound/com
 
 The [setup correction](https://github.com/dylandlr/hearthbound/commit/3f25f9b16905df5b1da9c03c59ee83517092a515) builds the enclosure before the single planting and checks the entire template before publication and after reopening. In the corrected drift world, the eight plots read block light 0 at tick 37 and 11 at tick 40. All eight crops were mature immediately after planting, at tick 61, and on the READY reopen. At START the observer found air at (0,64,1), age-six wheat at (1,64,0), and six mature crops. The server refused an APPLIED acknowledgement, recorded FAILED with no effect tick, and retained the active reservation. All 640 saved blocks and the chest agreed after reopening. All 20 deliberate record corruptions were rejected by the corrected receiver. [Native and saved-world replay](evidence/civilization100/crop-treatment/local-drift-corrected.json) · [Witness challenges](evidence/civilization100/crop-treatment/local-drift-challenges.json).
 
+## The crash after START acknowledgement
+
+The supplemental CF-14 experiment declared two attempts on distinct sources. The first lost its crops in setup as described above. The second used a fresh corrected-source world, `f785f86c-1c09-42bb-9ba8-5dfe2e00f1c1`. With automatic saving disabled and its state verified before arming, the controller received and validated the tick-1200 AFTER row. Four mature crops remained. The controller received the fourth acknowledgement and immediately killed the dedicated JVM.
+
+Six observations reached the durable staging file and four reached external acknowledgement. The journal retained one APPLIED START linked to the verified tick-1200 observation at SHA-256 `fdc958715ffbe10c1717eb19bd09533eabd7482d003d83b34659d0744388b22c`. The four saved guard chunks and `level.dat` were byte-identical to their pre-arm snapshots, with eight mature crops. The cold native read also found eight mature crops, an ACTIVE reservation and no END receipt. The server refused to rearm. This verifies the post-acknowledgement, pre-save interruption and the hold across restart. [Per-world reconstruction](evidence/civilization100/crop-treatment/local-post-ack-corrected.json) · [Both attempts, raw captures, plans and replay](evidence/civilization100/crop-treatment/post-ack-supplemental.zip).
+
 ## Published cohorts
 
 | Source | Physical workflow | Change under test |
@@ -40,4 +46,4 @@ The final [strict Java 17 workflow](https://github.com/dylandlr/hearthbound/acti
 
 ## Next gate
 
-Finish the CF-13 physical cohort and the supplemental CF-14 interruption after a durable START acknowledgement and before a world save. CF-14 also requires interruption before a write and after a full mutation before its AFTER witness. The six-world CF-01/17 harvest comparison, observer I/O fault cases, actor isolation and C03 learning evaluation remain open. The native production branch remains a draft.
+Finish the CF-13 physical cohort. CF-14 still requires interruption before the first write and after a full mutation before its AFTER witness. The six-world CF-01/17 harvest comparison, observer I/O fault cases, actor isolation and C03 learning evaluation remain open. The native production branch remains a draft.

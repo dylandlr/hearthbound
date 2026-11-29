@@ -57,9 +57,9 @@ not claim that a native GitHub milestone object was created or that specializati
 
 ## Active handoff — 28 November 2026
 
-**Current ticket C14-02 / [#323](https://github.com/dylandlr/hearthbound/issues/323).** The bounded native destruction adapter is on [draft #355 at 3f25f9b1](https://github.com/dylandlr/hearthbound/commit/3f25f9b16905df5b1da9c03c59ee83517092a515). A corrected-source local world verified synchronous neighbor drift, exact partial effects, a FAILED receipt and unchanged guard on cold reopen. Two earlier setup failures remain recorded. [Current physical validation](C14_CROP_TREATMENT_VALIDATION.md).
+**Current ticket C14-02 / [#323](https://github.com/dylandlr/hearthbound/issues/323).** The bounded native destruction adapter is on [draft #355 at 3f25f9b1](https://github.com/dylandlr/hearthbound/commit/3f25f9b16905df5b1da9c03c59ee83517092a515). A corrected-source local world verified synchronous neighbor drift, exact partial effects, a FAILED receipt and unchanged guard on cold reopen. A separate post-acknowledgement process kill left four crops in the live observation and eight in the reopened world. The active reservation blocked replay. Two earlier setup failures remain recorded. [Current physical validation](C14_CROP_TREATMENT_VALIDATION.md).
 
-**Resume with the physical cohort and CF-14 recovery windows.** Verify all eleven declared source-pinned slots and the supplemental post-acknowledgement interruption. Measure real wheat and seed drops separately in the later six-world harvest. Baseline #227, parallel QA #348/#353/#354 and specialization tracker #346 retain their own scopes.
+**Resume with the physical cohort and CF-14 recovery windows.** Verify all eleven declared source-pinned slots. Then exercise the before-write and full-mutation-before-witness interruptions. Measure real wheat and seed drops separately in the later six-world harvest. Baseline #227, parallel QA #348/#353/#354 and specialization tracker #346 retain their own scopes.
 
 ### Prior reservations
 
