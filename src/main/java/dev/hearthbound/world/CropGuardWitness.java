@@ -205,7 +205,7 @@ final class CropGuardWitness {
         evidence.add("palette",palette); evidence.addProperty("blocks",Base64.getEncoder().encodeToString(indices));
         evidence.add("blockEntities",observedBE); evidence.add("entities",entities); evidence.add("light",lights);
         evidence.addProperty("rejection",rejection == null ? "" : rejection);
-        if (evidence.toString().getBytes(StandardCharsets.UTF_8).length > 2450)
+        if (evidence.toString().getBytes(StandardCharsets.UTF_8).length > (CropTickWitness.harvest(System.getenv("HEARTHBOUND_TICK_SLOT")) ? 12000 : 2450))
             throw new IOException("guard frame capacity");
         return new Snapshot(evidence,rejection,List.copyOf(mature),violations == 1 ? immature : null);
     }

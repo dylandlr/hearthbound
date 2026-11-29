@@ -136,10 +136,11 @@ def check_saved_chunk(chunk, cx, cz):
     sections = {s["Y"]: s["block_states"] for s in chunk["sections"] if "block_states" in s}
     for x, y, z in CELLS:
         if (x//16, z//16) == (cx, cz):
-            require(block(sections[y//16], x, y, z) == baseline((x, y, z)), f"saved guard differs at {x},{y},{z}")
+            expected = AIR if empty_plots and (x, y, z) in PLOTS else baseline((x, y, z))
+                require(block(sections[y//16], x, y, z) == expected, f"saved guard differs at {x},{y},{z}")
 
 
-def check_saved_template(directory, world, seed):
+def check_saved_template(directory, world, seed, *, empty_plots=False):
     identity = NbtReader(gzip.decompress((directory / "hearthbound_world_identity_v1.dat").read_bytes())).root()
     level = NbtReader(gzip.decompress((directory / "level.dat").read_bytes())).root()
     require(identity["data"]["worldUuid"] == world and level["Data"]["WorldGenSettings"]["seed"] == seed,

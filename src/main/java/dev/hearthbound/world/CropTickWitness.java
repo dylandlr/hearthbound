@@ -53,7 +53,11 @@ public final class CropTickWitness {
             "physical-23001-cut-0", "physical-23001-cut-1", "physical-23001-cut-3",
             "physical-23001-drift", "physical-23001-crash-1",
             "physical-23001-crash-before-write", "physical-23001-crash-before-after");
-    static boolean physical(String slot) { return PHYSICAL.contains(slot); }
+    private static final Set<String> HARVEST = Set.of(
+            "physical-23001-harvest-treatment", "physical-23001-harvest-sham", "physical-23001-harvest-noevent",
+            "physical-23002-harvest-treatment", "physical-23002-harvest-sham", "physical-23002-harvest-noevent");
+    static boolean harvest(String slot) { return slot != null && HARVEST.contains(slot); }
+    static boolean physical(String slot) { return PHYSICAL.contains(slot) || harvest(slot); }
 
     static EventScenarios.Mode expectedMode(String slot) {
         if (physical(slot)) {
@@ -75,7 +79,7 @@ public final class CropTickWitness {
     private String rejection;
     private CropReservations reservations;
     private String foreignEndProof;
-    private boolean open;
+    private boolean open, harvested;
     private CropPublicationProbe.Binding binding;
     private CropWitnessStore physicalStore;
     private CropTreatment.Result treatment;
@@ -106,7 +110,7 @@ public final class CropTickWitness {
                 trial = new CropTickWitness(level, binding.runId(), binding.digest());
                 trial.binding = binding;
                 if (physical(SLOT) && trial.state.equals("RUNNING"))
-                    trial.physicalStore = CropWitnessStore.open(path.getParent().resolve("physical-witness"), trial.world, trial.run, trial.context);
+                    trial.physicalStore = CropWitnessStore.open(path.getParent().resolve("physical-witness"), trial.world, trial.run, trial.context, harvest(SLOT) ? 16384 : 4096);
                 trial.reservations = binding.reservations();
                 trial.cropChoice = binding.scenario().choices().get(0);
                 if (binding.scenario().mode() != EventScenarios.Mode.NO_EVENT && trial.state.equals("RUNNING")) {
@@ -276,6 +280,18 @@ public final class CropTickWitness {
         order.add("highest");
         open = true;
         capture("before");
+        if (state.equals("RUNNING") && now == 1260 && harvest(SLOT)) {
+            // The normal BEFORE frame has already verified the entire fixture and standing subset.
+            // END must have settled before any measurement is allowed to consume a crop.
+            try {
+                if (harvested || (scheduler != null && reservations.state() != CropReservations.State.ENDED))
+                    throw new IOException("unsettled harvest");
+                for (BlockPos pos : guard.mature()) {
+                    if (!level.destroyBlock(pos, true)) throw new IOException("native break refused at " + pos);
+                }
+                harvested = true;
+            } catch (IOException | RuntimeException e) { state = "HELD"; rejection = e.toString(); }
+        }
         if (state.equals("RUNNING") && now == 1200 && binding.scenario().mode() == EventScenarios.Mode.TREATMENT) {
             try {
                 treatment = CropTreatment.apply(level, binding, scheduler, SLOT);
@@ -330,6 +346,10 @@ public final class CropTickWitness {
                 if (!new BlockPos(p.x(), p.y(), p.z()).equals(guard.soleImmature())) return false;
                 allowedRejection = "GUARD_BLOCK " + p.x() + " " + p.y() + " " + p.z();
             }
+        }
+        if (harvested) {
+            mature.clear();
+            allowedRejection = "GUARD_ENTITY";
         }
         return java.util.Objects.equals(allowedRejection, guard.rejection()) && mature.equals(new HashSet<>(guard.mature()));
     }
@@ -394,7 +414,7 @@ public final class CropTickWitness {
             row.add("chest",stock);
             String raw = row.toString();
             byte[] bytes = raw.getBytes(StandardCharsets.UTF_8);
-            if (bytes.length>3500 || records.size()>=14) throw new IllegalStateException("capture capacity");
+            if (bytes.length>(harvest(SLOT) ? 16383 : 3500) || records.size()>=14) throw new IllegalStateException("capture capacity");
             String hash=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
             if (physicalStore != null) physicalStore.capture(records.size(), bytes);
             records.add(raw);

@@ -141,10 +141,10 @@ def buffer_header(key):
     return f"HB-PHYSICAL-1\n{world}\n{run_id}\n{context}\n".encode("ascii")
 
 
-def reserve_buffer(key):
+def reserve_buffer(key, stride=STAGE_BYTES):
     header = buffer_header(key)
     with STAGING.open("xb", buffering=0) as f:
-        os.posix_fallocate(f.fileno(), 0, 15 * STAGE_BYTES)
+        os.posix_fallocate(f.fileno(), 0, 15 * stride)
         check(f.write(header) == len(header), "receiver header short write")
         os.fsync(f.fileno())
     fd = os.open(STAGING.parent, os.O_DIRECTORY)
@@ -152,7 +152,7 @@ def reserve_buffer(key):
         os.fsync(fd)
     finally:
         os.close(fd)
-    check(STAGING.read_bytes() == header.ljust(15*STAGE_BYTES, b"\0"), "unexpected staged bytes")
+    check(STAGING.read_bytes() == header.ljust(15*stride, b"\0"), "unexpected staged bytes")
 
 
 def cold_scene(r, out):

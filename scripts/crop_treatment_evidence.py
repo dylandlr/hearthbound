@@ -2,6 +2,8 @@
 import base64
 import hashlib
 import json
+import math
+import uuid
 from functools import lru_cache
 from pathlib import Path
 
@@ -53,6 +55,10 @@ def registered_subsets():
     return entries
 
 
+HARVEST_MODES = {f"physical-{seed}-harvest-{label}": mode for seed in (23001, 23002)
+                 for label, mode in (("treatment", "treatment"), ("sham", "sham"), ("noevent", "no_event"))}
+
+
 def crop_states(scenario, slot, index):
     seed = scenario.seed
     prefix = f"physical-{seed}-"
@@ -60,7 +66,9 @@ def crop_states(scenario, slot, index):
         raise ValueError("unregistered physical slot")
     case = slot[len(prefix):]
     is_fault = case in ("cut-0", "cut-1", "cut-3", "crash-1", "drift")
-    if slot in CRASH_BOUNDARIES:
+    if slot in HARVEST_MODES:
+        mode = HARVEST_MODES[slot]
+    elif slot in CRASH_BOUNDARIES:
         if not 0 <= index < 3:
             raise ValueError("the crash precedes the START AFTER observation")
         mode = "treatment"
@@ -82,6 +90,8 @@ def crop_states(scenario, slot, index):
         states.update(dict.fromkeys(selected[:count], AIR))
         if case == "drift":
             states[selected[1]] = "minecraft:wheat[age=6]"
+    if slot in HARVEST_MODES and index >= 11:
+        return dict.fromkeys(PLOTS, AIR)
     return states
 
 
@@ -117,14 +127,45 @@ def verify_guard(guard, states):
         raise ValueError("plot light outside registered bounds")
 
 
+def harvest_items(guard, copies):
+    entities = guard["entities"]
+    if guard["rejection"] != "GUARD_ENTITY" or not 1 <= len(entities) <= 32 or len(copies) != len(entities):
+        raise ValueError("missing or incomplete native drops")
+    seen = set()
+    totals = {"minecraft:wheat": 0, "minecraft:wheat_seeds": 0}
+    for entity, copy in zip(entities, copies, strict=True):
+        if entity.keys() != {"uuid", "type", "item", "count", "x", "y", "z"} or entity["type"] != "minecraft:item":
+            raise ValueError("unexpected entity in harvest guard")
+        identifier, item, count = entity["uuid"], entity["item"], entity["count"]
+        if str(uuid.UUID(identifier)) != identifier or identifier in seen or item not in totals or type(count) is not int or not 1 <= count <= 64:
+            raise ValueError("unexpected material, duplicate identity or invalid stack")
+        pos = [entity[k] for k in ("x","y","z")]
+        if any(type(v) not in (int,float) or not math.isfinite(v) for v in pos) or not (
+                -2 <= pos[0] < 6 and 64 <= pos[1] < 68 and -2 <= pos[2] < 4):
+            raise ValueError("item escaped collection volume")
+        fields = copy.split(",")
+        if fields[:3] != [identifier,item,str(count)] or list(map(float, fields[3:])) != pos:
+            raise ValueError("material observations disagree")
+        seen.add(identifier)
+        totals[item] += count
+    return totals
+
+
 def verify(raw, index, previous, slot, scenario, world, context):
-    if type(index) is not int or not 0 <= index < 14 or not 0 < len(raw) <= 3500:
+    if type(index) is not int or not 0 <= index < 14 or not 0 < len(raw) <= (16383 if slot in HARVEST_MODES else 3500):
         raise ValueError("physical witness bounds exceeded")
     states = crop_states(scenario, slot, index)
     row = json.loads(raw, object_pairs_hook=strict_object)
     if type(row) is not dict:
         raise ValueError("expected witness object")
-    verify_guard(row.pop("guard", None), states)
+    guard = row.pop("guard", None)
+    if slot in HARVEST_MODES and index >= 11:
+        totals = harvest_items(guard, row["items"])
+        if totals["minecraft:wheat"] != (4 if scenario.mode == "treatment" else 8):
+            raise ValueError("unexpected native wheat yield")
+        guard = dict(guard, entities=[], rejection="")
+        row["items"] = []
+    verify_guard(guard, states)
     tick = TICKS[index // 2]
     plots = []
     for (x, _, z), state in states.items():

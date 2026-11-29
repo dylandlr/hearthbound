@@ -1,0 +1,38 @@
+name: Six-world native wheat harvest
+on:
+  push:
+    branches: ['feature/C14-02-native-context']
+    paths:
+      - '.github/workflows/crop-harvest.yml'
+      - 'scripts/run_crop_harvest.py'
+      - 'scripts/crop_treatment_evidence.py'
+      - 'src/main/java/dev/hearthbound/world/Crop*.java'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matched-harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env:
+      HEARTHBOUND_EXPECTED_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - run: python3 scripts/run_forge_build_preflight.py --output harvest-build
+      - run: python3 -u scripts/run_crop_harvest.py harvest-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: six-world-native-harvest
+          path: |
+            harvest-evidence/
+            harvest-build/
