@@ -1,0 +1,18 @@
+[
+  {
+    "case": "add one wheat to both material observations",
+    "error": "unexpected native wheat yield"
+  },
+  {
+    "case": "foreign world identity",
+    "error": "native chronology, context, or measured plots or materials differ"
+  },
+  {
+    "case": "move an item through the enclosure",
+    "error": "item escaped collection volume"
+  },
+  {
+    "case": "replace observation JVM mapped JAR digest",
+    "error": "runtime replay"
+  }
+]

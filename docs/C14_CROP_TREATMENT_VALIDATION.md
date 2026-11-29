@@ -92,6 +92,28 @@ python replay_workflow.py /path/to/f108b69f-checkout . boundary-replay.json --bo
 
 The clean source passed all five stages of the local Java 17 contract suite, including 20 delivery groups, 11 scenario groups, the reservation checks, and 77 Python and cross-language tests. A separate local cold build of the previous source was stopped during dependency setup before a world started. The dedicated worlds above ran on GitHub Actions. [Contract logs and input hashes](evidence/civilization100/crop-treatment/f108b69f-contracts.zip).
 
+## Measured harvest in six native worlds
+
+At [9fa541dd on draft #355](https://github.com/dylandlr/hearthbound/commit/9fa541ddebece6d0659e0baee062a00dd9dc419e), both registered seeds lost four harvested wheat relative to each control. The sham and no-event controls had identical wheat yields within both pairs. These are counts from Minecraft item stacks produced by breaking the surviving crops with the native drop path at tick 1260. Seeds were counted separately.
+
+| World seed | Crop loss, wheat / seeds | Sham, wheat / seeds | No event, wheat / seeds |
+| --- | ---: | ---: | ---: |
+| 23001 | 4 / 11 | 8 / 26 | 8 / 26 |
+| 23002 | 4 / 9 | 8 / 21 | 8 / 21 |
+
+One compiled runtime served six fresh world directories with distinct saved UUIDs. Before each event, the setup and observation JVMs matched the first setup's 109 JAR hashes, compiled Hearthbound classes, configurations, datapacks, loot and measurement files. The mapped Forge JAR was present as an open file in each JVM and had SHA-256 `99e75b9b37625b2b308d7a1368646924d0f161aa74304ae8ebe444550a3959e3`. The combined runtime manifest SHA-256 was `19d0e531e78683aed8e3e8a4bc3bef2e99897950b174c8be2a7538fc8326ecd9`.
+
+Independent replay verified all 84 observations, the ordered START and END receipts in the event arms, and the empty no-event journals. The enclosures were free of items through the tick-1260 pre-harvest observation. The immediate post-harvest and both tick-1261 observations agreed on the item quantities. Saved chunks showed eight empty plots, intact farmland and the original chest inventory in every world. Four edited inputs challenged the wheat count, world identity, item location and loaded JAR digest. Replay rejected each change. [Verified results](evidence/civilization100/native-harvest/verified.json) · [Negative checks](evidence/civilization100/native-harvest/challenges.json) · [Completed native workflow](https://github.com/dylandlr/hearthbound/actions/runs/46286522131).
+
+The initial revision `0117a136` compiled on Forge but hit a Python indentation error while importing the saved-chunk verifier. No world started on that revision. Its [original build archive](evidence/civilization100/native-harvest/initial-preworld-build.zip) belongs to the [failed workflow](https://github.com/dylandlr/hearthbound/actions/runs/46286252525). All six worlds on the corrected revision passed on their first attempt. The corrected Java 17 suite passed the delivery, scenario and reservation checks and 79 Python and cross-language tests. Separately, local build attempts encountered a lost Gradle daemon, a stale proxy and a timeout. A warm-cache build passed and a separate seed-23001 treatment world yielded four wheat and eleven seeds, reproduced from its 14 observations and saved chunks. That world is excluded from the six-world comparisons. [Local replay inputs](evidence/civilization100/native-harvest/local-23001-treatment.zip).
+
+To reproduce the six-world result offline, use an exact implementation checkout at `9fa541ddebece6d0659e0baee062a00dd9dc419e`. From this tracking branch's `docs/evidence/civilization100/native-harvest` directory, run the commands below. The original [artifact ZIP](evidence/civilization100/native-harvest/six-world-native-harvest.zip) is retained at the GitHub artifact digest.
+
+```sh
+python replay.py /path/to/implementation six-world-native-harvest.zip 2a3cd232115af8ec37be0202583ec1f4246bb17a59e8e8ebe8eef6a5d25be82a 9fa541ddebece6d0659e0baee062a00dd9dc419e 46286522131
+python challenges.py /path/to/implementation six-world-native-harvest.zip
+```
+
 ## Next gate
 
-Measure actual yield under CF-01/17. Use a single build with its loaded JAR hashes pinned before arming, separate fresh world directories and registries, and six distinct persistent world UUIDs. At each of the two registered seeds, retain every treatment, sham and no-event result. Count physical wheat and seed drops separately at the scheduled native harvest. Observer I/O faults, actor information isolation, baseline integration and C03 learning remain open. The implementation is on a draft branch.
+CF-01/17 now have a measured paired harvest in the two-seed fixture. Resume the separate actor-observation and private-data tests under CF-19/20. Before the event, changing the hidden schedule should leave a citizen's observations unchanged. Afterwards, test whether an in-range citizen can observe the missing crops and an out-of-range citizen retains its prior information. CF-21 observer I/O faults, baseline integration and C03 adaptive recovery remain open. No citizens or learned policies participated in these harvest trials.

@@ -1,0 +1,85 @@
+{
+  "source": "9fa541ddebece6d0659e0baee062a00dd9dc419e",
+  "run_id": "46286522131",
+  "archive_sha256": "2a3cd232115af8ec37be0202583ec1f4246bb17a59e8e8ebe8eef6a5d25be82a",
+  "declared": 6,
+  "complete": true,
+  "worlds": [
+    {
+      "slot": "physical-23001-harvest-treatment",
+      "seed": 23001,
+      "mode": "treatment",
+      "world": "9571be52-b538-4b3d-8c96-3c3f14fb51ce",
+      "wheat": 4,
+      "seeds": 11,
+      "observations": 14,
+      "last_observation_sha256": "ba67e26e8465e27bdc04c7518d0496c9fd2bb457d55b84270d2931c301a33bc6"
+    },
+    {
+      "slot": "physical-23001-harvest-sham",
+      "seed": 23001,
+      "mode": "sham",
+      "world": "f9ab2f29-72bf-4133-90ac-605d2551c4e3",
+      "wheat": 8,
+      "seeds": 26,
+      "observations": 14,
+      "last_observation_sha256": "cfbbea3c2757dfa6f60a8b20f2abc76fc2b6b05a29885db53a4a61d135a06744"
+    },
+    {
+      "slot": "physical-23001-harvest-noevent",
+      "seed": 23001,
+      "mode": "no_event",
+      "world": "7fb70b6f-cbf7-4287-a91a-cdf820a950b5",
+      "wheat": 8,
+      "seeds": 26,
+      "observations": 14,
+      "last_observation_sha256": "4edb52b4b2fec21a8d35cdaa19e62bfc5245a9d3cdfb785168e78bc1b1842a5d"
+    },
+    {
+      "slot": "physical-23002-harvest-treatment",
+      "seed": 23002,
+      "mode": "treatment",
+      "world": "198ea909-2d1e-4467-bb33-08bd17fa2654",
+      "wheat": 4,
+      "seeds": 9,
+      "observations": 14,
+      "last_observation_sha256": "2ca21ccfae88717b83b6ea9e06e549d322537f3377ad037bd064a819c5057e55"
+    },
+    {
+      "slot": "physical-23002-harvest-sham",
+      "seed": 23002,
+      "mode": "sham",
+      "world": "84f6fd46-b55a-4faf-85f2-21363c515028",
+      "wheat": 8,
+      "seeds": 21,
+      "observations": 14,
+      "last_observation_sha256": "52138d1066673106d39848d423c6b8dc1372139c90cbdf6c2439ae8299ef8035"
+    },
+    {
+      "slot": "physical-23002-harvest-noevent",
+      "seed": 23002,
+      "mode": "no_event",
+      "world": "213a2b88-1cc3-4654-ac7e-bbfe1c724bde",
+      "wheat": 8,
+      "seeds": 21,
+      "observations": 14,
+      "last_observation_sha256": "38d2bd3ab0e5b6623b45401c08ae320800e97d3ca51ed93d53c6ad315d4f6a44"
+    }
+  ],
+  "failures": [],
+  "comparisons": [
+    {
+      "seed": 23001,
+      "sham_minus_treatment": 4,
+      "noevent_minus_treatment": 4,
+      "sham_minus_noevent": 0
+    },
+    {
+      "seed": 23002,
+      "sham_minus_treatment": 4,
+      "noevent_minus_treatment": 4,
+      "sham_minus_noevent": 0
+    }
+  ],
+  "mapped_forge_sha256": "99e75b9b37625b2b308d7a1368646924d0f161aa74304ae8ebe444550a3959e3"
+}
