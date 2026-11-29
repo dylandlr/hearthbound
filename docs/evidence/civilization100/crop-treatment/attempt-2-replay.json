@@ -1,0 +1,260 @@
+{
+  "source": "3f25f9b16905df5b1da9c03c59ee83517092a515",
+  "run_id": 46212209453,
+  "attempt": 2,
+  "reported_ci_conclusion": "success",
+  "fresh_executions": 2,
+  "inherited_executions": 9,
+  "prior_worlds_checked": {
+    "historical": 22,
+    "attempt_1": 9,
+    "supplemental_local": 5
+  },
+  "combined_distinct_physical_worlds": 11,
+  "new_native_witnesses": 8,
+  "physical_harvest_trials": 0,
+  "slots": [
+    {
+      "slot": "physical-23001-treatment",
+      "execution": "inherited_attempt_1",
+      "world": "ef71e0e7-0138-44bd-9cf7-9b13873d58a5",
+      "prior_job": 141188219277,
+      "prior_artifact": 15291961464,
+      "prior_disposition": "verified",
+      "attempt_2_job": 141240055420
+    },
+    {
+      "slot": "physical-23001-sham",
+      "execution": "inherited_attempt_1",
+      "world": "c7a95d09-5c43-4853-be03-dddff2cc831e",
+      "prior_job": 141188219274,
+      "prior_artifact": 15291198852,
+      "prior_disposition": "verified",
+      "attempt_2_job": 141240058298
+    },
+    {
+      "slot": "physical-23001-noevent",
+      "execution": "inherited_attempt_1",
+      "world": "2e004908-355b-4ec7-b6fe-15ba7d33aaf5",
+      "prior_job": 141188219324,
+      "prior_artifact": 15291549119,
+      "prior_disposition": "verified",
+      "attempt_2_job": 141240034530
+    },
+    {
+      "slot": "physical-23002-treatment",
+      "execution": "inherited_attempt_1",
+      "world": "2adbf8c1-aed0-47ae-b421-e18bce5ee0a4",
+      "prior_job": 141188219190,
+      "prior_artifact": 15291247974,
+      "prior_disposition": "verified",
+      "attempt_2_job": 141240058340
+    },
+    {
+      "slot": "physical-23002-sham",
+      "execution": "inherited_attempt_1",
+      "world": "8f132ec9-9232-43ca-95e5-a489355a5850",
+      "prior_job": 141188219122,
+      "prior_artifact": 15291329339,
+      "prior_disposition": "verified",
+      "attempt_2_job": 141240033924
+    },
+    {
+      "slot": "physical-23002-noevent",
+      "execution": "inherited_attempt_1",
+      "world": "a77e95cd-13ae-478c-a971-59a6524f2dde",
+      "prior_job": 141188219553,
+      "prior_artifact": 15292091282,
+      "prior_disposition": "verified",
+      "attempt_2_job": 141240057114
+    },
+    {
+      "slot": "physical-23001-cut-0",
+      "execution": "inherited_attempt_1",
+      "world": "bfae6f28-6e94-4ee8-8698-993caea94d26",
+      "prior_job": 141188219260,
+      "prior_artifact": 15290674623,
+      "prior_disposition": "verified",
+      "attempt_2_job": 141240034185
+    },
+    {
+      "slot": "physical-23001-cut-1",
+      "execution": "inherited_attempt_1",
+      "world": "c52e43ca-a862-4523-a760-daaf73926634",
+      "prior_job": 141188219276,
+      "prior_artifact": 15291253828,
+      "prior_disposition": "verified",
+      "attempt_2_job": 141240034592
+    },
+    {
+      "slot": "physical-23001-cut-3",
+      "artifact": 15297606538,
+      "archive_bytes": 558205,
+      "sha256": "be1dd0b676613bcc0fba0bb431281c82c94f21a5080970a2e853ef0f1f26d7ce",
+      "job": 141240033576,
+      "job_conclusion": "success",
+      "preflight_status": "PASS",
+      "setup_measurements": {
+        "preplant": 31,
+        "after_plant": 32,
+        "settled": 53,
+        "setup_guard_frames": 3
+      },
+      "status": "verified",
+      "world": "9823c12b-8933-4adb-ab21-a3cd2e447a8c",
+      "seed": 23001,
+      "mode": "treatment",
+      "cohort": "94bdc9ea7409e73928655604f9afc98401d6353b16a155297ae9baf109fb2345",
+      "eligible": 8,
+      "absent_at_final_witness": 3,
+      "mature_at_final_witness": 5,
+      "raw_native_frames": 4,
+      "guard_cells_per_frame": 640,
+      "final_boundary": 1200,
+      "settlements": 1,
+      "pending": false,
+      "reservation": "ACTIVE",
+      "cold_ages": [
+        7,
+        -1,
+        -1,
+        7,
+        7,
+        7,
+        -1,
+        7
+      ],
+      "final_journal_sha256": "9d24267001af3c0a6a9d9e60c9af8be642f024d5636f228fe847ab248bd308e5",
+      "anvil_chunk_sha256": {
+        "stopped": {
+          "chunk_-1_-1.anvil": "a45e4a205e28a13c5829b1e46a9646a793cbc87a4f61a4c8ad453698a75f903e",
+          "chunk_-1_0.anvil": "9ec595bd33012802ff4a0045ca7618241b66e5d3a8df91d8f1c469e7dab72a7f",
+          "chunk_0_-1.anvil": "2e9c2c173c1973a03ec165a5804431982362041d721c207b609da7f39d504d48",
+          "chunk_0_0.anvil": "f9a2f230cb6408ba30bc686a91215f6617afe2703f5c21f859659a1a537a8ace"
+        },
+        "cold-state": {
+          "chunk_-1_-1.anvil": "59221b9958165509eabc00b90451efd7c6d8dbaf5a9f7b79e2ed9b80432eb396",
+          "chunk_-1_0.anvil": "006174c25d465d11737428796287fd6fc7b517efbd6483c87d8915458c1b4184",
+          "chunk_0_-1.anvil": "329d435a1aae2cd0c8a5e631cfa9228b575dd4b7d55a8180f55c2a5b0a116908",
+          "chunk_0_0.anvil": "0e2215effb1c182c809ef888b6abf7a519602c3879a845158b1cb7e8361c6ac0"
+        }
+      },
+      "harvest_performed": false,
+      "arm_tick": 98,
+      "terminal": "CFT QUARANTINED 4 4 1200",
+      "cold_arm_reply": "CFT REFUSED java.io.IOException: fixture has transition history",
+      "receipts": [
+        {
+          "transition": "START",
+          "outcome": "FAILED",
+          "effect_tick": null,
+          "witness_sha256": "efff11e40091c899d6aad2169325109d752cea2ac199bcd88afb729182ca0bf9"
+        }
+      ],
+      "absent_positions": [
+        [
+          0,
+          64,
+          1
+        ],
+        [
+          1,
+          64,
+          0
+        ],
+        [
+          3,
+          64,
+          0
+        ]
+      ],
+      "immature_positions": [],
+      "execution": "fresh_attempt_2",
+      "prior_job": 141188219272,
+      "prior_artifact": 15292546446,
+      "prior_disposition": "failed_before_world",
+      "attempt_2_job": 141240033576
+    },
+    {
+      "slot": "physical-23001-drift",
+      "execution": "inherited_attempt_1",
+      "world": "6d927cf4-ef27-451e-a63d-728931f437bb",
+      "prior_job": 141188219269,
+      "prior_artifact": 15291927022,
+      "prior_disposition": "verified",
+      "attempt_2_job": 141240065755
+    },
+    {
+      "slot": "physical-23001-crash-1",
+      "artifact": 15297705296,
+      "archive_bytes": 557903,
+      "sha256": "293d34739d86c0cd904f2364eeaa61a889986800d4d03ec035b203d1094a1abd",
+      "job": 141240033389,
+      "job_conclusion": "success",
+      "preflight_status": "PASS",
+      "setup_measurements": {
+        "preplant": 24,
+        "after_plant": 24,
+        "settled": 45,
+        "setup_guard_frames": 3
+      },
+      "status": "verified",
+      "world": "d11880bf-5319-48f2-93b2-fa64153d4b5f",
+      "seed": 23001,
+      "mode": "treatment",
+      "cohort": "94bdc9ea7409e73928655604f9afc98401d6353b16a155297ae9baf109fb2345",
+      "eligible": 8,
+      "absent_at_final_witness": 1,
+      "mature_at_final_witness": 7,
+      "raw_native_frames": 4,
+      "guard_cells_per_frame": 640,
+      "final_boundary": 1200,
+      "settlements": 0,
+      "pending": true,
+      "reservation": "ACTIVE",
+      "cold_ages": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "final_journal_sha256": "d56c3614a0436f6fce24bb517485a80dcbf366535e45cb51b821ecf4b8c89386",
+      "anvil_chunk_sha256": {
+        "stopped": {
+          "chunk_-1_-1.anvil": "89e0303cf2644f3daecdb4eb1166547b6d7e7350dff070dd2d926e6ac9558aa5",
+          "chunk_-1_0.anvil": "205417424be15fc838786ac781c5138873444753d012f9d40b82028b249530d2",
+          "chunk_0_-1.anvil": "382219241d822f7fae51ec1ed1734422acab83cb6e4439cbc621ac67372033ad",
+          "chunk_0_0.anvil": "e804783571fed102aa401c02dcd6fde0580a61cc5c0964215eceb8915a8e07e4"
+        },
+        "cold-state": {
+          "chunk_-1_-1.anvil": "89e0303cf2644f3daecdb4eb1166547b6d7e7350dff070dd2d926e6ac9558aa5",
+          "chunk_-1_0.anvil": "205417424be15fc838786ac781c5138873444753d012f9d40b82028b249530d2",
+          "chunk_0_-1.anvil": "c11fc5b68b6fa5c9862d40d365f6363267f5eb5a29823a17ff228026c43cd9f2",
+          "chunk_0_0.anvil": "e804783571fed102aa401c02dcd6fde0580a61cc5c0964215eceb8915a8e07e4"
+        }
+      },
+      "harvest_performed": false,
+      "arm_tick": 102,
+      "terminal": "CFT AWAITING_FAILURE 4 3 1200",
+      "cold_arm_reply": "CFT REFUSED java.io.IOException: fixture has transition history",
+      "receipts": [],
+      "absent_positions": [
+        [
+          0,
+          64,
+          1
+        ]
+      ],
+      "immature_positions": [],
+      "execution": "fresh_attempt_2",
+      "prior_job": 141188219255,
+      "prior_artifact": 15292192429,
+      "prior_disposition": "failed_before_world",
+      "attempt_2_job": 141240033389
+    }
+  ]
+}

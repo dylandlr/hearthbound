@@ -1,0 +1,1080 @@
+{
+  "schema": "historical-crop-attempts-v1",
+  "attempts": [
+    {
+      "source": "7eacb65e0d2bd48588d27e4ef2c27e58762a307b",
+      "run_id": "46211320201",
+      "attempt": 1,
+      "workflow_conclusion": "success",
+      "declared": 11,
+      "distinct_worlds": 11,
+      "outcome_verified": 11,
+      "held_before_start": 0,
+      "receiver_challenge": {
+        "slot": "physical-23001-treatment",
+        "sequence": 0,
+        "native_sha256": "a8393bad3884148e291d72636b19baa3a7a100f05d5fa8b80ae1d6367b0974e8",
+        "mutation": "chest coordinate x changed from integer 5 to float 5.0",
+        "altered_sha256": "120d55639f9245817432986468f347bf3fdfc46e86844f478b3c51c64afcf949",
+        "exact_source_receiver": "accepted"
+      },
+      "slots": [
+        {
+          "slot": "physical-23001-crash-1",
+          "status": "verified",
+          "world": "61f32960-e6c1-4a1f-a3b5-f7d699255b18",
+          "seed": 23001,
+          "mode": "treatment",
+          "cohort": "53785a9650ee4d2618b1ea39ac5234d3741ff8685ba64a031943362afa64dfdb",
+          "eligible": 8,
+          "absent_at_final_witness": 1,
+          "mature_at_final_witness": 7,
+          "raw_native_frames": 4,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1200,
+          "settlements": 0,
+          "pending": true,
+          "reservation": "ACTIVE",
+          "cold_ages": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "final_journal_sha256": "260db6adc95eb92ff984f0f685584e7832bab5a186222b9dddfe84ba02e42654",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "b00292461b32944a4bf04b4ceda616edb0701f3169668d5a27babcb5f45f6383",
+              "chunk_-1_0.anvil": "55cbf29a7fec0c4a6265121bbd3710e927b5e50a9d29ce0a9653f406c3ce5056",
+              "chunk_0_-1.anvil": "8e8758b0075fef3f202ba619aa0d279c758ba421901628cda157803294361999",
+              "chunk_0_0.anvil": "5e6485be028eb39a82e869a86eb1a4566187e6082ca9d3a04b9fef4108b68e00"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "b00292461b32944a4bf04b4ceda616edb0701f3169668d5a27babcb5f45f6383",
+              "chunk_-1_0.anvil": "67c6b8ab34bb22130ca763c58ac43767257f3a639c05405efbc7b2c4be325cd1",
+              "chunk_0_-1.anvil": "ca5b4228087308d469a3b21d4dbff4cca22a1faffd32b803112c61c713c4ed37",
+              "chunk_0_0.anvil": "5e6485be028eb39a82e869a86eb1a4566187e6082ca9d3a04b9fef4108b68e00"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141185467953,
+          "job_conclusion": "success",
+          "artifact_id": 15289374245,
+          "sha256": "655bb5f158fe280b9d1c0adb4efdec2a86f10f7dd14a813ed281ce56dd7545de",
+          "size_bytes": 555671
+        },
+        {
+          "slot": "physical-23001-cut-0",
+          "status": "verified",
+          "world": "29a235ed-41e0-4b94-88f6-7eafba2938d6",
+          "seed": 23001,
+          "mode": "treatment",
+          "cohort": "53785a9650ee4d2618b1ea39ac5234d3741ff8685ba64a031943362afa64dfdb",
+          "eligible": 8,
+          "absent_at_final_witness": 0,
+          "mature_at_final_witness": 8,
+          "raw_native_frames": 4,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1200,
+          "settlements": 1,
+          "pending": false,
+          "reservation": "ACTIVE",
+          "cold_ages": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "final_journal_sha256": "320bca28eea20937b6cbdbfdd26b304d0c9ab387a443f3d39e8cf60d37f45d6a",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "e811267759eef76902359c3bffb7f2397c3e064a856956aa5a9050ea4aa746fd",
+              "chunk_-1_0.anvil": "e33cb8af913f067c7e05f0df68ddebc8245127d769ad6ff9c22871ef00ed119f",
+              "chunk_0_-1.anvil": "e24ad3bf2824787adb67d2c0149ea686c93e0e98d3ccaf207458295397a7f239",
+              "chunk_0_0.anvil": "2da2735c0b781c6c303c07d3082b64191bb6faee15005e041d15c3ba05d96600"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "59221b9958165509eabc00b90451efd7c6d8dbaf5a9f7b79e2ed9b80432eb396",
+              "chunk_-1_0.anvil": "006174c25d465d11737428796287fd6fc7b517efbd6483c87d8915458c1b4184",
+              "chunk_0_-1.anvil": "329d435a1aae2cd0c8a5e631cfa9228b575dd4b7d55a8180f55c2a5b0a116908",
+              "chunk_0_0.anvil": "5cdf2351c9b3deb487f86eba08845f51ecd853f30fb8b3568e6b9aa3328dd316"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141185468166,
+          "job_conclusion": "success",
+          "artifact_id": 15291325386,
+          "sha256": "156ad3258bdbb488ac15e92a02e42fcd68b6f1ec7e6012615b593673d0576c1e",
+          "size_bytes": 555973
+        },
+        {
+          "slot": "physical-23001-cut-1",
+          "status": "verified",
+          "world": "6438eda3-eebb-4d66-b05b-6d061599a2c1",
+          "seed": 23001,
+          "mode": "treatment",
+          "cohort": "53785a9650ee4d2618b1ea39ac5234d3741ff8685ba64a031943362afa64dfdb",
+          "eligible": 8,
+          "absent_at_final_witness": 1,
+          "mature_at_final_witness": 7,
+          "raw_native_frames": 4,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1200,
+          "settlements": 1,
+          "pending": false,
+          "reservation": "ACTIVE",
+          "cold_ages": [
+            7,
+            -1,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "final_journal_sha256": "84788cbc3dbd7410e4a656bddea1911318ac0c518b604d356d8e55527bc68ec6",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "88c6c4a3b18c49de6814edee1f0535cd438c3ddf8ac4d6e1fadfa7673e22b7dd",
+              "chunk_-1_0.anvil": "aa7dd005bf6b818a1167aa9b13eaec38b300e55f5014f2622da73f63fbfef755",
+              "chunk_0_-1.anvil": "fe80d08acb6611cc86790a62068f41765caa79bbae18e41e704076bff1f303d7",
+              "chunk_0_0.anvil": "7f4f8637abeab16fb96e3c094a616d9d002e57bd81071d4a4ed658d140513c4a"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "59221b9958165509eabc00b90451efd7c6d8dbaf5a9f7b79e2ed9b80432eb396",
+              "chunk_-1_0.anvil": "006174c25d465d11737428796287fd6fc7b517efbd6483c87d8915458c1b4184",
+              "chunk_0_-1.anvil": "329d435a1aae2cd0c8a5e631cfa9228b575dd4b7d55a8180f55c2a5b0a116908",
+              "chunk_0_0.anvil": "e20082c3d56bd6a1b8ce699dfdb111ffa4787095e47379909331913948c3aa94"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141185468207,
+          "job_conclusion": "success",
+          "artifact_id": 15290746862,
+          "sha256": "4dd0b4a784c03dffb59e056a211ef35edcc5c322a86971c3dbb50e582a106974",
+          "size_bytes": 555987
+        },
+        {
+          "slot": "physical-23001-cut-3",
+          "status": "verified",
+          "world": "a4b53b1f-289c-4318-b341-079711662060",
+          "seed": 23001,
+          "mode": "treatment",
+          "cohort": "53785a9650ee4d2618b1ea39ac5234d3741ff8685ba64a031943362afa64dfdb",
+          "eligible": 8,
+          "absent_at_final_witness": 3,
+          "mature_at_final_witness": 5,
+          "raw_native_frames": 4,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1200,
+          "settlements": 1,
+          "pending": false,
+          "reservation": "ACTIVE",
+          "cold_ages": [
+            7,
+            -1,
+            -1,
+            7,
+            7,
+            7,
+            -1,
+            7
+          ],
+          "final_journal_sha256": "a82c923bf16ae6189077b226c127adb7ebf5f49948be7afe32f6185c883eadcf",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "e7480a7954e7566c33047cc764249832795fc706eb1404252752d2bb4900e14c",
+              "chunk_-1_0.anvil": "521d42ea419abc5e184f59b3cb353a4d4738c3ce6a21634023c63285f32c5962",
+              "chunk_0_-1.anvil": "edccdba4651d8d7b03c91c827cfdaf558f5d60e7d98943b0ad842d457bb29481",
+              "chunk_0_0.anvil": "8d0d9d77367f425bc961adadfc8ebe8c885eaaa3fbea8f4da6dc4bc615a3316f"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "59221b9958165509eabc00b90451efd7c6d8dbaf5a9f7b79e2ed9b80432eb396",
+              "chunk_-1_0.anvil": "006174c25d465d11737428796287fd6fc7b517efbd6483c87d8915458c1b4184",
+              "chunk_0_-1.anvil": "329d435a1aae2cd0c8a5e631cfa9228b575dd4b7d55a8180f55c2a5b0a116908",
+              "chunk_0_0.anvil": "b18c34cfc95bcb090821283c3aca1afb54d29e8957fc0380dc5a85fa8289e323"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141185468209,
+          "job_conclusion": "success",
+          "artifact_id": 15290916215,
+          "sha256": "2fba88ef1300af544e13313cf6deb7b86ea51dc1a04136dde7b4ff44ef6d439d",
+          "size_bytes": 556167
+        },
+        {
+          "slot": "physical-23001-drift",
+          "status": "verified",
+          "world": "55a5aed6-9201-4a8e-aceb-1db8b411ad46",
+          "seed": 23001,
+          "mode": "treatment",
+          "cohort": "53785a9650ee4d2618b1ea39ac5234d3741ff8685ba64a031943362afa64dfdb",
+          "eligible": 8,
+          "absent_at_final_witness": 1,
+          "mature_at_final_witness": 6,
+          "raw_native_frames": 4,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1200,
+          "settlements": 1,
+          "pending": false,
+          "reservation": "ACTIVE",
+          "cold_ages": [
+            7,
+            -1,
+            6,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "final_journal_sha256": "421cf5d88bca3f485f9b2ed98b8aad5a1122fdfded6a03737dc2e9dc96224cf6",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "7627cc8d699a82f5359b96069dee134be45ec3605abd06baeee7a7210373e0ab",
+              "chunk_-1_0.anvil": "720a9654050222f5cb334829d9316a3c7c8f5b86fb7adc4910e4b55c85eccdad",
+              "chunk_0_-1.anvil": "69e12bd8a83495d43466fac15c91813680ab264f0350caafbe7c6fd1ffc63968",
+              "chunk_0_0.anvil": "a9f387194b9c17aec9cea573b6a1d275f8b1f9fe4d223034db3a8f7157f3a61f"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "59221b9958165509eabc00b90451efd7c6d8dbaf5a9f7b79e2ed9b80432eb396",
+              "chunk_-1_0.anvil": "006174c25d465d11737428796287fd6fc7b517efbd6483c87d8915458c1b4184",
+              "chunk_0_-1.anvil": "329d435a1aae2cd0c8a5e631cfa9228b575dd4b7d55a8180f55c2a5b0a116908",
+              "chunk_0_0.anvil": "b43a48fca0172fe1b921532ba3e2cde5ac13bb3c0ad99679d11ab393a7f63679"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141185468244,
+          "job_conclusion": "success",
+          "artifact_id": 15291047795,
+          "sha256": "2a2e63db810ccb92c8055dabe70acf0f5251a65cab89cebe307a26eaaffecbe2",
+          "size_bytes": 556376
+        },
+        {
+          "slot": "physical-23001-noevent",
+          "status": "verified",
+          "world": "a6b2c7fd-bde5-4ad1-bedb-2ba1841c2508",
+          "seed": 23001,
+          "mode": "no_event",
+          "cohort": "53785a9650ee4d2618b1ea39ac5234d3741ff8685ba64a031943362afa64dfdb",
+          "eligible": 8,
+          "absent_at_final_witness": 0,
+          "mature_at_final_witness": 8,
+          "raw_native_frames": 14,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1261,
+          "settlements": 0,
+          "pending": false,
+          "reservation": "FIXTURE",
+          "cold_ages": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "final_journal_sha256": "9672729ba847628dc7821e12800b3a88bdf2f9a24a36786f378d9a0c66f6a207",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "2d50883f4bd2e741caf943d5686e00249f876c5e85cb8428ae12f03c34a0ce71",
+              "chunk_-1_0.anvil": "a145f268c6daf1d6a2c352b4951707bd9317db644c52e342151d66b0d90d2868",
+              "chunk_0_-1.anvil": "0e1dd51969d537e046d66cb2706224bc66ff8288b20afe22a1f8f09239ca4e03",
+              "chunk_0_0.anvil": "1f25ce5f77998d110011e176d1210fc2bcd8254901b6e2cddaeec2f8b413f523"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "0683c28280f121044cffad7fee8503a9029034e35d350bb20c3a23ab3087ee4a",
+              "chunk_-1_0.anvil": "3c36d92ec667a75aa8e18c2fd6208ac29e3bf80d850e8d55ec3972e5fc01b0ba",
+              "chunk_0_-1.anvil": "031690d664c71dd227a80b0bac98bf6d820045ed0a764c5bce8d0148022a79d1",
+              "chunk_0_0.anvil": "bd2f0bb9cc85a6b263fd4f3433c03d1f470675ff0c6b49aa91b43a9ee0070155"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141185468302,
+          "job_conclusion": "success",
+          "artifact_id": 15290841773,
+          "sha256": "2d1468a1d6f9ec699cecdd82ec1e37263b1838fb3f030e2d4669bbaacc99f841",
+          "size_bytes": 566330
+        },
+        {
+          "slot": "physical-23001-sham",
+          "status": "verified",
+          "world": "5f6b3eb7-4e94-4314-b4b5-0ccfa5666445",
+          "seed": 23001,
+          "mode": "sham",
+          "cohort": "53785a9650ee4d2618b1ea39ac5234d3741ff8685ba64a031943362afa64dfdb",
+          "eligible": 8,
+          "absent_at_final_witness": 0,
+          "mature_at_final_witness": 8,
+          "raw_native_frames": 14,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1261,
+          "settlements": 2,
+          "pending": false,
+          "reservation": "ENDED",
+          "cold_ages": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "final_journal_sha256": "b4733d5044eb483eb1ed70a2a9be979ea9596be75a297596d340c35ce7437f80",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "b3c7c86c57b5dde6a47423a6b414c4b2681e2b8bd51db00002a89c43424cef72",
+              "chunk_-1_0.anvil": "a0ce3b31c07f161a0e1560426e6b05a8b2cb0bac87e76ea19d304bda12075826",
+              "chunk_0_-1.anvil": "924f10e3a4d20a0e39afa1989fb1a4a3fe4a641e11783e2fc991f5d50fe3d095",
+              "chunk_0_0.anvil": "660261bad9e2caf03ba5e3592ccb5582c68a79da5ae2e9f1bd1a552fc20b5dbc"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "0683c28280f121044cffad7fee8503a9029034e35d350bb20c3a23ab3087ee4a",
+              "chunk_-1_0.anvil": "3c36d92ec667a75aa8e18c2fd6208ac29e3bf80d850e8d55ec3972e5fc01b0ba",
+              "chunk_0_-1.anvil": "031690d664c71dd227a80b0bac98bf6d820045ed0a764c5bce8d0148022a79d1",
+              "chunk_0_0.anvil": "bd2f0bb9cc85a6b263fd4f3433c03d1f470675ff0c6b49aa91b43a9ee0070155"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141185468200,
+          "job_conclusion": "success",
+          "artifact_id": 15291041305,
+          "sha256": "24c6356f507e452ab51dd32b5e1f99f8ce1d72a114bd51b0ec033e1c2b3cdb7f",
+          "size_bytes": 568284
+        },
+        {
+          "slot": "physical-23001-treatment",
+          "status": "verified",
+          "world": "bb9f39f0-ff76-4ca9-9c29-3411057b9a3f",
+          "seed": 23001,
+          "mode": "treatment",
+          "cohort": "53785a9650ee4d2618b1ea39ac5234d3741ff8685ba64a031943362afa64dfdb",
+          "eligible": 8,
+          "absent_at_final_witness": 4,
+          "mature_at_final_witness": 4,
+          "raw_native_frames": 14,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1261,
+          "settlements": 2,
+          "pending": false,
+          "reservation": "ENDED",
+          "cold_ages": [
+            7,
+            -1,
+            -1,
+            7,
+            7,
+            7,
+            -1,
+            -1
+          ],
+          "final_journal_sha256": "d3f0affcf31e82a19b5ae8de67a4749ef81481adef656c2b73d13776f77e96d7",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "be6042d6d138916ad0896e8dddbb4c90a4a41013dda2ec02c934123de0dd4994",
+              "chunk_-1_0.anvil": "aa7dd005bf6b818a1167aa9b13eaec38b300e55f5014f2622da73f63fbfef755",
+              "chunk_0_-1.anvil": "fe80d08acb6611cc86790a62068f41765caa79bbae18e41e704076bff1f303d7",
+              "chunk_0_0.anvil": "92a327095e6342dc71f52d6f6b8e5885073aae7ffcd6575d277b956678bcf20c"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "986a5ce18b1724e304bab2e36028f3bda2b8c61b3a098c57735e6186025d6b31",
+              "chunk_-1_0.anvil": "9daf2659b5bc41bafa39984ea04b97bdc1be242b87caacebde6b1292a8d8516a",
+              "chunk_0_-1.anvil": "3c393deeed1a8fd858af196105bc307874241af2aa8210c96ad1a17e6a0713c6",
+              "chunk_0_0.anvil": "bb7a7fd1250452407cd2ae0a9abd6b1ef8107558e57a34884ea4c3b54403afa0"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141185468265,
+          "job_conclusion": "success",
+          "artifact_id": 15290912544,
+          "sha256": "5094f937a380de0be4e20e5c9c0e599e1e2bd4b90b67cf6e62fc4f051e536031",
+          "size_bytes": 568690
+        },
+        {
+          "slot": "physical-23002-noevent",
+          "status": "verified",
+          "world": "49ca13d9-8c53-46f0-a0f4-303e66505d70",
+          "seed": 23002,
+          "mode": "no_event",
+          "cohort": "53785a9650ee4d2618b1ea39ac5234d3741ff8685ba64a031943362afa64dfdb",
+          "eligible": 8,
+          "absent_at_final_witness": 0,
+          "mature_at_final_witness": 8,
+          "raw_native_frames": 14,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1261,
+          "settlements": 0,
+          "pending": false,
+          "reservation": "FIXTURE",
+          "cold_ages": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "final_journal_sha256": "2709daae2658ce4acd9efb276163483e9219f52ca2db80165fb09188f60583a7",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "063c1de829f034b8147a252b2df54ede07a028588b310143a348575c448c3a33",
+              "chunk_-1_0.anvil": "fff72397d59bfb5d91fc3d138dd3abe317d49aecec4de176231fd94262b3d138",
+              "chunk_0_-1.anvil": "0419cd0a4b6e091d438dafc24fb6bed0c90940e3cfba8071c2de8cca6f1f7cd7",
+              "chunk_0_0.anvil": "1ded72c19eab37badee747da133909730db99a2327e8590768af1a1070bbac6d"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "986a5ce18b1724e304bab2e36028f3bda2b8c61b3a098c57735e6186025d6b31",
+              "chunk_-1_0.anvil": "9daf2659b5bc41bafa39984ea04b97bdc1be242b87caacebde6b1292a8d8516a",
+              "chunk_0_-1.anvil": "ab70dbf374b38dde5af029395c15ffbbe69caa65fe36597e3aabd938e69a9268",
+              "chunk_0_0.anvil": "fb2522f6024227c63dfd89be046f25ed857906090948db92f85b605e463c7558"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141185468269,
+          "job_conclusion": "success",
+          "artifact_id": 15291405392,
+          "sha256": "d0e59ec61acabcac7dc80419dcafd8bc401c21a3251cf5ca7e1169a7e6cf5d6b",
+          "size_bytes": 566406
+        },
+        {
+          "slot": "physical-23002-sham",
+          "status": "verified",
+          "world": "178679d2-2c84-48d6-bcf5-be80b6bd2d90",
+          "seed": 23002,
+          "mode": "sham",
+          "cohort": "53785a9650ee4d2618b1ea39ac5234d3741ff8685ba64a031943362afa64dfdb",
+          "eligible": 8,
+          "absent_at_final_witness": 0,
+          "mature_at_final_witness": 8,
+          "raw_native_frames": 14,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1261,
+          "settlements": 2,
+          "pending": false,
+          "reservation": "ENDED",
+          "cold_ages": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "final_journal_sha256": "60c9a6606a708fc96b8bca667dc82eb03c73af50881b8de5ca26d5afdec53a1a",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "a4cfe180754655106829d93dcda7af537aa6df81cbbb01bc03e3b8a0d0ba78b8",
+              "chunk_-1_0.anvil": "5411f6249e5a917f5946ce3711e7dee460532b0f51787020f90f1feed462c8db",
+              "chunk_0_-1.anvil": "ac9491b6207043e149d055627ebfbce2aa91a46e4230c628d7ef1c9d26b36212",
+              "chunk_0_0.anvil": "f826b875887fb271e0b7b237a4b173e7f1bf0e41052ef567fab43056b8713be3"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "0683c28280f121044cffad7fee8503a9029034e35d350bb20c3a23ab3087ee4a",
+              "chunk_-1_0.anvil": "3c36d92ec667a75aa8e18c2fd6208ac29e3bf80d850e8d55ec3972e5fc01b0ba",
+              "chunk_0_-1.anvil": "031690d664c71dd227a80b0bac98bf6d820045ed0a764c5bce8d0148022a79d1",
+              "chunk_0_0.anvil": "bd2f0bb9cc85a6b263fd4f3433c03d1f470675ff0c6b49aa91b43a9ee0070155"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141185468169,
+          "job_conclusion": "success",
+          "artifact_id": 15291200484,
+          "sha256": "b0ae7013d5bcc5747eb8dd2f0ea06927039087cde5e2b6e59e575a05dbfa02ad",
+          "size_bytes": 568539
+        },
+        {
+          "slot": "physical-23002-treatment",
+          "status": "verified",
+          "world": "d7893c34-57fa-431a-8b30-ae8234612ca6",
+          "seed": 23002,
+          "mode": "treatment",
+          "cohort": "53785a9650ee4d2618b1ea39ac5234d3741ff8685ba64a031943362afa64dfdb",
+          "eligible": 8,
+          "absent_at_final_witness": 4,
+          "mature_at_final_witness": 4,
+          "raw_native_frames": 14,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1261,
+          "settlements": 2,
+          "pending": false,
+          "reservation": "ENDED",
+          "cold_ages": [
+            7,
+            -1,
+            -1,
+            7,
+            -1,
+            7,
+            7,
+            -1
+          ],
+          "final_journal_sha256": "10034da99d1045c32b4c115193111ee028c86e3bb2f3068141d74268b920542e",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "e811267759eef76902359c3bffb7f2397c3e064a856956aa5a9050ea4aa746fd",
+              "chunk_-1_0.anvil": "e33cb8af913f067c7e05f0df68ddebc8245127d769ad6ff9c22871ef00ed119f",
+              "chunk_0_-1.anvil": "e24ad3bf2824787adb67d2c0149ea686c93e0e98d3ccaf207458295397a7f239",
+              "chunk_0_0.anvil": "b7da1527740101d30cada6ef85ffb191897eb58ef3e51992d1ab0c8dc7c3849f"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "986a5ce18b1724e304bab2e36028f3bda2b8c61b3a098c57735e6186025d6b31",
+              "chunk_-1_0.anvil": "9daf2659b5bc41bafa39984ea04b97bdc1be242b87caacebde6b1292a8d8516a",
+              "chunk_0_-1.anvil": "3c393deeed1a8fd858af196105bc307874241af2aa8210c96ad1a17e6a0713c6",
+              "chunk_0_0.anvil": "cdd03ef2e4c64f95767542b54c06ea622ff388716758befe864defc829dcf97b"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141185468132,
+          "job_conclusion": "success",
+          "artifact_id": 15290103442,
+          "sha256": "784715486f20bb6642dc980ea4b5816df9de1ed22d4690e69225721076604b13",
+          "size_bytes": 568693
+        }
+      ]
+    },
+    {
+      "source": "b2ce3f944264166e8f49c3256dd51798286d68d9",
+      "run_id": "46211559869",
+      "attempt": 1,
+      "workflow_conclusion": "failure",
+      "declared": 11,
+      "distinct_worlds": 11,
+      "outcome_verified": 8,
+      "held_before_start": 3,
+      "receiver_challenge": {
+        "slot": "physical-23001-treatment",
+        "sequence": 0,
+        "native_sha256": "b6aae91c44d74d58dca6b573d2c86172d6f1ae5d2c7972bfc3e8c095b7f80d26",
+        "mutation": "chest coordinate x changed from integer 5 to float 5.0",
+        "altered_sha256": "1c25fc13212a07e52a3cedbe466321578bf5ea50b552c8468fb6e42133de592e",
+        "exact_source_receiver": "rejected"
+      },
+      "slots": [
+        {
+          "status": "held_before_start",
+          "world": "7c34bf73-f93a-417f-90b8-b2308d523531",
+          "slot": "physical-23001-crash-1",
+          "seed": 23001,
+          "mode": "treatment",
+          "tick": 1199,
+          "phase": "before",
+          "staged_frames": 1,
+          "native_sha256": "de439d900bf5447af9d86d8af7bac7ac50f946d9f3b6699ad2eeee131dc4b878",
+          "external_frames": 0,
+          "receipts": 0,
+          "pending": false,
+          "reservation": "FIXTURE",
+          "rejection": "UNEXPECTED_CROP_STATE",
+          "plot_ages": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            7
+          ],
+          "plot_light": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "job_id": 141186215954,
+          "job_conclusion": "failure",
+          "artifact_id": 15291770403,
+          "sha256": "62c81cc2eae19c0c59dfbaef41d9729519cdb06ad084f8face2f801aa1a13ad1",
+          "size_bytes": 399430
+        },
+        {
+          "slot": "physical-23001-cut-0",
+          "status": "verified",
+          "world": "68b3d390-c6a8-4134-af3c-3b9f3b69de20",
+          "seed": 23001,
+          "mode": "treatment",
+          "cohort": "69170bc2644ff0e17f9157a9a7b65cd078063b90b4f08ff1c447f01dbdacb293",
+          "eligible": 8,
+          "absent_at_final_witness": 0,
+          "mature_at_final_witness": 8,
+          "raw_native_frames": 4,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1200,
+          "settlements": 1,
+          "pending": false,
+          "reservation": "ACTIVE",
+          "cold_ages": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "final_journal_sha256": "b50d89ed6110744ca9cc745294ed438c5dce085dcc1162d228f694b616716f6d",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "063c1de829f034b8147a252b2df54ede07a028588b310143a348575c448c3a33",
+              "chunk_-1_0.anvil": "75520cc54d17bc413c3c9d238cf44211b46960912d90eb5694d0d9c35afc010b",
+              "chunk_0_-1.anvil": "371b9efa3337f8189674db77b8f8f2d4dbb032e97cb7a286f41f5d7ecb04c763",
+              "chunk_0_0.anvil": "1ded72c19eab37badee747da133909730db99a2327e8590768af1a1070bbac6d"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "59221b9958165509eabc00b90451efd7c6d8dbaf5a9f7b79e2ed9b80432eb396",
+              "chunk_-1_0.anvil": "006174c25d465d11737428796287fd6fc7b517efbd6483c87d8915458c1b4184",
+              "chunk_0_-1.anvil": "970e90850174c0772acb00c68b086f09de1d693922ee207d50f9573d43df55b1",
+              "chunk_0_0.anvil": "5cdf2351c9b3deb487f86eba08845f51ecd853f30fb8b3568e6b9aa3328dd316"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141186216017,
+          "job_conclusion": "success",
+          "artifact_id": 15291247486,
+          "sha256": "18854cd55b0bf78cfe2a8a3da1e8e963ed8ec8698e18733d1f88e18c2d7ef41d",
+          "size_bytes": 556006
+        },
+        {
+          "status": "held_before_start",
+          "world": "b76c904b-1a9a-4242-96a2-095d0658ad92",
+          "slot": "physical-23001-cut-1",
+          "seed": 23001,
+          "mode": "treatment",
+          "tick": 1199,
+          "phase": "before",
+          "staged_frames": 1,
+          "native_sha256": "a154d40905aeb6d9dec2bfc79eb7a679c47c0a637dc5f83225bc1d7770dd2de8",
+          "external_frames": 0,
+          "receipts": 0,
+          "pending": false,
+          "reservation": "FIXTURE",
+          "rejection": "UNEXPECTED_CROP_STATE",
+          "plot_ages": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "plot_light": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "job_id": 141186216103,
+          "job_conclusion": "failure",
+          "artifact_id": 15290808625,
+          "sha256": "1668ca2e95d87c38b588dbd95b2ca3fb2cc5033fe3c27bd7ea3ab8486c2029b7",
+          "size_bytes": 399475
+        },
+        {
+          "slot": "physical-23001-cut-3",
+          "status": "verified",
+          "world": "d86f344d-397a-410e-83c3-fbddcb2a3885",
+          "seed": 23001,
+          "mode": "treatment",
+          "cohort": "69170bc2644ff0e17f9157a9a7b65cd078063b90b4f08ff1c447f01dbdacb293",
+          "eligible": 8,
+          "absent_at_final_witness": 3,
+          "mature_at_final_witness": 5,
+          "raw_native_frames": 4,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1200,
+          "settlements": 1,
+          "pending": false,
+          "reservation": "ACTIVE",
+          "cold_ages": [
+            7,
+            -1,
+            -1,
+            7,
+            7,
+            7,
+            -1,
+            7
+          ],
+          "final_journal_sha256": "39f608fb15850467b5a0811fe1f9cfa2f2ed881eed9e6b04451dbe32e35e90bc",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "b00292461b32944a4bf04b4ceda616edb0701f3169668d5a27babcb5f45f6383",
+              "chunk_-1_0.anvil": "55cbf29a7fec0c4a6265121bbd3710e927b5e50a9d29ce0a9653f406c3ce5056",
+              "chunk_0_-1.anvil": "8e8758b0075fef3f202ba619aa0d279c758ba421901628cda157803294361999",
+              "chunk_0_0.anvil": "8d0d9d77367f425bc961adadfc8ebe8c885eaaa3fbea8f4da6dc4bc615a3316f"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "59221b9958165509eabc00b90451efd7c6d8dbaf5a9f7b79e2ed9b80432eb396",
+              "chunk_-1_0.anvil": "006174c25d465d11737428796287fd6fc7b517efbd6483c87d8915458c1b4184",
+              "chunk_0_-1.anvil": "329d435a1aae2cd0c8a5e631cfa9228b575dd4b7d55a8180f55c2a5b0a116908",
+              "chunk_0_0.anvil": "b18c34cfc95bcb090821283c3aca1afb54d29e8957fc0380dc5a85fa8289e323"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141186216120,
+          "job_conclusion": "success",
+          "artifact_id": 15291905451,
+          "sha256": "d3726fd71daf21726aa06fd1f8df68b7f8ee95807e99b8b3606e5eaed50fe1e5",
+          "size_bytes": 556301
+        },
+        {
+          "slot": "physical-23001-drift",
+          "status": "verified",
+          "world": "55477994-0da5-4e72-8707-f255a87df66e",
+          "seed": 23001,
+          "mode": "treatment",
+          "cohort": "69170bc2644ff0e17f9157a9a7b65cd078063b90b4f08ff1c447f01dbdacb293",
+          "eligible": 8,
+          "absent_at_final_witness": 1,
+          "mature_at_final_witness": 6,
+          "raw_native_frames": 4,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1200,
+          "settlements": 1,
+          "pending": false,
+          "reservation": "ACTIVE",
+          "cold_ages": [
+            7,
+            -1,
+            6,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "final_journal_sha256": "2f8eb47f1eafb20d5626da7ef07a6d1d8373569fbf36be31f4025dec75584bad",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "3586e9d39e87729639f6d4f0f536c6df1dc3adb9c830dfae7c5e6c38cd4c257b",
+              "chunk_-1_0.anvil": "cb6a8080129e01c16b830003795103da5c4c148ca23a6cb108c3c279790ced2d",
+              "chunk_0_-1.anvil": "5b8243e6adf9aae78635675a8958de887ff39d834003a261615bf2d4ca281c6d",
+              "chunk_0_0.anvil": "d50604beaa9f9310ee39dee8ef5e85a1b50e9491c19beff8a3b61bb51059cb1f"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "53f4a749abdc87b2ba0b06c34cc1394c3ac7df6f1b7caf6ccfe9b413e85955a9",
+              "chunk_-1_0.anvil": "fccec9ebb4056b71c5163b906dccb5833dcf8485620e66ed8ee2888fcea20346",
+              "chunk_0_-1.anvil": "970e90850174c0772acb00c68b086f09de1d693922ee207d50f9573d43df55b1",
+              "chunk_0_0.anvil": "b43a48fca0172fe1b921532ba3e2cde5ac13bb3c0ad99679d11ab393a7f63679"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141186215980,
+          "job_conclusion": "success",
+          "artifact_id": 15291556606,
+          "sha256": "1e4beb94982524418d358d736d351e1077c0507a891ea345df60499472a9fd2b",
+          "size_bytes": 556193
+        },
+        {
+          "slot": "physical-23001-noevent",
+          "status": "verified",
+          "world": "af94ff70-01dd-4d06-8964-34c690fe8112",
+          "seed": 23001,
+          "mode": "no_event",
+          "cohort": "69170bc2644ff0e17f9157a9a7b65cd078063b90b4f08ff1c447f01dbdacb293",
+          "eligible": 8,
+          "absent_at_final_witness": 0,
+          "mature_at_final_witness": 8,
+          "raw_native_frames": 14,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1261,
+          "settlements": 0,
+          "pending": false,
+          "reservation": "FIXTURE",
+          "cold_ages": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "final_journal_sha256": "fd7117a850dd233e91218c8e656d0ece82eeb858513444df4f0b77a17e6a312a",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "52203e79c0015c2879ef2a500180b6cb8bd34f879ac04ef890053554b8815d30",
+              "chunk_-1_0.anvil": "2ca31093a2cdbf943b5c704d4ba47c803adf42ede9a8ddc43a05530827c58b30",
+              "chunk_0_-1.anvil": "4fcb45b3002ae3d9b217e612e34a439ae7b0da60581118262f6cb2b2c429841a",
+              "chunk_0_0.anvil": "636e44f50536eab333eb9317be28f42b8a45b7088ab73d40eeb4291ad8bbef0e"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "0683c28280f121044cffad7fee8503a9029034e35d350bb20c3a23ab3087ee4a",
+              "chunk_-1_0.anvil": "3c36d92ec667a75aa8e18c2fd6208ac29e3bf80d850e8d55ec3972e5fc01b0ba",
+              "chunk_0_-1.anvil": "031690d664c71dd227a80b0bac98bf6d820045ed0a764c5bce8d0148022a79d1",
+              "chunk_0_0.anvil": "bd2f0bb9cc85a6b263fd4f3433c03d1f470675ff0c6b49aa91b43a9ee0070155"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141186215975,
+          "job_conclusion": "success",
+          "artifact_id": 15291491981,
+          "sha256": "f0ed692c9c206a39a4f3f75ca9e8070882d851d20215a323ae2626a3df9746a7",
+          "size_bytes": 566469
+        },
+        {
+          "slot": "physical-23001-sham",
+          "status": "verified",
+          "world": "9b57a450-6dce-4e6a-8c45-52759a0e81e3",
+          "seed": 23001,
+          "mode": "sham",
+          "cohort": "69170bc2644ff0e17f9157a9a7b65cd078063b90b4f08ff1c447f01dbdacb293",
+          "eligible": 8,
+          "absent_at_final_witness": 0,
+          "mature_at_final_witness": 8,
+          "raw_native_frames": 14,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1261,
+          "settlements": 2,
+          "pending": false,
+          "reservation": "ENDED",
+          "cold_ages": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "final_journal_sha256": "c83b7d7ff2619bd2d3e6ace3469e8489a2dca132a23e5ca39c348135341d56c6",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "1dac286c1118d39b7fbbf62dd47c9b76d2f8649b31879fe1f75c7071b65ca79c",
+              "chunk_-1_0.anvil": "48b74265402b9417f4a577cf25bc07da54ffb14a81812960de6ecdc5071e1009",
+              "chunk_0_-1.anvil": "084228cca078109605faa992d385ec7ed548d8cfeca35d60df7a6b08e3a9f759",
+              "chunk_0_0.anvil": "44f2bd1d668ca31f11b38972e88b8e1cf2ce79e998c4f3ad4024212b20e90105"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "0683c28280f121044cffad7fee8503a9029034e35d350bb20c3a23ab3087ee4a",
+              "chunk_-1_0.anvil": "3c36d92ec667a75aa8e18c2fd6208ac29e3bf80d850e8d55ec3972e5fc01b0ba",
+              "chunk_0_-1.anvil": "031690d664c71dd227a80b0bac98bf6d820045ed0a764c5bce8d0148022a79d1",
+              "chunk_0_0.anvil": "bd2f0bb9cc85a6b263fd4f3433c03d1f470675ff0c6b49aa91b43a9ee0070155"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141186215946,
+          "job_conclusion": "success",
+          "artifact_id": 15291820443,
+          "sha256": "36de25351872d173473aed7e58f479fe2100caf340040738c8c14c2c3a3466a5",
+          "size_bytes": 567999
+        },
+        {
+          "slot": "physical-23001-treatment",
+          "status": "verified",
+          "world": "5fd50e61-04dc-4428-99a8-a73aa798eba4",
+          "seed": 23001,
+          "mode": "treatment",
+          "cohort": "69170bc2644ff0e17f9157a9a7b65cd078063b90b4f08ff1c447f01dbdacb293",
+          "eligible": 8,
+          "absent_at_final_witness": 4,
+          "mature_at_final_witness": 4,
+          "raw_native_frames": 14,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1261,
+          "settlements": 2,
+          "pending": false,
+          "reservation": "ENDED",
+          "cold_ages": [
+            7,
+            -1,
+            -1,
+            7,
+            7,
+            7,
+            -1,
+            -1
+          ],
+          "final_journal_sha256": "fd9d913b4d8ead7cab4d65cf9d9bc56a1172bdfdafc91bea1ee8780f79e2f76c",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "451d2ccef8acb1e8b080b245baaf731fc9b98af1434d08f2e3bfeed18ebba598",
+              "chunk_-1_0.anvil": "cb892bc6ac1eb8d1cd8c09277c8529d2f77190761d93ea329e282fc970b1abe9",
+              "chunk_0_-1.anvil": "9100a454b07f40190fc34b39ea642edf2d3e31d8c41e63ad49e2a244c1aed3f9",
+              "chunk_0_0.anvil": "92a327095e6342dc71f52d6f6b8e5885073aae7ffcd6575d277b956678bcf20c"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "986a5ce18b1724e304bab2e36028f3bda2b8c61b3a098c57735e6186025d6b31",
+              "chunk_-1_0.anvil": "9daf2659b5bc41bafa39984ea04b97bdc1be242b87caacebde6b1292a8d8516a",
+              "chunk_0_-1.anvil": "3c393deeed1a8fd858af196105bc307874241af2aa8210c96ad1a17e6a0713c6",
+              "chunk_0_0.anvil": "b6e136d53e8b4c0ff3880b9b8110f0e5908cbb842afdb6db995e41055fc14805"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141186215894,
+          "job_conclusion": "success",
+          "artifact_id": 15291760322,
+          "sha256": "9c3378f0824edb88606e248339cab569b494bc0aa516bd09cff1e89defd682ca",
+          "size_bytes": 568745
+        },
+        {
+          "slot": "physical-23002-noevent",
+          "status": "verified",
+          "world": "c5b62e37-6f75-471d-b508-301552533706",
+          "seed": 23002,
+          "mode": "no_event",
+          "cohort": "69170bc2644ff0e17f9157a9a7b65cd078063b90b4f08ff1c447f01dbdacb293",
+          "eligible": 8,
+          "absent_at_final_witness": 0,
+          "mature_at_final_witness": 8,
+          "raw_native_frames": 14,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1261,
+          "settlements": 0,
+          "pending": false,
+          "reservation": "FIXTURE",
+          "cold_ages": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "final_journal_sha256": "28fe03ac40e58c56dc75a67dde7633469b68dc1a54a16a666c63f8e92108ccf8",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "3c80dc8f343c6809e57428f5fbe39e1b0dd4ddf1f32d0cfeec83b4aac27b8818",
+              "chunk_-1_0.anvil": "a752e314926c7311630b29e31a69e806be36dbb864ee4bebd932eb4ac1dcf00d",
+              "chunk_0_-1.anvil": "4c929d7629305dc3d014149377f362f590e581d38e9f0eb074b6c5eafd6989d5",
+              "chunk_0_0.anvil": "fc00d5db6ec78b29810e1e41b0294d7b0d5c4cd8f781ed655684dc1b93fbd0b0"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "20a7f789c38d5dea261e57c37917dc9153938cf105e0173db1a42f0daab19355",
+              "chunk_-1_0.anvil": "853c271d3fc12851fba07241a198a03d51710cfb620d864577d1edc9bf8fcea4",
+              "chunk_0_-1.anvil": "8e4a839e353cd7e0f2ed822f2a1a9afef368f34ed20334e30cacbd8517f81048",
+              "chunk_0_0.anvil": "d457d4b2f628a4f59c01354a5e5ceee3a82fb17f0f6c887f974db14c80ac9b8f"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141186215739,
+          "job_conclusion": "success",
+          "artifact_id": 15291575893,
+          "sha256": "495e5090fc2be4bb45cd007cc98d0d4edf19eccdd5781987e3de2bf2aaa5f6ac",
+          "size_bytes": 566343
+        },
+        {
+          "status": "held_before_start",
+          "world": "d6059374-ce24-47ac-8da0-979c4b268b7c",
+          "slot": "physical-23002-sham",
+          "seed": 23002,
+          "mode": "sham",
+          "tick": 1199,
+          "phase": "before",
+          "staged_frames": 1,
+          "native_sha256": "dfb520ad4c7f08e04b6516687a3dd659162a9f8de71a336e4e206efb45a7d94a",
+          "external_frames": 0,
+          "receipts": 0,
+          "pending": false,
+          "reservation": "FIXTURE",
+          "rejection": "GUARD_LIGHT 0 64 0",
+          "plot_ages": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "plot_light": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "job_id": 141186215979,
+          "job_conclusion": "failure",
+          "artifact_id": 15291640918,
+          "sha256": "b76f41649badb28f3046253bda56dd831960b6ecc4fbe8863ad6768852596ba8",
+          "size_bytes": 399574
+        },
+        {
+          "slot": "physical-23002-treatment",
+          "status": "verified",
+          "world": "d40d56c1-0a3c-4f22-a7e9-89114ef8bc75",
+          "seed": 23002,
+          "mode": "treatment",
+          "cohort": "69170bc2644ff0e17f9157a9a7b65cd078063b90b4f08ff1c447f01dbdacb293",
+          "eligible": 8,
+          "absent_at_final_witness": 4,
+          "mature_at_final_witness": 4,
+          "raw_native_frames": 14,
+          "guard_cells_per_frame": 640,
+          "final_boundary": 1261,
+          "settlements": 2,
+          "pending": false,
+          "reservation": "ENDED",
+          "cold_ages": [
+            7,
+            -1,
+            -1,
+            7,
+            -1,
+            7,
+            7,
+            -1
+          ],
+          "final_journal_sha256": "187b5a4a3e856089ece9c117797e1f12402c33f46a23e70fb6eafa0889c589fd",
+          "anvil_chunk_sha256": {
+            "stopped": {
+              "chunk_-1_-1.anvil": "3efe00655c16f3cf155b96eb019c7949cc5e2e63890c8525732c1206a94fd84e",
+              "chunk_-1_0.anvil": "a701eafc9e7d52333094af3f095c39a541527ecd1cf44c2ab971037a9dc65c42",
+              "chunk_0_-1.anvil": "8cc9f570aab41c45771ec8c9df5edce7f06a6c0413d3e306e946fa48cd0d7334",
+              "chunk_0_0.anvil": "b7da1527740101d30cada6ef85ffb191897eb58ef3e51992d1ab0c8dc7c3849f"
+            },
+            "cold-state": {
+              "chunk_-1_-1.anvil": "0683c28280f121044cffad7fee8503a9029034e35d350bb20c3a23ab3087ee4a",
+              "chunk_-1_0.anvil": "3c36d92ec667a75aa8e18c2fd6208ac29e3bf80d850e8d55ec3972e5fc01b0ba",
+              "chunk_0_-1.anvil": "031690d664c71dd227a80b0bac98bf6d820045ed0a764c5bce8d0148022a79d1",
+              "chunk_0_0.anvil": "cdd03ef2e4c64f95767542b54c06ea622ff388716758befe864defc829dcf97b"
+            }
+          },
+          "harvest_performed": false,
+          "job_id": 141186216026,
+          "job_conclusion": "success",
+          "artifact_id": 15291019679,
+          "sha256": "7181e590be1f8125a8bbd58edcd8d289fe3386197cd1b24397120519bd116698",
+          "size_bytes": 568608
+        }
+      ]
+    }
+  ]
+}
