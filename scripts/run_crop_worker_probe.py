@@ -1,11 +1,13 @@
 """Ordinary LivingTick crop sensing, with no armed crop experiment or direct sensor call."""
 import argparse
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
 import secrets
 import shutil
 import subprocess
+import sys
 import time
 
 from crop_treatment_evidence import strict_object
@@ -134,6 +136,195 @@ def crop_nodes(snapshot):
     return [node for node in snapshot["nodes"] if node["crop"]]
 
 
+def retention_error(errors, operation, exc):
+    errors.append(dict(operation=operation,error=repr(exc)))
+
+
+def retention_report(out, original, errors):
+    # A second evidence I/O failure must never replace the experiment's failure.
+    try:
+        save(out/"failure-retention-errors.json",dict(status="failed",original_error=repr(original),
+             acceptance=False,errors=errors))
+    except Exception as exc:
+        try:
+            print("WORKER_FAILURE_RETENTION_REPORT_ERROR " + repr(exc),file=sys.stderr,flush=True)
+        except Exception:
+            pass
+
+
+def attempt_retention(errors, operation, action):
+    try:
+        return action()
+    except Exception as exc:
+        retention_error(errors,operation,exc)
+        return None
+
+
+def retain_response(dest, name, response, errors):
+    # Keep the exact response, including HELD/REFUSED results. These files are
+    # diagnostics under failure/, never accepted normal frame/stage evidence.
+    attempt_retention(errors,name+"-raw-write",
+                      lambda:persist(dest/(name+".response.txt"),response.encode()))
+    if not response.strip().startswith("CFW "):
+        return None
+    payload=response.strip()[4:]
+    value=attempt_retention(errors,name+"-decode",
+                            lambda:json.loads(payload,object_pairs_hook=strict_object))
+    if not isinstance(value,dict):
+        retention_error(errors,name+"-response-shape",ValueError("CFW payload must be a JSON object"))
+        return None
+    attempt_retention(errors,name+"-json-write",
+                      lambda:persist(dest/(name+".json"),payload.encode()))
+    if value.get("status") != "OK":
+        retention_error(errors,name+"-refused",ValueError(str(value.get("reason",value))))
+    return value
+
+
+def retain_live_failure(out,r,boot,original,errors):
+    dest=out/"failure"
+    attempt_retention(errors,"failure-directory",lambda:dest.mkdir(exist_ok=True))
+    frame_dest=dest/"frames"
+    attempt_retention(errors,"failure-frame-directory",lambda:frame_dest.mkdir(exist_ok=True))
+    # Standard production stop owns cancellation/settlement. Probe stop merely
+    # freezes observation and releases its own ticket; it cannot clear HELD.
+    response=attempt_retention(errors,"village-stop",lambda:village(r,"stop"))
+    if response is not None:
+        retain_response(dest,"village-stop",response,errors)
+    response=attempt_retention(errors,"probe-stop",lambda:r.run("hb-crop-worker stop"))
+    if response is not None:
+        retain_response(dest,"probe-stop",response,errors)
+    response=attempt_retention(errors,"probe-snapshot",lambda:r.run("hb-crop-worker snapshot"))
+    snapshot=retain_response(dest,"snapshot",response,errors) if response is not None else None
+    response=attempt_retention(errors,"probe-status",lambda:r.run("hb-crop-worker status"))
+    status=retain_response(dest,"status",response,errors) if response is not None else None
+    candidates=[value.get("frameCount") for value in (snapshot,status) if isinstance(value,dict)]
+    counts=[n for n in candidates if type(n) is int and 0<=n<=192]
+    if len(counts)!=len(candidates) or not counts:
+        retention_error(errors,"frame-count",ValueError("available frame count missing or outside 0..192"))
+    available=max(counts,default=0)
+    offset=0
+    while offset<available and offset<192:
+        response=attempt_retention(errors,f"frame-{offset}",lambda:r.run(f"hb-crop-worker frames {offset}"))
+        page=retain_response(frame_dest,f"{offset:03}",response,errors) if response is not None else None
+        # If production stop failed, retain any additionally available bounded
+        # prefix too. Missing/refused pages stay explicit errors, never passes.
+        if isinstance(page,dict) and type(page.get("total")) is int and 0<=page["total"]<=192:
+            available=max(available,page["total"])
+        offset+=1
+    response=attempt_retention(errors,"save-flush",lambda:r.require("save-all flush","saved"))
+    if response is not None:
+        retain_response(dest,"save-flush",response,errors)
+    attempt_retention(errors,"clean-server-stop",lambda:boot.end(r))
+
+
+def saved_chunk_payload(cx,cz):
+    with (WORLD/"region"/f"r.{cx//32}.{cz//32}.mca").open("rb") as stream:
+        stream.seek(4*((cx%32)+(cz%32)*32))
+        entry=stream.read(4)
+        offset,sectors=int.from_bytes(entry[:3],"big"),entry[3]
+        check(offset>=2 and sectors,"saved crop chunk absent")
+        stream.seek(offset*4096)
+        length=int.from_bytes(stream.read(4),"big")
+        check(1<length<=sectors*4096-4,"invalid saved chunk size")
+        payload=stream.read(length)
+        check(len(payload)==length and payload[0] in (1,2,3),"unsupported saved chunk encoding")
+        return payload
+
+
+def retain_saved_failure(out,original,errors):
+    dest=out/"failure"/"saved-prefix"
+    attempt_retention(errors,"saved-prefix-directory",lambda:dest.mkdir(parents=True,exist_ok=True))
+    copied=[]
+    missing=[]
+    def copy(source,relative):
+        if not source.is_file():
+            missing.append(str(source.relative_to(WORLD.parent)))
+            return
+        check(not source.is_symlink() and source.resolve().is_relative_to(WORLD.parent.resolve()),
+              "refusing symlink or escaped path in retained native prefix")
+        target=dest/relative
+        target.parent.mkdir(parents=True,exist_ok=True)
+        with source.open("rb") as src,target.open("xb") as dst:
+            shutil.copyfileobj(src,dst)
+            dst.flush()
+            os.fsync(dst.fileno())
+        copied.append(dict(path=str(relative),sha256=sha(target.read_bytes()),bytes=target.stat().st_size))
+    for source in (WORLD/"level.dat",WORLD/"level.dat_old",WORLD/"data/hearthbound_world_identity_v1.dat",
+                   WORLD/"data/hearthbound_village_economy_v0_23.dat",WORLD/"data/chunks.dat",
+                   WORLD/"data/forcedchunks.dat"):
+        attempt_retention(errors,"copy-"+source.name,lambda p=source:copy(p,Path(p.name)))
+    def retain_chunk(cx,cz):
+        payload=saved_chunk_payload(cx,cz)
+        name=f"chunk_{cx}_{cz}.anvil"
+        persist(dest/name,payload)
+        copied.append(dict(path=name,sha256=sha(payload),bytes=len(payload)))
+    for cx,cz in ((128,0),(144,0)):
+        attempt_retention(errors,f"saved-chunk-{cx}-{cz}",lambda x=cx,z=cz:retain_chunk(x,z))
+    if (WORLD/"level.dat").is_file() and (WORLD/"data/hearthbound_world_identity_v1.dat").is_file():
+        metadata=attempt_retention(errors,"saved-world-metadata",lambda:world_evidence(WORLD,WORLD.name,SEED))
+        if metadata is not None:
+            attempt_retention(errors,"saved-world-metadata-write",lambda:save(dest/"metadata.json",metadata))
+    debug=WORLD.parent/"debug"
+    if debug.is_dir() and not debug.is_symlink() and debug.resolve().is_relative_to(WORLD.parent.resolve()):
+        used=0
+        files=[p for p in sorted(debug.rglob("*")) if p.is_file()]
+        for index,path in enumerate(files):
+            size=path.stat().st_size
+            if index>=128 or used+size>64*1024*1024:
+                retention_error(errors,"debug-report-bound",ValueError(str(path.relative_to(debug))))
+                continue
+            used+=size
+            if path.is_symlink() or not path.resolve().is_relative_to(debug.resolve()):
+                retention_error(errors,"debug-report-symlink",ValueError(str(path)))
+                continue
+            attempt_retention(errors,"copy-debug-report",lambda p=path:copy(p,Path("debug")/p.relative_to(debug)))
+    attempt_retention(errors,"saved-prefix-manifest",lambda:save(dest/"manifest.json",dict(
+        status="failed",original_error=repr(original),acceptance=False,
+        interpretation="Saved prefix after failed run shutdown attempt; not evidence that the experiment completed.",
+        copied=copied,missing=missing)))
+
+
+@contextmanager
+def retain_live_on_failure(out,r,boot,errors):
+    try:
+        yield
+    except Exception as original:
+        attempt_retention(errors,"live-retention",lambda:retain_live_failure(out,r,boot,original,errors))
+        retention_report(out,original,errors)
+        raise
+
+
+@contextmanager
+def retain_disk_on_failure(out,errors):
+    try:
+        yield
+    except Exception as original:
+        attempt_retention(errors,"disk-retention",lambda:retain_saved_failure(out,original,errors))
+        retention_report(out,original,errors)
+        raise
+
+
+@contextmanager
+def failure_preserving_server(out,password,errors):
+    # Keep the ordinary server lifecycle. Its socket/process/log cleanup may
+    # raise while unwinding; retain the already-observed trial failure first.
+    original=None
+    original_traceback=None
+    try:
+        with server(out,"worker","inspect",password) as running:
+            try:
+                yield running
+            except Exception as exc:
+                original=exc
+                original_traceback=exc.__traceback__
+                raise
+    except Exception as exc:
+        if original is not None and exc is not original:
+            retention_error(errors,"server-context-cleanup",exc)
+            raise original.with_traceback(original_traceback) from exc
+        raise
+
+
 def stopped(out, expected_world):
     dest = out / "stopped"
     dest.mkdir()
@@ -164,82 +355,85 @@ def stopped(out, expected_world):
 
 def trial(slot,out,source):
     props,password = prepare_world()
-    (out/"stages").mkdir()
-    (out/"frames").mkdir()
-    with (out/"commands.jsonl").open("x") as transcript:
-        with server(out,"worker","inspect",password) as (boot,plain):
-            r = RecordedRcon(plain.sock,transcript)
-            setup(r)
-            identity = probe(r,"bind " + ACTOR,out/"bind.json")
-            world,pid = identity["world"],identity["pid"]
-            result = json.loads((out/"result.json").read_bytes())
-            result["world"] = world
-            save(out/"result.json",result)
-            inputs(out,r,pid,props,source,sha((out/"plan.json").read_bytes()))
-            resources = json.loads((out/"resources.json").read_bytes())
-            resources["fixture"] = sha(json.dumps(GEOMETRY,sort_keys=True,separators=(",",":")).encode())
-            resources["loot"]["operation"] = "external native fill to AIR; no C14 adapter, harvest or drop collection"
-            resources["measurement"].update({name:sha((ROOT/"scripts"/name).read_bytes()) for name in
-                ("run_crop_worker_probe.py","crop_worker_evidence.py","rcon_private_communication_trial.py")})
-            resources["measurement"]["protocol"] = PROTOCOL
-            save(out/"resources.json",resources)
-            probe(r,"reticket",out/"ticket-near.json")
-            capture(r,out,"initial")
-            village(r,"start")
-            wait_frames(r,4)
-            before = capture(r,out,"sensed-before")
-            if slot == "worker-stale-unloaded":
-                r.require("forceload add 2304 0", "force loaded")
-                wait_loaded(r,2304,64,0)
-                r.require(f"tp {ACTOR} 2304.5 64 0.5", "teleported")
-                probe(r,"reticket",out/"ticket-far.json")
-                far = capture(r,out,"far")
-                crop_ticks = [row["known"]["fact"]["tick"] for row in far["actor"]["book"]
-                              if [row["x"],row["y"],row["z"]] in CROPS]
-                check(len(crop_ticks)==4,"distant phase lost its original crop facts")
-                expiry_tick = max(crop_ticks)+601
-            if slot != "worker-loaded-sham":
-                r.require("fill 2048 64 0 2048 64 1 minecraft:air replace", "successfully filled 2 block")
-            else:
-                r.require("execute if block 2048 64 0 minecraft:wheat[age=7]", "test passed")
-            capture(r,out,"changed")
-            if slot == "worker-stale-unloaded":
-                r.require("forceload remove 2043 -9 2086 4", "unmarked")
-                r.require("forceload remove 2304 0", "unmarked")
-                deadline = time.monotonic()+70
-                while True:
-                    current = probe(r,"snapshot")["snapshot"]
-                    nodes = crop_nodes(current)
-                    if len(nodes)==4 and all(not n["loaded"] for n in nodes) and current["tick"]>=expiry_tick:
-                        break
-                    check(time.monotonic()<deadline,"genuine unloaded and expired interval did not occur")
-                    time.sleep(.5)
-                start_count = probe(r,"status")["frameCount"]
-                wait_frames(r,start_count+4)
-                capture(r,out,"unloaded-expired")
-                r.require("forceload add 2048 0", "force loaded")
-                wait_loaded(r,2048,64,0)
-                r.require(f"tp {ACTOR} 2056.5 64 0.5", "teleported")
-                probe(r,"reticket",out/"ticket-return.json")
-                r.require("forceload remove 2048 0", "unmarked")
-                capture(r,out,"returned")
-            count = probe(r,"status")["frameCount"]
-            wait_frames(r,count+4)
-            if slot != "worker-stale-unloaded":
-                capture(r,out,"observed")
-            capture(r,out,"final")
-            village(r,"stop")
-            probe(r,"stop",out/"capture-stop.json")
-            capture(r,out,"stopped")
-            frame_count = probe(r,"status")["frameCount"]
-            for offset in range(frame_count):
-                value = probe(r,f"frames {offset}",out/"frames"/f"{offset:03}.json")
-                check(value["next"] == offset+1 and value["total"] == frame_count,"frame pagination changed")
-            r.require("save-all flush","saved")
-            boot.end(r)
-    stopped(out,world)
-    return dict(status="passed",world=world,frame_count=frame_count,scheduler_armed=False,
-                harvest_performed=False,ordinary_worker_sensing_only=True)
+    errors=[]
+    with retain_disk_on_failure(out,errors):
+        (out/"stages").mkdir()
+        (out/"frames").mkdir()
+        with (out/"commands.jsonl").open("x") as transcript:
+            with failure_preserving_server(out,password,errors) as (boot,plain):
+                r = RecordedRcon(plain.sock,transcript)
+                with retain_live_on_failure(out,r,boot,errors):
+                    setup(r)
+                    identity = probe(r,"bind " + ACTOR,out/"bind.json")
+                    world,pid = identity["world"],identity["pid"]
+                    result = json.loads((out/"result.json").read_bytes())
+                    result["world"] = world
+                    save(out/"result.json",result)
+                    inputs(out,r,pid,props,source,sha((out/"plan.json").read_bytes()))
+                    resources = json.loads((out/"resources.json").read_bytes())
+                    resources["fixture"] = sha(json.dumps(GEOMETRY,sort_keys=True,separators=(",",":")).encode())
+                    resources["loot"]["operation"] = "external native fill to AIR; no C14 adapter, harvest or drop collection"
+                    resources["measurement"].update({name:sha((ROOT/"scripts"/name).read_bytes()) for name in
+                        ("run_crop_worker_probe.py","crop_worker_evidence.py","rcon_private_communication_trial.py")})
+                    resources["measurement"]["protocol"] = PROTOCOL
+                    save(out/"resources.json",resources)
+                    probe(r,"reticket",out/"ticket-near.json")
+                    capture(r,out,"initial")
+                    village(r,"start")
+                    wait_frames(r,4)
+                    before = capture(r,out,"sensed-before")
+                    if slot == "worker-stale-unloaded":
+                        r.require("forceload add 2304 0", "force loaded")
+                        wait_loaded(r,2304,64,0)
+                        r.require(f"tp {ACTOR} 2304.5 64 0.5", "teleported")
+                        probe(r,"reticket",out/"ticket-far.json")
+                        far = capture(r,out,"far")
+                        crop_ticks = [row["known"]["fact"]["tick"] for row in far["actor"]["book"]
+                                      if [row["x"],row["y"],row["z"]] in CROPS]
+                        check(len(crop_ticks)==4,"distant phase lost its original crop facts")
+                        expiry_tick = max(crop_ticks)+601
+                    if slot != "worker-loaded-sham":
+                        r.require("fill 2048 64 0 2048 64 1 minecraft:air replace", "successfully filled 2 block")
+                    else:
+                        r.require("execute if block 2048 64 0 minecraft:wheat[age=7]", "test passed")
+                    capture(r,out,"changed")
+                    if slot == "worker-stale-unloaded":
+                        r.require("forceload remove 2043 -9 2086 4", "unmarked")
+                        r.require("forceload remove 2304 0", "unmarked")
+                        deadline = time.monotonic()+70
+                        while True:
+                            current = probe(r,"snapshot")["snapshot"]
+                            nodes = crop_nodes(current)
+                            if len(nodes)==4 and all(not n["loaded"] for n in nodes) and current["tick"]>=expiry_tick:
+                                break
+                            check(time.monotonic()<deadline,"genuine unloaded and expired interval did not occur")
+                            time.sleep(.5)
+                        start_count = probe(r,"status")["frameCount"]
+                        wait_frames(r,start_count+4)
+                        capture(r,out,"unloaded-expired")
+                        r.require("forceload add 2048 0", "force loaded")
+                        wait_loaded(r,2048,64,0)
+                        r.require(f"tp {ACTOR} 2056.5 64 0.5", "teleported")
+                        probe(r,"reticket",out/"ticket-return.json")
+                        r.require("forceload remove 2048 0", "unmarked")
+                        capture(r,out,"returned")
+                    count = probe(r,"status")["frameCount"]
+                    wait_frames(r,count+4)
+                    if slot != "worker-stale-unloaded":
+                        capture(r,out,"observed")
+                    capture(r,out,"final")
+                    village(r,"stop")
+                    probe(r,"stop",out/"capture-stop.json")
+                    capture(r,out,"stopped")
+                    frame_count = probe(r,"status")["frameCount"]
+                    for offset in range(frame_count):
+                        value = probe(r,f"frames {offset}",out/"frames"/f"{offset:03}.json")
+                        check(value["next"] == offset+1 and value["total"] == frame_count,"frame pagination changed")
+                    r.require("save-all flush","saved")
+                    boot.end(r)
+        stopped(out,world)
+        return dict(status="passed",world=world,frame_count=frame_count,scheduler_armed=False,
+                    harvest_performed=False,ordinary_worker_sensing_only=True)
 
 
 def run(slot,out,source):
@@ -260,10 +454,20 @@ def run(slot,out,source):
     try:
         result.update(trial(slot,out,source))
     except Exception as exc:
-        retained = json.loads((out/"result.json").read_bytes())
-        result.update(world=retained.get("world"),status="failed",error=repr(exc))
+        cleanup_errors=[]
+        retained=attempt_retention(cleanup_errors,"failure-result-read",
+                                   lambda:json.loads((out/"result.json").read_bytes()))
+        result.update(world=retained.get("world") if isinstance(retained,dict) else result.get("world"),
+                      status="failed",error=repr(exc))
+        attempt_retention(cleanup_errors,"failure-result-write",lambda:save(out/"result.json",result))
+        if cleanup_errors:
+            prior=attempt_retention(cleanup_errors,"failure-error-report-read",
+                                    lambda:json.loads((out/"failure-retention-errors.json").read_bytes()))
+            if isinstance(prior,dict):
+                cleanup_errors=prior.get("errors",[])+cleanup_errors
+            retention_report(out,exc,cleanup_errors)
         raise
-    finally:
+    else:
         save(out/"result.json",result)
 
 
