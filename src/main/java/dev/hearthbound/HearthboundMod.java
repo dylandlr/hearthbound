@@ -41,6 +41,7 @@ public final class HearthboundMod {
             dev.hearthbound.world.CropPublicationProbe.register(dispatcher);
             dev.hearthbound.world.CropTickWitness.register(dispatcher);
             dev.hearthbound.world.CropActorProbe.register(dispatcher);
+            dev.hearthbound.world.CropWorkerProbe.register(dispatcher);
             dispatcher.register(Commands.literal("hearthbound")
                     .then(Commands.literal("perception_watch")
                             .requires(source -> source.hasPermission(2))
