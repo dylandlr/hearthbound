@@ -51,6 +51,7 @@ public final class HaulClaims extends SavedData {
     }
 
     public static boolean claim(ServerLevel level, BlockPos source, UUID citizenId) {
+        if (!CropOwnershipBridge.allowNativeClaim(level, source, citizenId)) return false;
         HaulClaims data = get(level);
         UUID existing = data.claims.putIfAbsent(source.asLong(), citizenId);
         if (existing == null) data.setDirty();
@@ -76,6 +77,25 @@ public final class HaulClaims extends SavedData {
 
     public static int count(ServerLevel level) {
         return get(level).claims.size();
+    }
+
+    /** Exact read-only inventory for ownership enrollment; unreadable files are not empty state. */
+    static Map<Long, UUID> ownershipSnapshot(ServerLevel level) {
+        var path = level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("data/" + DATA_NAME + ".dat");
+        if (!java.nio.file.Files.notExists(path)) {
+            try {
+                if (!java.nio.file.Files.isRegularFile(path, java.nio.file.LinkOption.NOFOLLOW_LINKS) || java.nio.file.Files.size(path) > 16 * 1024 * 1024) throw new IllegalStateException("Invalid haul store file");
+                CompoundTag disk = net.minecraft.nbt.NbtIo.readCompressed(path.toFile()).getCompound("data");
+                if (!disk.contains("claims", Tag.TAG_LIST)) throw new IllegalStateException("Missing native haul claim list");
+                ListTag claims = disk.getList("claims", Tag.TAG_COMPOUND);
+                if (claims.size() != ((ListTag)disk.get("claims")).size() || claims.size() > 4096) throw new IllegalStateException("Invalid native haul claim list");
+                var seen = new java.util.HashSet<Long>();
+                for (int i=0;i<claims.size();i++) { CompoundTag row=claims.getCompound(i); if (!row.contains("source",Tag.TAG_LONG)||!row.hasUUID("owner")||!seen.add(row.getLong("source"))) throw new IllegalStateException("Malformed or duplicate native haul claim"); }
+            } catch (java.io.IOException bad) { throw new IllegalStateException("Unreadable native haul claims", bad); }
+        }
+        HaulClaims existing = level.getDataStorage().get(HaulClaims::load, DATA_NAME);
+        if (existing == null && !java.nio.file.Files.notExists(path)) throw new IllegalStateException("Unreadable native haul claims");
+        return existing == null ? Map.of() : Map.copyOf(existing.claims);
     }
 
     public static UUID owner(ServerLevel level, BlockPos source) {

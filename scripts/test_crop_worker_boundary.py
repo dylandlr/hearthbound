@@ -1,6 +1,7 @@
 """Conservative source guards for the standalone ordinary-worker prerequisite.
 
-These tests freeze the unchanged production/custody baseline and inspect the new
+These tests freeze the production baseline apart from exact reviewed ownership
+bridge hooks, and inspect the standalone worker
 observer's same-class callback closure plus the runner's explicit command sites.
 They are lexical/AST architecture regressions, not Java type/dataflow analysis,
 native evidence, or proof that dependencies have no side effects. New APIs require
@@ -25,6 +26,30 @@ UNCHANGED = {
     "CropPreflight": "3754fd6ffef820156212baa82622a4931e0b4480",
     "CropTreatment": "132256195f9eaf8afaec3017405236d00967cacd",
 }
+# C00-03 native ownership protocol permits only these exact integration edits.
+# Reverse them before comparing the complete production file to its old blob;
+# any additional policy, sensing, learning, or motor edit still fails the freeze.
+OWNERSHIP_HOOKS = {
+    "SableController": [
+        ("        if (CropOwnershipBridge.fenceForeignController(level, villager)) return;\n", ""),
+    ],
+    "VillageEconomyRuntime": [
+        ("        CropOwnershipBridge.afterWorkerSettlement(d,level,v,job);\n", ""),
+        ("        if(!CropOwnershipBridge.workerAllowed(level)||!CropOwnershipProbe.workerTickAllowed(level,v)){stopMotion(v);return true;}\n", ""),
+        ("if(!CropOwnershipBridge.acquireWorker(d,level,v,chosen)){settle(d,level,v,false,\"\",\"RESOURCE_RESERVED\");return;}\n        locks.forEach", "locks.forEach"),
+        ("return;}\n        locks.forEach(k->d.leases.put(k,id));d.setDirty();", "return;}locks.forEach(k->d.leases.put(k,id));d.setDirty();"),
+        ("catch(RuntimeException invalid){CropOwnershipBridge.workerFailed(level,v);hold(d,level,v,", "catch(RuntimeException invalid){hold(d,level,v,"),
+    ],
+}
+
+
+def reviewed_production_baseline(name, source):
+    for replacement, original in OWNERSHIP_HOOKS.get(name, []):
+        if source.count(replacement) != 1:
+            raise ValueError("reviewed ownership hook changed: " + name + ": " + replacement)
+        source = source.replace(replacement, original)
+    return source
+
 JAVA_MASK = re.compile(r'//[^\n]*|/\*.*?\*/|""".*?"""|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', re.S)
 DECLARATION = re.compile(
     r"\b(?:public|private|protected)\s+(?:static\s+)?"
@@ -256,7 +281,7 @@ class CropWorkerBoundaryTests(unittest.TestCase):
     def test_production_tick_runtime_and_custody_stay_at_reviewed_baseline(self):
         for name, expected in UNCHANGED.items():
             with self.subTest(name=name):
-                payload = (JAVA / (name + ".java")).read_text(encoding="utf-8").encode()
+                payload = reviewed_production_baseline(name, (JAVA / (name + ".java")).read_text(encoding="utf-8")).encode()
                 oid = hashlib.sha1(b"blob " + str(len(payload)).encode() + b"\0" + payload).hexdigest()
                 self.assertEqual(oid, expected, "production/custody delta requires a separately reviewed protocol: " + BASELINE)
 

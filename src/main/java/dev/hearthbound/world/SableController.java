@@ -477,6 +477,7 @@ public final class SableController {
     public static void onLivingTick(LivingEvent.LivingTickEvent event) {
         if (!(event.getEntity() instanceof Villager villager)) return;
         if (!(villager.level() instanceof ServerLevel level)) return;
+        if (CropOwnershipBridge.fenceForeignController(level, villager)) return;
         // The service owner ticks its own native motor and settles the exact
         // completion immediately; its sticky marker also fences restored jobs.
         if (VillageEconomyRuntime.tick(level, villager)) return;

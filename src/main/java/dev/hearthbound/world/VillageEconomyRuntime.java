@@ -172,6 +172,7 @@ public final class VillageEconomyRuntime {
         UUID job=m.getUUID("optionId");d.leases.entrySet().removeIf(e->e.getValue().equals(job));m.putBoolean("active",false);m.putString("phase","IDLE");m.putLong("until",now+(completed?20:60));
         if(!completed)d.cooldowns.computeIfAbsent(v.getUUID(),x->new HashMap<>()).put(offer.id(),now+100);
         m.remove("reason");v.setCustomName(Component.literal(m.getString("name")+" · idle"));stopMotion(v);d.setDirty();
+        CropOwnershipBridge.afterWorkerSettlement(d,level,v,job);
     }
     static Map<Long,Known> book(Data d,UUID id){return d.books.computeIfAbsent(id,x->new LinkedHashMap<>());}
     static Known known(Data d,UUID id,long p,long now){Known k=book(d,id).get(p);return k!=null&&now>=k.fact.tick&&now-k.fact.tick<=TTL?k:null;}
@@ -239,9 +240,12 @@ public final class VillageEconomyRuntime {
         m.remove(ServiceProductionBridge.PHASE);m.remove(ServiceProductionBridge.CARGO);m.remove("cargo");
         event(d,level,"WORK_STARTED",v).add("offer",GSON.toJsonTree(chosen));v.setCustomName(Component.literal(m.getString("name")+" · "+chosen.kind().name().toLowerCase(Locale.ROOT).replace('_',' ')));
         if(chosen.kind()==Kind.WAIT||chosen.kind()==Kind.OBSERVE)return;
-        var locks=locks(chosen,district(d,m));if(locks.stream().anyMatch(d.leases::containsKey)){settle(d,level,v,false,"","RESOURCE_RESERVED");return;}locks.forEach(k->d.leases.put(k,id));d.setDirty();
+        var locks=locks(chosen,district(d,m));if(locks.stream().anyMatch(d.leases::containsKey)){settle(d,level,v,false,"","RESOURCE_RESERVED");return;}
+        if(!CropOwnershipBridge.acquireWorker(d,level,v,chosen)){settle(d,level,v,false,"","RESOURCE_RESERVED");return;}
+        locks.forEach(k->d.leases.put(k,id));d.setDirty();
     }
     static boolean tick(ServerLevel level,Villager v){if(!controls(v))return false;Data d=data(level);CompoundTag m=memory(v);
+        if(!CropOwnershipBridge.workerAllowed(level)||!CropOwnershipProbe.workerTickAllowed(level,v)){stopMotion(v);return true;}
         if(!d.failure.isEmpty()||!d.citizens.contains(v.getUUID())){stopMotion(v);return true;}
         if(m.getBoolean("active")&&(!m.hasUUID("session")||!m.getUUID("session").equals(d.session))){hold(d,level,v,"RESTORED_WORK_REQUIRES_REVIEW");return true;}
         if("HELD".equals(m.getString("phase"))){stopMotion(v);return true;}
@@ -257,7 +261,7 @@ public final class VillageEconomyRuntime {
             if(SableHauling.active(v)||m.contains("cargo")||m.contains(ServiceProductionBridge.CARGO)){hold(d,level,v,"ORPHANED_CUSTODY");return true;}
             if(d.draining){stopMotion(v);return true;}
             if(now>=m.getLong("until"))choose(d,level,v);
-        }catch(RuntimeException invalid){hold(d,level,v,"WORK_BOUNDARY: "+invalid.getClass().getSimpleName()+": "+invalid.getMessage());}return true;
+        }catch(RuntimeException invalid){CropOwnershipBridge.workerFailed(level,v);hold(d,level,v,"WORK_BOUNDARY: "+invalid.getClass().getSimpleName()+": "+invalid.getMessage());}return true;
     }
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher){dispatcher.register(Commands.literal("hearthbound-village").requires(s->s.hasPermission(2))
         .then(Commands.literal("district").then(Commands.argument("origin",BlockPosArgument.blockPos()).executes(c->configure(c.getSource(),BlockPosArgument.getBlockPos(c,"origin")))))

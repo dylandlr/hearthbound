@@ -52,10 +52,12 @@ def main():
         "crop_fixture_registry.py", "test_event_scheduler_crop_registry.py",
         "crop_tick_evidence.py", "crop_treatment_evidence.py", "test_event_scheduler_crop_treatment.py",
         "replay_crop_crash_boundary.py", "test_event_scheduler_crop_crash_replay.py",
-        "test-event-scheduler-contracts.py")]
+        "test-event-scheduler-contracts.py", "crop_ownership_protocol.py", "crop_ownership_evidence.py",
+        "run_crop_ownership.py", "test_crop_ownership_evidence.py", "test_crop_ownership_replay.py",
+        "test_crop_ownership_runner.py")]
     tracked_inputs += [root / "docs/C14_EVENT_SCHEDULER_CONTRACT.md", root / "docs/C14_SEEDED_SCENARIO_CONTRACT.md",
                        root / "docs/C14_CROP_FIXTURE_CONTEXT.md", root / "docs/C00_03_CROP_RECOVERY.md",
-                       root / "docs/C14_CROP_OWNERSHIP_CONTRACT.md"]
+                       root / "docs/C14_CROP_OWNERSHIP_CONTRACT.md", root / "docs/C14_CROP_OWNERSHIP_NATIVE_PROTOCOL.md"]
     fixtures = sorted((root / "tests/fixtures/event_scheduler").glob("*"))
     fixtures += sorted((root / "tests/fixtures/event_scenarios").glob("*"))
     fixtures += sorted((root / "tests/fixtures/crop_context").glob("*"))
@@ -72,7 +74,7 @@ def main():
         "native_scope_enforcement_tested": False, "native_sham_state_preservation_tested": False,
         "stages": [{"name": name, "status": "not_run", "exit_code": None}
                    for name in ("compile_java17", "java_contracts", "java_scenario_contracts", "python_and_cross_language_contracts",
-                                "java_crop_reservations", "java_crop_ownership")],
+                                "java_crop_reservations", "java_crop_ownership", "java_crop_ownership_journal", "python_native_ownership_oracle")],
     }
 
     def save():
@@ -120,6 +122,8 @@ def main():
                 [java, "-ea", "-cp", output, "dev.hearthbound.world.CropReservationsTest",
                  str(root / "tests/fixtures/crop_context/eight-plots.config"), output],
                 [java, "-ea", "-cp", output, "dev.hearthbound.experiment.CropOwnershipTest"],
+                [java, "-ea", "-cp", output, "dev.hearthbound.experiment.CropOwnershipJournalTest"],
+                [sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_crop_ownership*.py", "-v"],
             ]
             env = dict(os.environ, HEARTHBOUND_EVENT_JAVA_CLASSPATH=output)
             for index, command in enumerate(commands):

@@ -1,0 +1,89 @@
+name: Native crop ownership and durability
+on:
+  push:
+    branches: ['feature/C14-02-native-context']
+    paths:
+      - '.github/workflows/crop-ownership.yml'
+      - 'scripts/*crop_ownership*.py'
+      - 'src/main/java/dev/hearthbound/world/CropOwnership*.java'
+      - 'src/main/java/dev/hearthbound/experiment/CropOwnership*.java'
+      - 'src/test/java/dev/hearthbound/experiment/CropOwnership*.java'
+      - 'src/main/java/dev/hearthbound/HearthboundMod.java'
+      - 'src/main/java/dev/hearthbound/world/VillageEconomyRuntime.java'
+      - 'src/main/java/dev/hearthbound/world/VillageWorkActions.java'
+      - 'src/main/java/dev/hearthbound/world/VillageInventory.java'
+      - 'src/main/java/dev/hearthbound/world/SableController.java'
+      - 'src/main/java/dev/hearthbound/world/HaulClaims.java'
+      - 'src/main/java/dev/hearthbound/world/MillReservations.java'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ownership:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        slot:
+          - ow-n01-treatment
+          - ow-n02-sham
+          - ow-n03-noevent
+          - ow-n04-worker-before-pickup
+          - ow-n05-worker-cargo
+          - ow-n06-event-first
+          - ow-n07-disjoint
+          - ow-n08-guard-alias
+          - ow-n09-foreign-entity
+          - ow-n10-start-release
+          - ow-n11-cut-0
+          - ow-n12-cut-1
+          - ow-n12-cut-3
+          - ow-n13-crash-prepared
+          - ow-n13-crash-activated
+          - ow-n14-crash-worker-cargo
+          - ow-n15-crash-release
+          - ow-n16-foreign-release
+          - ow-n17-reentrant
+          - ow-n18-missing
+          - ow-n18-corrupt
+          - ow-n18-orphan
+          - ow-n18-rollback
+          - ow-n19-refusal-retry
+    env:
+      HEARTHBOUND_EXPECTED_COMMIT: ${{ github.sha }}
+      HEARTHBOUND_CROP_OWNERSHIP: '1'
+      HEARTHBOUND_CROP_OWNERSHIP_PROBE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      SLOT: ${{ matrix.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Declare fresh world before build
+        run: python3 -B scripts/run_crop_ownership.py "$SLOT" ownership-evidence --declare-only
+      - name: Test independent replay boundaries
+        run: python3 -B -m unittest discover -s scripts -p 'test_crop_ownership*.py' -v
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - run: python3 scripts/run_forge_build_preflight.py --output ownership-build
+      - name: Execute declared ordinary worker and native scheduler case
+        run: python3 -B -u scripts/run_crop_ownership.py "$SLOT" ownership-evidence --execute
+      - name: Independently replay raw observations and saved world
+        run: python3 -B scripts/run_crop_ownership.py "$SLOT" ownership-evidence --replay
+      # Only fresh disposable fixture evidence and public-source build validation.
+      # Existing worlds are refused; the credential-bearing server.properties is excluded.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ownership-${{ matrix.slot }}-attempt-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            ownership-evidence/
+            ownership-build/

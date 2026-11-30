@@ -25,7 +25,32 @@ IDENTIFIER = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*")
 PRIVATE_MARKERS = (
     "HEARTHBOUND_TICK_SLOT", "HEARTHBOUND_CF07_MODE", "cf07-input", "cf07-context",
     "cf07-journal", "scenario-manifest", "crop-fixture-context", "crop-subset",
+    "HEARTHBOUND_CROP_OWNERSHIP", "HEARTHBOUND_OWNERSHIP_", "crop-ownership-v1", "ownership-scheduler-v1",
 )
+# Reviewed C00-03 admission/write/settlement hooks. Only these complete call sites
+# cross the private evaluator boundary. Boolean admission is an observable generic
+# execution result; this exception does not assert full behavioral noninterference.
+OWNERSHIP_SITES = {
+    "VillageEconomyRuntime": (
+        ('if(!CropOwnershipBridge.workerAllowed(level)||!CropOwnershipProbe.workerTickAllowed(level,v)){stopMotion(v);return true;}', '', 1),
+        ('if(!CropOwnershipBridge.acquireWorker(d,level,v,chosen)){settle(d,level,v,false,"","RESOURCE_RESERVED");return;}', '', 1),
+        ('CropOwnershipBridge.afterWorkerSettlement(d,level,v,job);', '', 1),
+        ('catch(RuntimeException invalid){CropOwnershipBridge.workerFailed(level,v);hold(', 'catch(RuntimeException invalid){hold(', 1),
+    ),
+    "HaulClaims": (('if (!CropOwnershipBridge.allowNativeClaim(level, source, citizenId)) return false;', '', 1),),
+    "MillReservations": (('if (!CropOwnershipBridge.allowNativeClaim(level, pos, citizen)) return false;', '', 1),),
+    "VillageInventory": (
+        ('CropOwnershipBridge.beforeWorkerMutation(level,actor,source);', '', 1),
+        ('CropOwnershipBridge.beforeWorkerMutation(level,actor,destination);', '', 1),
+    ),
+    "VillageWorkActions": (
+        ('if(!CropOwnershipProbe.allowWorkerMutation(level,v,"pickup"))return false;', '', 1),
+        ('if(!CropOwnershipProbe.allowWorkerMutation(level,v,"deliver"))return false;', '', 1),
+        ('if(!CropOwnershipProbe.allowWorkerMutation(level,v,"crop-remove"))return;', '', 1),
+        ('CropOwnershipProbe.afterWorkerMutation(level,v,"pickup");', '', 1),
+        ('CropOwnershipBridge.beforeWorkerMutation(level,v,crop,crop.below());', '', 2),
+    ),
+}
 
 
 def private_plan_variants():
@@ -63,6 +88,10 @@ def lexical_parts(source):
 
 def actor_source(source, name):
     """Remove only existing, separately scoped instrumentation bridges."""
+    for exact, replacement, maximum in OWNERSHIP_SITES.get(name, ()):
+        # Extra, redirected, aliased or value-returning uses remain private reads.
+        if source.count(exact) <= maximum:
+            source = source.replace(exact, replacement)
     if name == "PrivateCommunicationTrial":
         # Records hook ordering only; no return value or actor data is passed.
         source = re.sub(r'\bCropTickWitness\s*\.\s*mark\s*\(\s*level\s*,\s*"communication"\s*\)\s*;',
@@ -147,6 +176,17 @@ def custody_mutations(code):
 
 
 class CropActorBoundaryTests(unittest.TestCase):
+    def test_ownership_exception_is_exact_and_scoped_to_reviewed_call_sites(self):
+        private = {"CropOwnershipBridge", "CropOwnershipProbe"}
+        for name, sites in OWNERSHIP_SITES.items():
+            for exact, _, maximum in sites:
+                with self.subTest(name=name, site=exact):
+                    self.assertFalse(private_reads(actor_source(exact, name), private))
+                    for injected in (exact.replace("level", "plan"), exact + exact * maximum,
+                                     exact + " var secret = CropOwnershipBridge.current(level).snapshotJson();"):
+                        self.assertTrue(private_reads(actor_source(injected, name), private))
+                    self.assertTrue(private_reads(actor_source(exact, "VillageWorkPolicy"), private))
+
     def test_reachable_actor_sources_exclude_private_crop_inputs(self):
         paths = list(JAVA.rglob("*.java"))
         self.assertEqual(len(paths), len({path.stem for path in paths}), "ambiguous repository class name")
@@ -167,6 +207,7 @@ class CropActorBoundaryTests(unittest.TestCase):
             'String slot = System.getenv("HEARTHBOUND_" + "TICK_SLOT");',
             'var plan = Class.forName("dev.hearthbound.experiment." + name);',
             'var bytes = Files.readAllBytes(root.resolve("cf07-input/manifest"));',
+            'var bytes = Files.readAllBytes(root.resolve("crop-ownership-v1/crop-ownership-v1.log"));',
         )
         for source in snippets:
             with self.subTest(source=source):
