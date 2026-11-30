@@ -1,0 +1,37 @@
+{
+  "slot": "physical-23001-drift",
+  "world": "4b7158e9-57fd-4de1-869b-e6581f8e8c6d",
+  "source": "3f25f9b16905df5b1da9c03c59ee83517092a515",
+  "archive_sha": null,
+  "verified_native_prefix": 4,
+  "native_start_hash": "19ee8a147bca809960c6995801471266bf178e38619ca4f29646d290c214eb7a",
+  "stage_matches": true,
+  "settlement": "FAILED",
+  "receiver_sha": "6434169ab1208282e32484d8df4283eac676e6903f370312b7fefbcc78c31cf9",
+  "corruption": {
+    "malformed-json": "rejected",
+    "foreign-world": "rejected",
+    "foreign-context": "rejected",
+    "wrong-tick": "rejected",
+    "float-tick": "rejected",
+    "foreign-ack-chain": "rejected",
+    "wrong-transition": "rejected",
+    "unwitnessed-inventory": "rejected",
+    "misplaced-chest": "rejected",
+    "floating-chest-coordinate": "rejected",
+    "numeric-false-container": "rejected",
+    "invalid-light": "rejected",
+    "boolean-light": "rejected",
+    "missing-entity-identity": "rejected",
+    "invented-item": "rejected",
+    "wrong-hook-order": "rejected",
+    "missing-plot": "rejected",
+    "invented-drift": "rejected",
+    "swapped-native-blocks-same-counts": "rejected",
+    "duplicate-tick": "rejected"
+  },
+  "semantically_admissible_controls": {
+    "extra-whitespace": "accepted-new-digest",
+    "different-in-bound-light": "accepted-new-digest"
+  }
+}

@@ -1,0 +1,21 @@
+PASS input validation and bounded times
+PASS canonical ordering and negative zero
+PASS empty no-shock control and repeated clock
+PASS on-time boundary receipts and idempotence
+PASS skipped ticks produce only MISSED receipts
+PASS restart retains uncertainty and requires explicit reconciliation
+PASS independent post-restart applied witness
+PASS world, run, schedule and receipt identity binding
+PASS same-process writer exclusion including hard links
+PASS exclusive creation and empty file rejection
+PASS PREPARE I/O fault at before_write
+PASS PREPARE I/O fault at after_write
+PASS PREPARE I/O fault at after_force
+PASS receipt durable before lost response
+PASS torn, corrupt and oversized journals fail closed without repair
+PASS valid checksum cannot admit impossible lifecycle
+PASS external file length changes poison rather than append
+PASS PREPARE reserves the last settlement record
+PASS PREPARE reserves bytes for reconciliation after reopen
+PASS closed scheduler cannot continue
+PASS 20 Java event scheduler contract groups; Forge and physical effects not executed

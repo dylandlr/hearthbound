@@ -1,0 +1,102 @@
+{
+  "source": "3f25f9b16905df5b1da9c03c59ee83517092a515",
+  "protocol": "crop-physical-post-start-ack-pre-save-v1",
+  "world": "f785f86c-1c09-42bb-9ba8-5dfe2e00f1c1",
+  "slot": "physical-23001-treatment",
+  "status": "verified",
+  "seed": 23001,
+  "start_after_sha256": "fdc958715ffbe10c1717eb19bd09533eabd7482d003d83b34659d0744388b22c",
+  "captured_mature": 4,
+  "cold_mature": 8,
+  "ages": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+  ],
+  "stored_plots": {
+    "ready-disk": [
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]"
+    ],
+    "pre-arm-disk": [
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]"
+    ],
+    "stopped": [
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]"
+    ],
+    "cold-state": [
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]",
+      "minecraft:wheat[age=7]"
+    ]
+  },
+  "disk_hashes": {
+    "ready-disk": {
+      "chunk_-1_-1.anvil": "9b43670d96592072c6d179be2a9ace59bc6212459caaaf76fd8bc9a9c9c00b55",
+      "chunk_-1_0.anvil": "99ac170e5cc938afb823a0e062a9704680382eb3d8291746e5c3f2e2aac3b7bb",
+      "chunk_0_-1.anvil": "ad57bf0540e4037255529052b17e9254318b195c8ecc242d7ebbe50958e1316f",
+      "chunk_0_0.anvil": "e1ce67ca9df888ced84096dc810b907b23b1e417d478fde8c84933c18e094b23",
+      "level": "5bfd3a3fde30c2e2fbf8f7f85542c2fcc1cd18840394da672bacb0e26e578f0e"
+    },
+    "pre-arm-disk": {
+      "chunk_-1_-1.anvil": "03d594d476adfcb0ce800ff32634d719fb5f8c0af74da6a1ca74ffeb847732e7",
+      "chunk_-1_0.anvil": "feef272ce08eb4ff20c632471d9d946ece6c2d03e35469d306007f05942d3770",
+      "chunk_0_-1.anvil": "b65cc0a734991e7cc089e6edad03de003666e60b68d0f8cc7b94e4123cb5ab9f",
+      "chunk_0_0.anvil": "218d2044a03549dd8240f7af3010e333711eb0f217498dccab7b80395cff79f8",
+      "level": "52327917ab720304d28339899ccdc4a3db3e9dd2b08e491308b1cd4cc3dc0983"
+    },
+    "stopped": {
+      "chunk_-1_-1.anvil": "03d594d476adfcb0ce800ff32634d719fb5f8c0af74da6a1ca74ffeb847732e7",
+      "chunk_-1_0.anvil": "feef272ce08eb4ff20c632471d9d946ece6c2d03e35469d306007f05942d3770",
+      "chunk_0_-1.anvil": "b65cc0a734991e7cc089e6edad03de003666e60b68d0f8cc7b94e4123cb5ab9f",
+      "chunk_0_0.anvil": "218d2044a03549dd8240f7af3010e333711eb0f217498dccab7b80395cff79f8",
+      "level": "52327917ab720304d28339899ccdc4a3db3e9dd2b08e491308b1cd4cc3dc0983"
+    },
+    "cold-state": {
+      "chunk_-1_-1.anvil": "03d594d476adfcb0ce800ff32634d719fb5f8c0af74da6a1ca74ffeb847732e7",
+      "chunk_-1_0.anvil": "feef272ce08eb4ff20c632471d9d946ece6c2d03e35469d306007f05942d3770",
+      "chunk_0_-1.anvil": "990cf327bbf952c0ab35caffde91e05d1b4f866eec442ac6265faa0fb0f8b150",
+      "chunk_0_0.anvil": "bc6d93882b73b9a65bdc9c296f3f5b075d81c3d011e685d80095f87d11da24d8",
+      "level": "ede14442b0d4d096979604133a2d7806ca386a2628afbda3f71e2c76256b33fa"
+    }
+  },
+  "unchanged_after_kill": true,
+  "world_state_agrees_with_start": false,
+  "acknowledged_frames": 4,
+  "staged_frames": 6,
+  "durable_start_receipts": 1,
+  "durable_end_receipts": 0,
+  "claim": "ACTIVE",
+  "cold_rearm_refused": true,
+  "harvest": false
+}

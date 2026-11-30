@@ -1,0 +1,52 @@
+{
+  "slot": "physical-23001-drift",
+  "local": true,
+  "source": "3f25f9b16905df5b1da9c03c59ee83517092a515",
+  "transcript_sha256": "4fffa475f2373011ecc4f7734aa73b412adb1dea6f023d639b4cebd0dca57985",
+  "setup_measurements": {
+    "preplant": 40,
+    "after_plant": 40,
+    "settled": 61,
+    "setup_guard_frames": 3
+  },
+  "status": "verified",
+  "world": "4b7158e9-57fd-4de1-869b-e6581f8e8c6d",
+  "seed": 23001,
+  "mode": "treatment",
+  "cohort": "94bdc9ea7409e73928655604f9afc98401d6353b16a155297ae9baf109fb2345",
+  "eligible": 8,
+  "absent_at_final_witness": 1,
+  "mature_at_final_witness": 6,
+  "raw_native_frames": 4,
+  "guard_cells_per_frame": 640,
+  "final_boundary": 1200,
+  "settlements": 1,
+  "pending": false,
+  "reservation": "ACTIVE",
+  "cold_ages": [
+    7,
+    -1,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7
+  ],
+  "final_journal_sha256": "ac3e0d29e0ec4f61943f495f6f33fdecff427ee782f4191c0bea316e372baa47",
+  "anvil_chunk_sha256": {
+    "stopped": {
+      "chunk_-1_-1.anvil": "39b939614a8121a27b2aa1071559d15a7416dec4242ca7943df344cd8a1f6b67",
+      "chunk_-1_0.anvil": "18e523d6e82398424e15b42321f22f05961e8cab5c2b4fa2d9bab24b2960202c",
+      "chunk_0_-1.anvil": "6128de759bb51a3dfbea3378566baf2f6b682a36fe72d8b4f9fd1de64645275e",
+      "chunk_0_0.anvil": "79220030ae11cf3e7311bc708089cf1a6895dbe77dfab843f2aaec6a2426ed35"
+    },
+    "cold-state": {
+      "chunk_-1_-1.anvil": "80d6ac2942f20632f5534f7f47297641f238f45364b067680f6b1815227a18ad",
+      "chunk_-1_0.anvil": "9ea40f517a1c84b933e82f577e625254c0f16970c32eb79588b0cb45e3f4574f",
+      "chunk_0_-1.anvil": "d8931bb8be477a2edc0d7fc745542fd0f6c48a5729501b4b0f6dd7f1e881c0ef",
+      "chunk_0_0.anvil": "da8a4bd537edf85ce25469cd3a6c552cd8f86608b42b87a64283329ca62c5bc8"
+    }
+  },
+  "harvest_performed": false
+}

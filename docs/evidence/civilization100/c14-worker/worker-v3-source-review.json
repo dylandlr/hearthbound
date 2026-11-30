@@ -1,0 +1,21 @@
+{
+  "base_source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+  "review_scope": "Prospective v3 teardown identity capture before release; strengthen independent expired/unloaded pair requirement",
+  "blocking_findings": [],
+  "tests": 107,
+  "seconds": 2.228,
+  "exit_code": 0,
+  "diff_check": "passed",
+  "test_log_sha256": "3d99188385a563e813506be394d8bfe6c82cf1851783671fe7bab6d32050dbd9",
+  "retained_v2_strict_expiry_pairs": 2,
+  "retained_v2_slot_acceptance": false,
+  "native_worlds_launched": 0,
+  "file_sha256": {
+    "scripts\\run_crop_worker_probe.py": "cd6b19cd23c1477c9dbf906b4447630e64d75338f1b474c06a4e602ae7707c0f",
+    "scripts\\test_crop_worker_expiry.py": "71525eea5b5094fe9f35bc12c0b6c96bfcc533c2d015d9ac9aefaeb0213ef554",
+    "scripts\\test_crop_worker_teardown.py": "aedc946e1daee47c8fb8b9fbd362f4c60e1d492175f03eccca2e8a5bfd7d7071",
+    "scripts\\test_crop_worker_retention.py": "72ac0ff2bad77bbb4caa9bc12b696e31015186cf4d174b95d13862b1703a6bdc",
+    "scripts\\crop_worker_evidence.py": "0472a1ad8f6d885c606d3c58a6195ef458a747d8622ad1d0689d6400528db44a",
+    "scripts\\test_crop_worker_relocation.py": "d31e0b8c0ebabe51ce6fee9e2a2e7df2439aca8062fc23e00be52cae1c14c7b7"
+  }
+}

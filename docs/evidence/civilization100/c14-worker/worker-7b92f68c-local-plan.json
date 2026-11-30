@@ -1,0 +1,29 @@
+{
+  "build_attempts_allowed": 1,
+  "declared_slots": [
+    "worker-loaded-treatment",
+    "worker-loaded-sham",
+    "worker-stale-unloaded"
+  ],
+  "declared_worlds": 3,
+  "environment": "local Ubuntu-24.04 WSL",
+  "external_diagnostic_commands": false,
+  "gradle": "8.8",
+  "gradle_cache_reused": true,
+  "independent_replay_each": true,
+  "interpretation": "Separate local v2 ordinary LivingTick worker sensing cohort using the published native double far-teleport support reset. No crop scheduler is armed; no harvest, learned adaptation or simultaneous scheduler/custody integration claim. Previous failed v1 cohorts and diagnostic worlds remain separately retained.",
+  "java": "Temurin 17.0.21.1+2",
+  "order_fixed": true,
+  "prior_worlds_preserved": true,
+  "protocol": "crop-worker-livingtick-v2",
+  "registered_at": "2026-11-30T03:55:39.747136+00:00",
+  "restart": false,
+  "retries": 0,
+  "runner_modified": false,
+  "seed": 23001,
+  "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+  "source_modified": false,
+  "status": "preregistered-before-first-world",
+  "stop_on_first_failure": true,
+  "tree": "0f334c143eefba13d437f0d8b5e3495c70278acf"
+}

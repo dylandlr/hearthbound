@@ -1,0 +1,27 @@
+{
+  "source": "8157949a384bfb3a48d1104a791e34c814f58d07",
+  "tree": "fd5111c39d651ac523c5414f7b59c35d4c48950a",
+  "status": "passed",
+  "clean_source": true,
+  "native_source_unchanged": true,
+  "coexistence_worlds": 0,
+  "contract_stages": 6,
+  "ownership_groups": 37,
+  "exhaustive_sequences": 6561,
+  "crop_tests": 107,
+  "source_input_hash_count": 31,
+  "fixture_input_hash_count": 18,
+  "total_input_hash_count": 49,
+  "files": {
+    "contracts/01-compile_java17.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "contracts/02-java_contracts.log": "1df40e11000a1538f6f52e93aafb2eade2abb9c793d49f691e48c40e3365e079",
+    "contracts/03-java_scenario_contracts.log": "68a75450cfd8ace7e27d123e2e60bcb263d8107012244bae02027e8806eae397",
+    "contracts/04-python_and_cross_language_contracts.log": "b5d657c0925d20445a1ada33d2c825c6443488a989319ede56e227c42294a587",
+    "contracts/05-java_crop_reservations.log": "4d6faab14bad1378fdd3c51ab73de71a1c9c61609c852447453b7aff74238c80",
+    "contracts/06-java_crop_ownership.log": "3b87acadda24b4ac09b555e65a7f66282d66fbb6a291ef4197b6be8af3dca02c",
+    "contracts/manifest.json": "5bade3f3e4605e224617b5e83cba76bee51dda4fc70995053ea5cce5c6764a5c",
+    "contracts.console.log": "498db3bba49f138f486910b655cc17c90803234d1cd2aa12367a2df6387da977",
+    "crop-regressions.log": "490ebd4b788b671e13e564b3f320669815c34033b03cf35a52a293a9aa645a4a",
+    "ownership-strict.log": "3b87acadda24b4ac09b555e65a7f66282d66fbb6a291ef4197b6be8af3dca02c"
+  }
+}

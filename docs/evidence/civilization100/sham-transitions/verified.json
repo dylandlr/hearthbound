@@ -1,0 +1,160 @@
+{
+  "source": "455923ec38b6e0d0b0ddadcd94a526651951395e",
+  "run": "46195642797",
+  "attempt": "1",
+  "all_verified": true,
+  "slots": [
+    {
+      "slot": "sham-nominal",
+      "world": "ddb8f7a8-8e46-4136-9fd4-c832a15261b8",
+      "artifact": 15284290569,
+      "sha256": "3f52c3070fa0d687e5d1b745246b1958a3895dd8b51c44377d6142af5b21f0c2",
+      "durable": 14,
+      "interrupted": {
+        "settled": 2,
+        "held": false
+      },
+      "final": {
+        "settled": 2,
+        "held": false
+      },
+      "rejected_edits": [
+        [
+          "start",
+          "transition"
+        ],
+        [
+          "start",
+          "previous"
+        ],
+        [
+          "start",
+          "tick"
+        ],
+        [
+          "start",
+          "chest"
+        ],
+        [
+          "end",
+          "transition"
+        ],
+        [
+          "end",
+          "previous"
+        ],
+        [
+          "end",
+          "tick"
+        ],
+        [
+          "end",
+          "chest"
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "slot": "sham-start-capture",
+      "world": "929e51ba-ce64-4b98-8760-8b761ee12827",
+      "artifact": 15284116178,
+      "sha256": "1bfbdc55ba37bfcef65f49dddebfd6f6c8694bb919f3d40acae7771be3a2e9ab",
+      "durable": 3,
+      "interrupted": {
+        "settled": 0,
+        "held": true
+      },
+      "final": {
+        "settled": 0,
+        "held": true
+      },
+      "rejected_edits": [],
+      "verified": true
+    },
+    {
+      "slot": "sham-start-receipt",
+      "world": "8ef7163b-4d16-4d87-b935-7f7468b279e2",
+      "artifact": 15284211416,
+      "sha256": "53bda358c3e5d876c4a1fe815403c84a4bb3db33c3afb8b4ef7255d5abe4981f",
+      "durable": 4,
+      "interrupted": {
+        "settled": 0,
+        "held": true
+      },
+      "final": {
+        "settled": 1,
+        "held": false
+      },
+      "rejected_edits": [],
+      "verified": true
+    },
+    {
+      "slot": "sham-start-ack",
+      "world": "461ac9c3-047c-4f8c-b663-74ed023f339a",
+      "artifact": 15283299315,
+      "sha256": "72f8e4ac72d730c32f7069b00f0d53815dfa6a7e41d6ad4bd271049e97e5458f",
+      "durable": 4,
+      "interrupted": {
+        "settled": 1,
+        "held": false
+      },
+      "final": {
+        "settled": 1,
+        "held": false
+      },
+      "rejected_edits": [],
+      "verified": true
+    },
+    {
+      "slot": "sham-end-capture",
+      "world": "777872a6-ccc8-4c5f-8ffa-5dbe6a99530b",
+      "artifact": 15283991654,
+      "sha256": "5295501da7518cc7b4e2e22c329caa59a6c876a7799d8e055bd2fc5179c7f670",
+      "durable": 7,
+      "interrupted": {
+        "settled": 1,
+        "held": true
+      },
+      "final": {
+        "settled": 1,
+        "held": true
+      },
+      "rejected_edits": [],
+      "verified": true
+    },
+    {
+      "slot": "sham-end-receipt",
+      "world": "a9118c92-a727-4c99-9fac-25180b3dafa7",
+      "artifact": 15283787868,
+      "sha256": "dfa611643018eae526e8b11392aee7abeabe27e7397299a04bd6f9c73a4efef8",
+      "durable": 8,
+      "interrupted": {
+        "settled": 1,
+        "held": true
+      },
+      "final": {
+        "settled": 2,
+        "held": false
+      },
+      "rejected_edits": [],
+      "verified": true
+    },
+    {
+      "slot": "sham-end-ack",
+      "world": "67fc2491-a8e9-4617-8fbd-c7b76532b840",
+      "artifact": 15283469486,
+      "sha256": "43ec677b32c038a17905f095e39f4972039cb2a563d747d31aaebf321134f633",
+      "durable": 8,
+      "interrupted": {
+        "settled": 2,
+        "held": false
+      },
+      "final": {
+        "settled": 2,
+        "held": false
+      },
+      "rejected_edits": [],
+      "verified": true
+    }
+  ]
+}

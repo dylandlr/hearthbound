@@ -1,0 +1,53 @@
+{
+  "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+  "replays": [
+    {
+      "actor": "a6a676a8-73fa-4482-8cc2-f89d81a32f98",
+      "crop_refreshes": 6,
+      "expired_unloaded_pairs": 0,
+      "frame_pairs": 4,
+      "harvest_performed": false,
+      "measurement_hashes_verified": 9,
+      "observed_missing": 2,
+      "ordinary_living_tick": true,
+      "scheduler_armed": false,
+      "slot": "worker-loaded-treatment",
+      "unloaded_pairs": 0,
+      "wait_decisions": 2,
+      "wait_settlements": 2,
+      "world": "f2b072ff-c097-44be-b037-1fba5533227c"
+    },
+    {
+      "actor": "50d1f161-3954-4e70-824a-a051b019a2b7",
+      "crop_refreshes": 4,
+      "expired_unloaded_pairs": 0,
+      "frame_pairs": 4,
+      "harvest_performed": false,
+      "measurement_hashes_verified": 9,
+      "observed_missing": 0,
+      "ordinary_living_tick": true,
+      "scheduler_armed": false,
+      "slot": "worker-loaded-sham",
+      "unloaded_pairs": 0,
+      "wait_decisions": 2,
+      "wait_settlements": 2,
+      "world": "b550b7be-d174-4b2f-9f01-337e06d27e83"
+    },
+    {
+      "actor": "0af6d7c7-09a2-4a96-847d-3bce020f969d",
+      "crop_refreshes": 8,
+      "expired_unloaded_pairs": 2,
+      "frame_pairs": 35,
+      "harvest_performed": false,
+      "measurement_hashes_verified": 9,
+      "observed_missing": 2,
+      "ordinary_living_tick": true,
+      "scheduler_armed": false,
+      "slot": "worker-stale-unloaded",
+      "unloaded_pairs": 31,
+      "wait_decisions": 12,
+      "wait_settlements": 12,
+      "world": "1be1fb6f-6000-4f74-8f7d-77f2182a4cf8"
+    }
+  ]
+}

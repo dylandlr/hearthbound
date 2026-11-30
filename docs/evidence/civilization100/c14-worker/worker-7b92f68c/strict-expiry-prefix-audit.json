@@ -1,0 +1,7 @@
+{
+  "expired_unloaded_pairs": 2,
+  "full_slot_acceptance": false,
+  "native_source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+  "scope": "Stronger dwell predicate only against retained failed v2 prefix; missing stopped snapshot remains a failure.",
+  "world": "cd7b90b9-e6ed-4055-81ad-0d436f0ba897"
+}

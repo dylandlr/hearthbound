@@ -1,0 +1,38 @@
+PASS canonical farm footprint includes crop support and depot
+PASS binding and footprint reject invalid shapes and oversized guards
+PASS domain separation rejects worker event substitutions
+PASS native coordinate representability and exact resource bound
+PASS prospective claim blocks immediately but grants no PREPARED mutation
+PASS verified activation and execution gate every write footprint
+PASS overlap acquisition is all or none in both ownership orders
+PASS disjoint active work survives event and worker release
+PASS full public guard is identical in treatment and sham
+PASS no event early and missed onsets have no reservation side effects
+PASS event conflict is terminal even if worker releases during the same tick
+PASS event refusals survive multiple new epochs without recreating a claim
+PASS refusal and claim histories share a bounded serial budget
+PASS restore rejects malformed and duplicated refusal history
+PASS restore binds refusal history independently to world dimension context and guard
+PASS interleaved claim refusal history restores without serial reuse or aliasing
+PASS START proof releases mutation hold without an END event
+PASS missing release acknowledgement never frees resources
+PASS safe unstarted cancellation requires release acknowledgement and terminal history
+PASS malformed attestations fail without acquiring or releasing authority
+PASS cargo and uncertain ownership cannot use a successful proof release
+PASS worker and event settlement kinds are not interchangeable
+PASS successful operation tombstone prevents replay and footprint substitution
+PASS same live operation cannot be reacquired with changed resources
+PASS owner identity and every token binding resist forged release
+PASS a genuine proof cannot release another genuine owner
+PASS reconstructed exact token is identity equivalent not authentication
+PASS all live states restore quarantined while released history remains terminal
+PASS restore rejects wrong context schema epoch and serial progression
+PASS restore rejects duplicate serials operations and live overlapping resources
+PASS restore rejects resource digest tampering and incomplete event footprint
+PASS restore rejects fabricated release and missing acquisition or settlement
+PASS restore rejects foreign settlement uncleared custody and incompatible evidence
+PASS history and nested resource values are defensive immutable copies
+PASS claim limit includes released tombstones and is failure atomic
+PASS cross thread mutation observation and release are refused
+PASS bounded exhaustive independent three worker acquisition release quarantine oracle
+PASS 37 crop ownership contract groups; 6561 independent model sequences; Forge and durable IO not executed

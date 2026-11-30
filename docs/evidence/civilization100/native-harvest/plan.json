@@ -1,0 +1,42 @@
+{
+  "ticket": 323,
+  "source": "9fa541ddebece6d0659e0baee062a00dd9dc419e",
+  "native_workflow": 46286522131,
+  "harvest_tick": 1260,
+  "final_tick": 1261,
+  "worlds": [
+    {
+      "seed": 23001,
+      "mode": "treatment",
+      "expected_wheat": 4
+    },
+    {
+      "seed": 23001,
+      "mode": "sham",
+      "expected_wheat": 8
+    },
+    {
+      "seed": 23001,
+      "mode": "no_event",
+      "expected_wheat": 8
+    },
+    {
+      "seed": 23002,
+      "mode": "treatment",
+      "expected_wheat": 4
+    },
+    {
+      "seed": 23002,
+      "mode": "sham",
+      "expected_wheat": 8
+    },
+    {
+      "seed": 23002,
+      "mode": "no_event",
+      "expected_wheat": 8
+    }
+  ],
+  "seed_output": "Report actual item counts separately; no fixed count required.",
+  "acceptance": "All six distinct worlds; identical runtime and fixture; no items before harvest; wheat losses 4 vs both controls at each seed; zero sham vs no-event difference; material totals persist through the final native tick.",
+  "material_measurement": "Counts in actual item stacks, cross-checked against an emptied 640-block saved fixture and unchanged chest."
+}

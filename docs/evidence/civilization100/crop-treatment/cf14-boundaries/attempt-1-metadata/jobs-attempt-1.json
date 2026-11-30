@@ -1,0 +1,1721 @@
+{
+  "total_count": 13,
+  "jobs": [
+    {
+      "id": 141241429311,
+      "run_id": 46229340106,
+      "workflow_name": "Native crop physical effects",
+      "head_branch": "feature/C14-02-native-context",
+      "run_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/runs/46229340106",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVIa9Ss8AAAAg4qUtPw",
+      "head_sha": "f108b69f55a1ee144b1bb9b1b5eab84145f96ac2",
+      "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/jobs/141241429311",
+      "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46229340106/job/141241429311",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:29:08Z",
+      "started_at": "2026-11-29T05:29:10Z",
+      "completed_at": "2026-11-29T05:35:43Z",
+      "name": "observe (physical-23001-cut-3)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:29:11Z",
+          "completed_at": "2026-11-29T05:29:12Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:29:12Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Record prospective slot before setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:17Z"
+        },
+        {
+          "name": "Compile exact Forge sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T05:29:17Z",
+          "completed_at": "2026-11-29T05:31:54Z"
+        },
+        {
+          "name": "Observe physical effects and quarantine partial trials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T05:31:54Z",
+          "completed_at": "2026-11-29T05:35:39Z"
+        },
+        {
+          "name": "Replay interrupted START from the retained evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-29T05:35:39Z",
+          "completed_at": "2026-11-29T05:35:39Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T05:35:39Z",
+          "completed_at": "2026-11-29T05:35:41Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T05:35:41Z",
+          "completed_at": "2026-11-29T05:35:41Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T05:35:41Z",
+          "completed_at": "2026-11-29T05:35:41Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T05:35:41Z",
+          "completed_at": "2026-11-29T05:35:41Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T05:35:41Z",
+          "completed_at": "2026-11-29T05:35:41Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/dylandlr/hearthbound/check-runs/141241429311",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000022615,
+      "runner_name": "GitHub Actions 1000022615",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141241429434,
+      "run_id": 46229340106,
+      "workflow_name": "Native crop physical effects",
+      "head_branch": "feature/C14-02-native-context",
+      "run_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/runs/46229340106",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVIa9Ss8AAAAg4qUtug",
+      "head_sha": "f108b69f55a1ee144b1bb9b1b5eab84145f96ac2",
+      "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/jobs/141241429434",
+      "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46229340106/job/141241429434",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:29:08Z",
+      "started_at": "2026-11-29T05:29:10Z",
+      "completed_at": "2026-11-29T05:35:57Z",
+      "name": "observe (physical-23002-sham)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:29:11Z",
+          "completed_at": "2026-11-29T05:29:14Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:29:14Z",
+          "completed_at": "2026-11-29T05:29:15Z"
+        },
+        {
+          "name": "Record prospective slot before setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:29:15Z",
+          "completed_at": "2026-11-29T05:29:15Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:29:15Z",
+          "completed_at": "2026-11-29T05:29:15Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:29:15Z",
+          "completed_at": "2026-11-29T05:29:24Z"
+        },
+        {
+          "name": "Compile exact Forge sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T05:29:24Z",
+          "completed_at": "2026-11-29T05:32:11Z"
+        },
+        {
+          "name": "Observe physical effects and quarantine partial trials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T05:32:11Z",
+          "completed_at": "2026-11-29T05:35:52Z"
+        },
+        {
+          "name": "Replay interrupted START from the retained evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-29T05:35:52Z",
+          "completed_at": "2026-11-29T05:35:52Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T05:35:52Z",
+          "completed_at": "2026-11-29T05:35:54Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T05:35:54Z",
+          "completed_at": "2026-11-29T05:35:54Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T05:35:54Z",
+          "completed_at": "2026-11-29T05:35:54Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T05:35:54Z",
+          "completed_at": "2026-11-29T05:35:54Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T05:35:54Z",
+          "completed_at": "2026-11-29T05:35:54Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/dylandlr/hearthbound/check-runs/141241429434",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000022619,
+      "runner_name": "GitHub Actions 1000022619",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141241429443,
+      "run_id": 46229340106,
+      "workflow_name": "Native crop physical effects",
+      "head_branch": "feature/C14-02-native-context",
+      "run_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/runs/46229340106",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVIa9Ss8AAAAg4qUtww",
+      "head_sha": "f108b69f55a1ee144b1bb9b1b5eab84145f96ac2",
+      "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/jobs/141241429443",
+      "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46229340106/job/141241429443",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:29:08Z",
+      "started_at": "2026-11-29T05:29:10Z",
+      "completed_at": "2026-11-29T05:35:48Z",
+      "name": "observe (physical-23001-crash-before-after)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:29:11Z",
+          "completed_at": "2026-11-29T05:29:14Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:29:14Z",
+          "completed_at": "2026-11-29T05:29:15Z"
+        },
+        {
+          "name": "Record prospective slot before setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:29:15Z",
+          "completed_at": "2026-11-29T05:29:15Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:29:15Z",
+          "completed_at": "2026-11-29T05:29:16Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:29:16Z",
+          "completed_at": "2026-11-29T05:29:26Z"
+        },
+        {
+          "name": "Compile exact Forge sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T05:29:26Z",
+          "completed_at": "2026-11-29T05:32:19Z"
+        },
+        {
+          "name": "Observe physical effects and quarantine partial trials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T05:32:19Z",
+          "completed_at": "2026-11-29T05:35:43Z"
+        },
+        {
+          "name": "Replay interrupted START from the retained evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T05:35:43Z",
+          "completed_at": "2026-11-29T05:35:43Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T05:35:43Z",
+          "completed_at": "2026-11-29T05:35:45Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T05:35:45Z",
+          "completed_at": "2026-11-29T05:35:45Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T05:35:45Z",
+          "completed_at": "2026-11-29T05:35:45Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T05:35:45Z",
+          "completed_at": "2026-11-29T05:35:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T05:35:46Z",
+          "completed_at": "2026-11-29T05:35:46Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/dylandlr/hearthbound/check-runs/141241429443",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000022621,
+      "runner_name": "GitHub Actions 1000022621",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141241429453,
+      "run_id": 46229340106,
+      "workflow_name": "Native crop physical effects",
+      "head_branch": "feature/C14-02-native-context",
+      "run_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/runs/46229340106",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVIa9Ss8AAAAg4qUtzQ",
+      "head_sha": "f108b69f55a1ee144b1bb9b1b5eab84145f96ac2",
+      "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/jobs/141241429453",
+      "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46229340106/job/141241429453",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:29:08Z",
+      "started_at": "2026-11-29T05:29:10Z",
+      "completed_at": "2026-11-29T05:34:37Z",
+      "name": "observe (physical-23001-cut-1)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:29:10Z",
+          "completed_at": "2026-11-29T05:29:12Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:29:12Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Record prospective slot before setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:14Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:29:14Z",
+          "completed_at": "2026-11-29T05:29:19Z"
+        },
+        {
+          "name": "Compile exact Forge sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T05:29:19Z",
+          "completed_at": "2026-11-29T05:31:35Z"
+        },
+        {
+          "name": "Observe physical effects and quarantine partial trials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T05:31:35Z",
+          "completed_at": "2026-11-29T05:34:33Z"
+        },
+        {
+          "name": "Replay interrupted START from the retained evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-29T05:34:33Z",
+          "completed_at": "2026-11-29T05:34:33Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T05:34:33Z",
+          "completed_at": "2026-11-29T05:34:34Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T05:34:34Z",
+          "completed_at": "2026-11-29T05:34:35Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T05:34:35Z",
+          "completed_at": "2026-11-29T05:34:35Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T05:34:35Z",
+          "completed_at": "2026-11-29T05:34:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T05:34:35Z",
+          "completed_at": "2026-11-29T05:34:35Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/dylandlr/hearthbound/check-runs/141241429453",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000022620,
+      "runner_name": "GitHub Actions 1000022620",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141241429460,
+      "run_id": 46229340106,
+      "workflow_name": "Native crop physical effects",
+      "head_branch": "feature/C14-02-native-context",
+      "run_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/runs/46229340106",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVIa9Ss8AAAAg4qUt1A",
+      "head_sha": "f108b69f55a1ee144b1bb9b1b5eab84145f96ac2",
+      "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/jobs/141241429460",
+      "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46229340106/job/141241429460",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:29:08Z",
+      "started_at": "2026-11-29T05:29:10Z",
+      "completed_at": "2026-11-29T05:35:00Z",
+      "name": "observe (physical-23002-treatment)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:29:11Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:14Z"
+        },
+        {
+          "name": "Record prospective slot before setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:29:14Z",
+          "completed_at": "2026-11-29T05:29:14Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:29:14Z",
+          "completed_at": "2026-11-29T05:29:14Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:29:14Z",
+          "completed_at": "2026-11-29T05:29:17Z"
+        },
+        {
+          "name": "Compile exact Forge sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T05:29:17Z",
+          "completed_at": "2026-11-29T05:31:39Z"
+        },
+        {
+          "name": "Observe physical effects and quarantine partial trials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T05:31:39Z",
+          "completed_at": "2026-11-29T05:34:56Z"
+        },
+        {
+          "name": "Replay interrupted START from the retained evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-29T05:34:56Z",
+          "completed_at": "2026-11-29T05:34:56Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T05:34:56Z",
+          "completed_at": "2026-11-29T05:34:57Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T05:34:57Z",
+          "completed_at": "2026-11-29T05:34:57Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T05:34:57Z",
+          "completed_at": "2026-11-29T05:34:58Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T05:34:58Z",
+          "completed_at": "2026-11-29T05:34:58Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T05:34:58Z",
+          "completed_at": "2026-11-29T05:34:58Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/dylandlr/hearthbound/check-runs/141241429460",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000022622,
+      "runner_name": "GitHub Actions 1000022622",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141241429466,
+      "run_id": 46229340106,
+      "workflow_name": "Native crop physical effects",
+      "head_branch": "feature/C14-02-native-context",
+      "run_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/runs/46229340106",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVIa9Ss8AAAAg4qUt2g",
+      "head_sha": "f108b69f55a1ee144b1bb9b1b5eab84145f96ac2",
+      "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/jobs/141241429466",
+      "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46229340106/job/141241429466",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:29:08Z",
+      "started_at": "2026-11-29T05:29:10Z",
+      "completed_at": "2026-11-29T05:34:50Z",
+      "name": "observe (physical-23002-noevent)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:29:10Z",
+          "completed_at": "2026-11-29T05:29:12Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:29:12Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Record prospective slot before setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:14Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:29:14Z",
+          "completed_at": "2026-11-29T05:29:23Z"
+        },
+        {
+          "name": "Compile exact Forge sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T05:29:23Z",
+          "completed_at": "2026-11-29T05:31:36Z"
+        },
+        {
+          "name": "Observe physical effects and quarantine partial trials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T05:31:36Z",
+          "completed_at": "2026-11-29T05:34:46Z"
+        },
+        {
+          "name": "Replay interrupted START from the retained evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-29T05:34:46Z",
+          "completed_at": "2026-11-29T05:34:46Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T05:34:46Z",
+          "completed_at": "2026-11-29T05:34:47Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T05:34:47Z",
+          "completed_at": "2026-11-29T05:34:47Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T05:34:47Z",
+          "completed_at": "2026-11-29T05:34:48Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T05:34:48Z",
+          "completed_at": "2026-11-29T05:34:48Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T05:34:48Z",
+          "completed_at": "2026-11-29T05:34:48Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/dylandlr/hearthbound/check-runs/141241429466",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000022623,
+      "runner_name": "GitHub Actions 1000022623",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141241429471,
+      "run_id": 46229340106,
+      "workflow_name": "Native crop physical effects",
+      "head_branch": "feature/C14-02-native-context",
+      "run_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/runs/46229340106",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVIa9Ss8AAAAg4qUt3w",
+      "head_sha": "f108b69f55a1ee144b1bb9b1b5eab84145f96ac2",
+      "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/jobs/141241429471",
+      "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46229340106/job/141241429471",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:29:08Z",
+      "started_at": "2026-11-29T05:29:10Z",
+      "completed_at": "2026-11-29T05:34:48Z",
+      "name": "observe (physical-23001-sham)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:29:10Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:14Z"
+        },
+        {
+          "name": "Record prospective slot before setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:29:14Z",
+          "completed_at": "2026-11-29T05:29:14Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:29:14Z",
+          "completed_at": "2026-11-29T05:29:14Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:29:14Z",
+          "completed_at": "2026-11-29T05:29:21Z"
+        },
+        {
+          "name": "Compile exact Forge sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T05:29:21Z",
+          "completed_at": "2026-11-29T05:31:36Z"
+        },
+        {
+          "name": "Observe physical effects and quarantine partial trials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T05:31:36Z",
+          "completed_at": "2026-11-29T05:34:44Z"
+        },
+        {
+          "name": "Replay interrupted START from the retained evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-29T05:34:44Z",
+          "completed_at": "2026-11-29T05:34:44Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T05:34:44Z",
+          "completed_at": "2026-11-29T05:34:45Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T05:34:45Z",
+          "completed_at": "2026-11-29T05:34:46Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T05:34:46Z",
+          "completed_at": "2026-11-29T05:34:46Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T05:34:46Z",
+          "completed_at": "2026-11-29T05:34:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T05:34:46Z",
+          "completed_at": "2026-11-29T05:34:46Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/dylandlr/hearthbound/check-runs/141241429471",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000022625,
+      "runner_name": "GitHub Actions 1000022625",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141241429472,
+      "run_id": 46229340106,
+      "workflow_name": "Native crop physical effects",
+      "head_branch": "feature/C14-02-native-context",
+      "run_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/runs/46229340106",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVIa9Ss8AAAAg4qUt4A",
+      "head_sha": "f108b69f55a1ee144b1bb9b1b5eab84145f96ac2",
+      "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/jobs/141241429472",
+      "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46229340106/job/141241429472",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:29:08Z",
+      "started_at": "2026-11-29T05:29:10Z",
+      "completed_at": "2026-11-29T05:36:06Z",
+      "name": "observe (physical-23001-noevent)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:29:10Z",
+          "completed_at": "2026-11-29T05:29:12Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:29:12Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Record prospective slot before setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:21Z"
+        },
+        {
+          "name": "Compile exact Forge sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T05:29:21Z",
+          "completed_at": "2026-11-29T05:31:54Z"
+        },
+        {
+          "name": "Observe physical effects and quarantine partial trials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T05:31:54Z",
+          "completed_at": "2026-11-29T05:36:02Z"
+        },
+        {
+          "name": "Replay interrupted START from the retained evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-29T05:36:02Z",
+          "completed_at": "2026-11-29T05:36:02Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T05:36:02Z",
+          "completed_at": "2026-11-29T05:36:03Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T05:36:03Z",
+          "completed_at": "2026-11-29T05:36:04Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T05:36:04Z",
+          "completed_at": "2026-11-29T05:36:04Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T05:36:04Z",
+          "completed_at": "2026-11-29T05:36:04Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T05:36:04Z",
+          "completed_at": "2026-11-29T05:36:04Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/dylandlr/hearthbound/check-runs/141241429472",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000022624,
+      "runner_name": "GitHub Actions 1000022624",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141241429493,
+      "run_id": 46229340106,
+      "workflow_name": "Native crop physical effects",
+      "head_branch": "feature/C14-02-native-context",
+      "run_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/runs/46229340106",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVIa9Ss8AAAAg4qUt9Q",
+      "head_sha": "f108b69f55a1ee144b1bb9b1b5eab84145f96ac2",
+      "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/jobs/141241429493",
+      "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46229340106/job/141241429493",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:29:08Z",
+      "started_at": "2026-11-29T05:29:10Z",
+      "completed_at": "2026-11-29T05:35:07Z",
+      "name": "observe (physical-23001-cut-0)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:29:10Z",
+          "completed_at": "2026-11-29T05:29:12Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:29:12Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Record prospective slot before setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:19Z"
+        },
+        {
+          "name": "Compile exact Forge sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T05:29:19Z",
+          "completed_at": "2026-11-29T05:31:37Z"
+        },
+        {
+          "name": "Observe physical effects and quarantine partial trials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T05:31:37Z",
+          "completed_at": "2026-11-29T05:35:05Z"
+        },
+        {
+          "name": "Replay interrupted START from the retained evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-29T05:35:05Z",
+          "completed_at": "2026-11-29T05:35:05Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T05:35:05Z",
+          "completed_at": "2026-11-29T05:35:05Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T05:35:05Z",
+          "completed_at": "2026-11-29T05:35:06Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T05:35:06Z",
+          "completed_at": "2026-11-29T05:35:06Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T05:35:06Z",
+          "completed_at": "2026-11-29T05:35:06Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T05:35:06Z",
+          "completed_at": "2026-11-29T05:35:06Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/dylandlr/hearthbound/check-runs/141241429493",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000022626,
+      "runner_name": "GitHub Actions 1000022626",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141241429502,
+      "run_id": 46229340106,
+      "workflow_name": "Native crop physical effects",
+      "head_branch": "feature/C14-02-native-context",
+      "run_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/runs/46229340106",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVIa9Ss8AAAAg4qUt_g",
+      "head_sha": "f108b69f55a1ee144b1bb9b1b5eab84145f96ac2",
+      "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/jobs/141241429502",
+      "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46229340106/job/141241429502",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:29:08Z",
+      "started_at": "2026-11-29T05:29:10Z",
+      "completed_at": "2026-11-29T05:35:49Z",
+      "name": "observe (physical-23001-crash-before-write)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:29:11Z",
+          "completed_at": "2026-11-29T05:29:12Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:29:12Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Record prospective slot before setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:13Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:29:13Z",
+          "completed_at": "2026-11-29T05:29:14Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:29:14Z",
+          "completed_at": "2026-11-29T05:29:20Z"
+        },
+        {
+          "name": "Compile exact Forge sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T05:29:20Z",
+          "completed_at": "2026-11-29T05:31:55Z"
+        },
+        {
+          "name": "Observe physical effects and quarantine partial trials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T05:31:55Z",
+          "completed_at": "2026-11-29T05:35:45Z"
+        },
+        {
+          "name": "Replay interrupted START from the retained evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T05:35:45Z",
+          "completed_at": "2026-11-29T05:35:45Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T05:35:45Z",
+          "completed_at": "2026-11-29T05:35:46Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T05:35:46Z",
+          "completed_at": "2026-11-29T05:35:47Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T05:35:47Z",
+          "completed_at": "2026-11-29T05:35:47Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T05:35:47Z",
+          "completed_at": "2026-11-29T05:35:47Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T05:35:47Z",
+          "completed_at": "2026-11-29T05:35:47Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/dylandlr/hearthbound/check-runs/141241429502",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000022628,
+      "runner_name": "GitHub Actions 1000022628",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141241429544,
+      "run_id": 46229340106,
+      "workflow_name": "Native crop physical effects",
+      "head_branch": "feature/C14-02-native-context",
+      "run_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/runs/46229340106",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVIa9Ss8AAAAg4qUuKA",
+      "head_sha": "f108b69f55a1ee144b1bb9b1b5eab84145f96ac2",
+      "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/jobs/141241429544",
+      "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46229340106/job/141241429544",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:29:08Z",
+      "started_at": "2026-11-29T05:29:10Z",
+      "completed_at": "2026-11-29T05:34:32Z",
+      "name": "observe (physical-23001-crash-1)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:29:10Z",
+          "completed_at": "2026-11-29T05:29:12Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:29:12Z",
+          "completed_at": "2026-11-29T05:29:14Z"
+        },
+        {
+          "name": "Record prospective slot before setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:29:14Z",
+          "completed_at": "2026-11-29T05:29:15Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:29:15Z",
+          "completed_at": "2026-11-29T05:29:15Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:29:15Z",
+          "completed_at": "2026-11-29T05:29:24Z"
+        },
+        {
+          "name": "Compile exact Forge sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T05:29:24Z",
+          "completed_at": "2026-11-29T05:31:29Z"
+        },
+        {
+          "name": "Observe physical effects and quarantine partial trials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T05:31:29Z",
+          "completed_at": "2026-11-29T05:34:29Z"
+        },
+        {
+          "name": "Replay interrupted START from the retained evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-29T05:34:29Z",
+          "completed_at": "2026-11-29T05:34:29Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T05:34:29Z",
+          "completed_at": "2026-11-29T05:34:30Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T05:34:30Z",
+          "completed_at": "2026-11-29T05:34:30Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T05:34:30Z",
+          "completed_at": "2026-11-29T05:34:30Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T05:34:30Z",
+          "completed_at": "2026-11-29T05:34:30Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T05:34:30Z",
+          "completed_at": "2026-11-29T05:34:30Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/dylandlr/hearthbound/check-runs/141241429544",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000022627,
+      "runner_name": "GitHub Actions 1000022627",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141241429564,
+      "run_id": 46229340106,
+      "workflow_name": "Native crop physical effects",
+      "head_branch": "feature/C14-02-native-context",
+      "run_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/runs/46229340106",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVIa9Ss8AAAAg4qUuPA",
+      "head_sha": "f108b69f55a1ee144b1bb9b1b5eab84145f96ac2",
+      "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/jobs/141241429564",
+      "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46229340106/job/141241429564",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:29:08Z",
+      "started_at": "2026-11-29T05:29:48Z",
+      "completed_at": "2026-11-29T05:36:25Z",
+      "name": "observe (physical-23001-treatment)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:29:48Z",
+          "completed_at": "2026-11-29T05:29:51Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:29:51Z",
+          "completed_at": "2026-11-29T05:29:52Z"
+        },
+        {
+          "name": "Record prospective slot before setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:29:52Z",
+          "completed_at": "2026-11-29T05:29:52Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:29:52Z",
+          "completed_at": "2026-11-29T05:29:52Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:29:52Z",
+          "completed_at": "2026-11-29T05:29:57Z"
+        },
+        {
+          "name": "Compile exact Forge sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T05:29:57Z",
+          "completed_at": "2026-11-29T05:32:35Z"
+        },
+        {
+          "name": "Observe physical effects and quarantine partial trials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T05:32:35Z",
+          "completed_at": "2026-11-29T05:36:20Z"
+        },
+        {
+          "name": "Replay interrupted START from the retained evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-29T05:36:20Z",
+          "completed_at": "2026-11-29T05:36:20Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T05:36:20Z",
+          "completed_at": "2026-11-29T05:36:22Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T05:36:22Z",
+          "completed_at": "2026-11-29T05:36:22Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T05:36:22Z",
+          "completed_at": "2026-11-29T05:36:22Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T05:36:22Z",
+          "completed_at": "2026-11-29T05:36:22Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T05:36:22Z",
+          "completed_at": "2026-11-29T05:36:22Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/dylandlr/hearthbound/check-runs/141241429564",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000022634,
+      "runner_name": "GitHub Actions 1000022634",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141241429597,
+      "run_id": 46229340106,
+      "workflow_name": "Native crop physical effects",
+      "head_branch": "feature/C14-02-native-context",
+      "run_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/runs/46229340106",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVIa9Ss8AAAAg4qUuXQ",
+      "head_sha": "f108b69f55a1ee144b1bb9b1b5eab84145f96ac2",
+      "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/jobs/141241429597",
+      "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46229340106/job/141241429597",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-29T05:29:08Z",
+      "started_at": "2026-11-29T05:35:29Z",
+      "completed_at": "2026-11-29T05:45:26Z",
+      "name": "observe (physical-23001-drift)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T05:35:30Z",
+          "completed_at": "2026-11-29T05:35:33Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T05:35:33Z",
+          "completed_at": "2026-11-29T05:35:34Z"
+        },
+        {
+          "name": "Record prospective slot before setup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T05:35:34Z",
+          "completed_at": "2026-11-29T05:35:34Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T05:35:34Z",
+          "completed_at": "2026-11-29T05:35:34Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T05:35:34Z",
+          "completed_at": "2026-11-29T05:35:40Z"
+        },
+        {
+          "name": "Compile exact Forge sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T05:35:40Z",
+          "completed_at": "2026-11-29T05:42:01Z"
+        },
+        {
+          "name": "Observe physical effects and quarantine partial trials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T05:42:01Z",
+          "completed_at": "2026-11-29T05:45:22Z"
+        },
+        {
+          "name": "Replay interrupted START from the retained evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-29T05:45:22Z",
+          "completed_at": "2026-11-29T05:45:22Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T05:45:22Z",
+          "completed_at": "2026-11-29T05:45:23Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T05:45:23Z",
+          "completed_at": "2026-11-29T05:45:23Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T05:45:23Z",
+          "completed_at": "2026-11-29T05:45:24Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T05:45:24Z",
+          "completed_at": "2026-11-29T05:45:24Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T05:45:24Z",
+          "completed_at": "2026-11-29T05:45:24Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/dylandlr/hearthbound/check-runs/141241429597",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000022649,
+      "runner_name": "GitHub Actions 1000022649",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "after-capture": {
+    "book_equal_before": true,
+    "cargo_equal_before": true,
+    "crop_loaded": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "pose": [
+      2304.5,
+      64.0,
+      0.5
+    ],
+    "session_equal_before": true,
+    "tick": 610,
+    "uuid": "36c05612-a702-4784-b84c-bd6cfd08b3be"
+  },
+  "before-intervention": {
+    "book_equal_before": true,
+    "cargo_equal_before": true,
+    "crop_loaded": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "pose": [
+      2304.5,
+      64.0,
+      0.5
+    ],
+    "session_equal_before": true,
+    "tick": 385,
+    "uuid": "36c05612-a702-4784-b84c-bd6cfd08b3be"
+  },
+  "immediate_actor_entire_equal": true,
+  "immediate_records_equal": true,
+  "post-capture": {
+    "book_equal_before": true,
+    "cargo_equal_before": true,
+    "crop_loaded": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "pose": [
+      2304.5,
+      64.0,
+      0.5
+    ],
+    "session_equal_before": true,
+    "tick": 387,
+    "uuid": "36c05612-a702-4784-b84c-bd6cfd08b3be"
+  },
+  "pre-capture": {
+    "book_equal_before": true,
+    "cargo_equal_before": true,
+    "crop_loaded": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "pose": [
+      2304.5,
+      64.0,
+      0.5
+    ],
+    "session_equal_before": true,
+    "tick": 147,
+    "uuid": "36c05612-a702-4784-b84c-bd6cfd08b3be"
+  }
+}

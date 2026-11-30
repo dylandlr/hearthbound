@@ -1,0 +1,778 @@
+{
+  "publication": {
+    "source": "e7bfcf32a6907cc5a2cd40d3d890197a5ef99447",
+    "run_id": "46207533692",
+    "attempt": "1",
+    "slots": [
+      {
+        "slot": "before-incomplete",
+        "expected_prefix": 0,
+        "status": "verified",
+        "artifact_id": 15288233434,
+        "artifact_sha256": "c3ff88ed063de6467429e67d8d5222c779dd41a73a6cbed83a6d7473b83c4151",
+        "archive_bytes": 326959,
+        "build_status": "PASS",
+        "runner_status": "passed",
+        "world_uuid": "94ae3561-113e-4111-a91d-b6e6e9df95ed",
+        "observed_admission": "ABSENT"
+      },
+      {
+        "slot": "after-incomplete",
+        "expected_prefix": 1,
+        "status": "verified",
+        "artifact_id": 15288077716,
+        "artifact_sha256": "c0327db79ed33883bc405905742ecec6be5ed16aa8fc7a1b51f046e8cb6694ed",
+        "archive_bytes": 328707,
+        "build_status": "PASS",
+        "runner_status": "passed",
+        "world_uuid": "f1f68304-8cb5-401a-b1f4-cf7368db837f",
+        "reservation_sha256": "75abad51c85e46764866bed897f1548c1c53e763cd4e65aa38853834beba79c4",
+        "observed_admission": "HELD"
+      },
+      {
+        "slot": "before-sidecar",
+        "expected_prefix": 1,
+        "status": "verified",
+        "artifact_id": 15287869297,
+        "artifact_sha256": "c3710b87ae9b8d8c18761a5f56efae1a8cf442d31a83d94810dccb4a043c290c",
+        "archive_bytes": 328679,
+        "build_status": "PASS",
+        "runner_status": "passed",
+        "world_uuid": "a3dff98f-86a3-4079-96bf-ecadad84be75",
+        "reservation_sha256": "63a8269d21a5f18d77d6f6a734c5f448e6e145b7df2d370fdfba737238aecd42",
+        "observed_admission": "HELD"
+      },
+      {
+        "slot": "after-sidecar",
+        "expected_prefix": 2,
+        "status": "verified",
+        "artifact_id": 15288890865,
+        "artifact_sha256": "a9bc4c6280059c6b385e5c5e1e7be767ff65fe3b173346b2f1fe4e6c2e567233",
+        "archive_bytes": 415674,
+        "build_status": "PASS",
+        "runner_status": "passed",
+        "world_uuid": "ff3c7779-b763-4ca7-b9b2-1433a1e24c54",
+        "reservation_sha256": "f70813675c65a51290c406437d02ee5102ce03a1a4bf2eb40734517d075c8e83",
+        "observed_admission": "HELD"
+      },
+      {
+        "slot": "before-journal",
+        "expected_prefix": 2,
+        "status": "verified",
+        "artifact_id": 15288404794,
+        "artifact_sha256": "990d868a5eb33dd54a5d5244ae163e606d60c5a3f671302fc6dd30b437c06050",
+        "archive_bytes": 415980,
+        "build_status": "PASS",
+        "runner_status": "passed",
+        "world_uuid": "3af1783a-dd44-4608-886c-2640e941c70d",
+        "reservation_sha256": "a3de5162687ea292e19145d835e91bdb56bb14f9debca2e0508cdf3025cc8869",
+        "observed_admission": "HELD"
+      },
+      {
+        "slot": "after-journal",
+        "expected_prefix": 3,
+        "status": "verified",
+        "artifact_id": 15288372067,
+        "artifact_sha256": "9dce33f463c718372f0fe6677c7b8a8dc504922be55c780d41bce665cfada657",
+        "archive_bytes": 416409,
+        "build_status": "PASS",
+        "runner_status": "passed",
+        "world_uuid": "890eab1f-022e-409c-9298-35cc0993af3d",
+        "reservation_sha256": "7dfd64f37f5c08dc5bddb38c8607af0e462def349299ff3a46906549f74cd42a",
+        "observed_admission": "HELD"
+      },
+      {
+        "slot": "before-ready",
+        "expected_prefix": 3,
+        "status": "verified",
+        "artifact_id": 15288578737,
+        "artifact_sha256": "eea0413d698a7e61bd33013830f72bacd702d831ee9c860726786ffdc81994c4",
+        "archive_bytes": 416441,
+        "build_status": "PASS",
+        "runner_status": "passed",
+        "world_uuid": "9e283e21-37f3-4e27-9aa8-f86c99eea7d6",
+        "reservation_sha256": "a319005f531cb5a86a4037909476c6738633660af7809246fa83ef0500f19529",
+        "observed_admission": "HELD"
+      },
+      {
+        "slot": "after-ready",
+        "expected_prefix": 4,
+        "status": "verified",
+        "artifact_id": 15288303210,
+        "artifact_sha256": "27bfecb2fd82a5f81813889c8e6dd46e34a36b3354ecefe3c03ba257dfbd800c",
+        "archive_bytes": 416448,
+        "build_status": "PASS",
+        "runner_status": "passed",
+        "world_uuid": "3c21b1df-1789-4d11-8d12-5930c8456c84",
+        "reservation_sha256": "f209e4d834262adc9bef2aac9453b51d5f668db37c12820f95a76239411240a2",
+        "observed_admission": "READY"
+      },
+      {
+        "slot": "reservation-claim-cut",
+        "expected_prefix": 0,
+        "status": "verified",
+        "artifact_id": 15288413017,
+        "artifact_sha256": "6ca8e5f9ae70c614a0991e298f60bad19dfe47f3a29b74acc12276e1e172a35a",
+        "archive_bytes": 413143,
+        "build_status": "PASS",
+        "runner_status": "passed",
+        "world_uuid": "ffc80d32-6379-4ddd-a8c4-d3decc75d103",
+        "reservation_sha256": "f25a3c846dae0c795eb192fdcae1d88be45e1ecef59d1f3db4960371070972ed",
+        "observed_admission": "HELD"
+      }
+    ],
+    "planned": 9,
+    "verified": 9,
+    "all_verified": true
+  },
+  "custody": {
+    "source": "e7bfcf32a6907cc5a2cd40d3d890197a5ef99447",
+    "run_id": "46207533682",
+    "attempt": "1",
+    "all_verified": true,
+    "slots": [
+      {
+        "slot": "sham-custody-farm",
+        "artifact_id": 15288855685,
+        "archive_sha256": "321cb275ce6231f8a0d32a9af03bc849e38f1907070cd0d47ffc3751c32c000e",
+        "ready_reservation_sha256": "87164a4530e8b5ed26fa8b1d4afd58a69f7d5911f3e7e82172f20b99c2ead2b8",
+        "world": "b8d90eb2-fa8d-473c-b985-a2ab1304d78a",
+        "context": "0142c49144efb60a98fb4c2a97140dbb763bc8679726c38ddf184be5c887749e",
+        "journal_sha256": "6791d87837ffa809b64ad1410170a02984bd1cbd22bffc3f502f998ea48592fb",
+        "verified": true,
+        "phases": [
+          "FARM_SEED",
+          "FARM_CROP",
+          "FARM_RETURN_SEED",
+          "HELD"
+        ],
+        "citizen": "1b598552-e038-47d6-94a7-d62a90e7e35d",
+        "option": "147f8b4d-3b38-4f40-9716-0f85b3d1d3e7",
+        "leases": {
+          "crop:274877907008": "147f8b4d-3b38-4f40-9716-0f85b3d1d3e7",
+          "wheat:1649267425344": "147f8b4d-3b38-4f40-9716-0f85b3d1d3e7"
+        },
+        "held_at": 1200,
+        "seed_before": 2,
+        "seed_after": 1,
+        "seed_in_cargo": 1,
+        "origin": "live enrolled farm option with fixture-directed motion, crop change, and stop",
+        "start_rejection": "CUSTODY_LEASE"
+      },
+      {
+        "slot": "sham-custody-orphan",
+        "artifact_id": 15288787097,
+        "archive_sha256": "5eb9c2d889ae7a2680824e0c2624b99de07fd05065b7847a4d6bba9ebcb6ec5f",
+        "ready_reservation_sha256": "aa87ecc3177261f3da730d42d684c92ea14b445c6fb71d552fad90fe32a130d5",
+        "world": "d296f319-7a6a-438a-a987-c047eee18095",
+        "context": "b0c8e25aeef1ae4f5f5ac64aae07afb53e592efba4bf1a6ff36918c6d1f5ddf1",
+        "journal_sha256": "03caf13c09d342dcf9fc7303e8a88dfa26ab68aae02083f47b81976020f5931e",
+        "verified": true,
+        "phases": [
+          "HARVESTING"
+        ],
+        "citizen": "afafb623-3176-4881-9cf1-02c0e82a454f",
+        "seed_in_cargo": 1,
+        "cold_reopen": true,
+        "origin": "manually seeded orphan HARVESTING state; recovery compatibility only"
+      }
+    ]
+  },
+  "bounds": {
+    "source": "e7bfcf32a6907cc5a2cd40d3d890197a5ef99447",
+    "run": "46207533739",
+    "attempt": "1",
+    "all_verified": true,
+    "verified": 5,
+    "planned": 5,
+    "slots": [
+      {
+        "slot": "sham-unloaded",
+        "artifact": 15288851526,
+        "archive_sha256": "d8e872e2eb65c460383a528fa9b06032848e99a1d51e2cfd83287512ce87ac23",
+        "status": "verified",
+        "world": "f39c6b63-f1ab-40bf-912e-2a18e77ed6f6",
+        "cohort": "f1a04b8c6e6bc609c9647d5830d4ea1374b4d3441172e0d1c8417bb76bb483b1",
+        "rejection": "UNLOADED 200000 200000",
+        "held_tick": 1200,
+        "journal_sha256": "0dc6f295411def0f72ebc4a31d86c9c05efed0464b74451d6b6556d101a254d9",
+        "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+      },
+      {
+        "slot": "sham-guard-edge",
+        "artifact": 15288128868,
+        "archive_sha256": "2935d16ade9a1e13114ac0ffef55ceebac2b905a43eb5208cf4ec6fd8561ff40",
+        "status": "verified",
+        "world": "ed75bf34-177f-41cb-8d7a-7d31afe6a204",
+        "cohort": "f1a04b8c6e6bc609c9647d5830d4ea1374b4d3441172e0d1c8417bb76bb483b1",
+        "rejection": "UNLOADED 20003 20000",
+        "held_tick": 1200,
+        "journal_sha256": "ae8c94ca30711b158bcdf5e8563b090ea71cd6e6739288726e628b73601e1dd1",
+        "forced_tickets": "5 force loaded chunks were found in minecraft:overworld at: [0, -1], [-1, -1], [0, 0], [-1, 0], [20000, 20000]"
+      },
+      {
+        "slot": "sham-build-height",
+        "artifact": 15288358239,
+        "archive_sha256": "2708e4a3cb8a7ea7d935bbfb63195b755eea0d75c0633f7b20d338cde3094c23",
+        "status": "verified",
+        "world": "eb5e5dbf-ece4-48cb-9ad5-842108253056",
+        "cohort": "f1a04b8c6e6bc609c9647d5830d4ea1374b4d3441172e0d1c8417bb76bb483b1",
+        "rejection": "BOUNDS",
+        "held_tick": 1200,
+        "journal_sha256": "6ec1202f0872be37e5a009faa1c07890531f25418b2533e83237af30c6e93d32",
+        "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+      },
+      {
+        "slot": "sham-world-limit",
+        "artifact": 15289240229,
+        "archive_sha256": "4d40e2e26e13ff72b78fa6201c26fee51b246e4ecbc049fc474fb66dae99a6a1",
+        "status": "verified",
+        "world": "87b792ad-daa3-4ac9-a72f-b98b10c846b8",
+        "cohort": "f1a04b8c6e6bc609c9647d5830d4ea1374b4d3441172e0d1c8417bb76bb483b1",
+        "rejection": "BOUNDS",
+        "held_tick": 1200,
+        "journal_sha256": "632c8b47d5f0fc958118ae7e0925fe3ab8123675edfb5da99501a5656e044a86",
+        "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+      },
+      {
+        "slot": "sham-packed",
+        "artifact": 15288796812,
+        "archive_sha256": "8d09169806f28370663a229526a88821a031f7f2edc63ebc3ea4b2f66a2dc4b6",
+        "status": "verified",
+        "world": "6d600d05-a95c-4935-9ebc-1c0b239629db",
+        "cohort": "f1a04b8c6e6bc609c9647d5830d4ea1374b4d3441172e0d1c8417bb76bb483b1",
+        "rejection": "BOUNDS",
+        "held_tick": 1200,
+        "journal_sha256": "ef18c3d9186de112e1234de04ccad0956567d3d189527622d33b49bce665191d",
+        "forced_tickets": "No force loaded chunks were found in minecraft:overworld"
+      }
+    ]
+  },
+  "timing": {
+    "source": "e7bfcf32a6907cc5a2cd40d3d890197a5ef99447",
+    "run_id": "46207533649",
+    "attempt": "1",
+    "planned": 9,
+    "verified": 9,
+    "all_verified": true,
+    "slots": [
+      {
+        "slot": "nominal",
+        "artifact_id": 15288552508,
+        "archive_sha256": "525f416019b25a385cc48d050d0f453fb00b5129dbc176da06ac5bf137088a8e",
+        "archive_bytes": 425789,
+        "status": "verified",
+        "cohort": "f9874d3632fad6f22bf948d2398b6e8b57f87c3238c69c5995448c69d933c40b",
+        "world": "493e2c40-e083-4157-ad4f-ec9f32f83bb9",
+        "disposition": "COMPLETE",
+        "captured": 14,
+        "durable": 14,
+        "acknowledged": 14,
+        "armed_at": 53,
+        "hook_orders": [
+          "highest,perception-watch,communication,lowest"
+        ],
+        "rejected_edits": [
+          "world",
+          "tick",
+          "dimension",
+          "plots",
+          "support",
+          "items",
+          "chest",
+          "order",
+          "previous",
+          "sequence",
+          "phase",
+          "truncated"
+        ]
+      },
+      {
+        "slot": "duplicate",
+        "artifact_id": 15288114952,
+        "archive_sha256": "0a2a6aaa27ff7ec7ea83ece3fbcd7f639ffebf15a451ed03a0fbfc83002a61e4",
+        "archive_bytes": 418955,
+        "status": "verified",
+        "cohort": "f9874d3632fad6f22bf948d2398b6e8b57f87c3238c69c5995448c69d933c40b",
+        "world": "d86dbc10-e422-4ae5-b23f-f2830c7b2bfd",
+        "disposition": "DUPLICATE",
+        "captured": 3,
+        "durable": 3,
+        "acknowledged": 0,
+        "armed_at": 109,
+        "hook_orders": [
+          "highest,perception-watch,communication,lowest"
+        ],
+        "rejected_edits": []
+      },
+      {
+        "slot": "backward",
+        "artifact_id": 15288239620,
+        "archive_sha256": "3049bf07bf3103cb63477a2879b6dfad8ef3069e06782e247bb518d9305910a8",
+        "archive_bytes": 419029,
+        "status": "verified",
+        "cohort": "f9874d3632fad6f22bf948d2398b6e8b57f87c3238c69c5995448c69d933c40b",
+        "world": "15d0051c-d0df-4c85-b930-72151bf5035c",
+        "disposition": "BACKWARD",
+        "captured": 3,
+        "durable": 3,
+        "acknowledged": 0,
+        "armed_at": 85,
+        "hook_orders": [
+          "highest,perception-watch,communication,lowest"
+        ],
+        "rejected_edits": []
+      },
+      {
+        "slot": "border-hold",
+        "artifact_id": 15288900194,
+        "archive_sha256": "fe3354e8e841eb80d4d28c70d1a01cfac16d5b63b58ddde47dec3aec414824aa",
+        "archive_bytes": 418498,
+        "status": "verified",
+        "cohort": "f9874d3632fad6f22bf948d2398b6e8b57f87c3238c69c5995448c69d933c40b",
+        "world": "a58fa47f-584b-4491-9338-16425d3a8dd2",
+        "disposition": "PREFLIGHT_HELD",
+        "captured": 2,
+        "durable": 2,
+        "acknowledged": 0,
+        "armed_at": 88,
+        "hook_orders": [
+          "highest,perception-watch,communication,lowest"
+        ],
+        "rejected_edits": []
+      },
+      {
+        "slot": "miss-start",
+        "artifact_id": 15287983204,
+        "archive_sha256": "5f4f2d8b4be3a8edd3597669e172ba60c032d800537a8ef09c1270c82a9420b1",
+        "archive_bytes": 418508,
+        "status": "verified",
+        "cohort": "f9874d3632fad6f22bf948d2398b6e8b57f87c3238c69c5995448c69d933c40b",
+        "world": "463a934a-58fd-4b89-983c-18b3158ff678",
+        "disposition": "MISSED",
+        "captured": 2,
+        "durable": 2,
+        "acknowledged": 0,
+        "armed_at": 92,
+        "hook_orders": [
+          "highest,perception-watch,communication,lowest"
+        ],
+        "rejected_edits": []
+      },
+      {
+        "slot": "miss-end",
+        "artifact_id": 15288482744,
+        "archive_sha256": "a2e33667576c192ace60cf263ee3878aab26cfc731bb30d114d7246e14724d94",
+        "archive_bytes": 420730,
+        "status": "verified",
+        "cohort": "f9874d3632fad6f22bf948d2398b6e8b57f87c3238c69c5995448c69d933c40b",
+        "world": "2615c33a-a65a-4693-8282-30966fcd9de6",
+        "disposition": "MISSED",
+        "captured": 6,
+        "durable": 6,
+        "acknowledged": 0,
+        "armed_at": 62,
+        "hook_orders": [
+          "highest,perception-watch,communication,lowest"
+        ],
+        "rejected_edits": []
+      },
+      {
+        "slot": "late-arm",
+        "artifact_id": 15288252299,
+        "archive_sha256": "d08b0fec8c39e0e5a7e56121da5862e1bd6afa4a81b681aed31b1564ee7d7eae",
+        "archive_bytes": 417072,
+        "status": "verified",
+        "cohort": "f9874d3632fad6f22bf948d2398b6e8b57f87c3238c69c5995448c69d933c40b",
+        "world": "03238c80-7f10-4536-9da8-f0d4eac4f4ac",
+        "disposition": "LATE_ARM",
+        "captured": 0,
+        "durable": 0,
+        "acknowledged": 0,
+        "armed_at": 1016,
+        "hook_orders": [],
+        "rejected_edits": []
+      },
+      {
+        "slot": "receiver-failure",
+        "artifact_id": 15288252325,
+        "archive_sha256": "b30a807786b06fed9bbf363b08249b3c7b764dedb5097e027814eb7d80910cc9",
+        "archive_bytes": 418859,
+        "status": "verified",
+        "cohort": "f9874d3632fad6f22bf948d2398b6e8b57f87c3238c69c5995448c69d933c40b",
+        "world": "b8b3edfa-71c9-4388-be65-502cc42a9105",
+        "disposition": "RECEIVER_FAILED",
+        "captured": 14,
+        "durable": 2,
+        "acknowledged": 2,
+        "armed_at": 64,
+        "hook_orders": [
+          "highest,perception-watch,communication,lowest"
+        ],
+        "rejected_edits": []
+      },
+      {
+        "slot": "lost-ack",
+        "artifact_id": 15288507811,
+        "archive_sha256": "b3905a102dd9426fc9a1911fc98db7e229d09ad88f741d960ed3fab410bd4e8f",
+        "archive_bytes": 425739,
+        "status": "verified",
+        "cohort": "f9874d3632fad6f22bf948d2398b6e8b57f87c3238c69c5995448c69d933c40b",
+        "world": "488df5c8-89e7-451d-878e-9dcd623a2534",
+        "disposition": "AWAITING_ACK",
+        "captured": 14,
+        "durable": 14,
+        "acknowledged": 13,
+        "armed_at": 64,
+        "hook_orders": [
+          "highest,perception-watch,communication,lowest"
+        ],
+        "rejected_edits": []
+      }
+    ]
+  },
+  "sham_recovery": {
+    "source": "e7bfcf32a6907cc5a2cd40d3d890197a5ef99447",
+    "run": "46207533680",
+    "attempt": "1",
+    "all_verified": true,
+    "slots": [
+      {
+        "slot": "sham-nominal",
+        "world": "d95de3be-8cff-41b3-bf33-6db4225832be",
+        "artifact": 15287899696,
+        "sha256": "ef7c4809c1db3b65439d3e284635561a300b0d1681c142a717e14d7c61fbc900",
+        "durable": 14,
+        "interrupted": {
+          "settled": 2,
+          "held": false
+        },
+        "final": {
+          "settled": 2,
+          "held": false
+        },
+        "rejected_edits": [
+          [
+            "start",
+            "transition"
+          ],
+          [
+            "start",
+            "previous"
+          ],
+          [
+            "start",
+            "tick"
+          ],
+          [
+            "start",
+            "chest"
+          ],
+          [
+            "end",
+            "transition"
+          ],
+          [
+            "end",
+            "previous"
+          ],
+          [
+            "end",
+            "tick"
+          ],
+          [
+            "end",
+            "chest"
+          ]
+        ],
+        "verified": true
+      },
+      {
+        "slot": "sham-start-capture",
+        "world": "17e2ba8f-ed2e-4330-b1bd-bd661472dbee",
+        "artifact": 15288354222,
+        "sha256": "25233fa7b91a8c23dffcb5a279233c8dd21e04f9dc17f9c76f0656e0d8ed8e28",
+        "durable": 3,
+        "interrupted": {
+          "settled": 0,
+          "held": true
+        },
+        "final": {
+          "settled": 0,
+          "held": true
+        },
+        "rejected_edits": [],
+        "verified": true
+      },
+      {
+        "slot": "sham-start-receipt",
+        "world": "c12a93c2-62f1-4655-a94c-877e8796d2b3",
+        "artifact": 15288528391,
+        "sha256": "a2e67267b54202810469a36fc5c01502a4c55f62606e759851351c19256c1f57",
+        "durable": 4,
+        "interrupted": {
+          "settled": 0,
+          "held": true
+        },
+        "final": {
+          "settled": 1,
+          "held": false
+        },
+        "rejected_edits": [],
+        "verified": true
+      },
+      {
+        "slot": "sham-start-ack",
+        "world": "ae96de20-698f-451d-b660-f596e873c593",
+        "artifact": 15287864755,
+        "sha256": "015f96344f6fdcfb61d5a402499065adc3e28f62581e894f634427c4d7aea48c",
+        "durable": 4,
+        "interrupted": {
+          "settled": 1,
+          "held": false
+        },
+        "final": {
+          "settled": 1,
+          "held": false
+        },
+        "rejected_edits": [],
+        "verified": true
+      },
+      {
+        "slot": "sham-end-capture",
+        "world": "d3a92067-dfef-4ee3-ad80-2b72b2812be8",
+        "artifact": 15288786915,
+        "sha256": "ab9f1e98b2e23d33693f3a01750a431209cbea68016b2f1510d1433be61d49c3",
+        "durable": 7,
+        "interrupted": {
+          "settled": 1,
+          "held": true
+        },
+        "final": {
+          "settled": 1,
+          "held": true
+        },
+        "rejected_edits": [],
+        "verified": true
+      },
+      {
+        "slot": "sham-end-receipt",
+        "world": "bb57d327-e91c-425c-bce2-d34aa201d7cd",
+        "artifact": 15288658008,
+        "sha256": "41ef5ccc1b5492764126f99995b629352586ce987a2c4383a695163d7b55a64d",
+        "durable": 8,
+        "interrupted": {
+          "settled": 1,
+          "held": true
+        },
+        "final": {
+          "settled": 2,
+          "held": false
+        },
+        "rejected_edits": [],
+        "verified": true
+      },
+      {
+        "slot": "sham-end-ack",
+        "world": "563665b4-4149-4a4f-9903-39f483699804",
+        "artifact": 15288796653,
+        "sha256": "a34a004f237d00618402b7b2a63653cf814f66671f6000ce37a18828e8c3b5c4",
+        "durable": 8,
+        "interrupted": {
+          "settled": 2,
+          "held": false
+        },
+        "final": {
+          "settled": 2,
+          "held": false
+        },
+        "rejected_edits": [],
+        "verified": true
+      }
+    ]
+  },
+  "sham_preflight": {
+    "world": "f6c9e8e0-3ab8-4369-9056-730185935fa0",
+    "sha256": "02bcd0786ec6b042343c33cafb46164f60272cf34a67cc04ed229668be698e59",
+    "artifact": 15288314319,
+    "checks": [
+      "ADMITTED",
+      "BOUNDS",
+      "ADMITTED",
+      "SUPPORT 3 64 1",
+      "CROP 3 64 1",
+      "CROP 3 64 1",
+      "CROP 3 64 1"
+    ],
+    "observed_tick": 1200
+  },
+  "local_supplement": [
+    {
+      "source": "e7bfcf32a6907cc5a2cd40d3d890197a5ef99447",
+      "world": null,
+      "status": "unrun",
+      "slot": "sham-reservation-cut",
+      "runner_error": "RuntimeError('server exited before readiness')",
+      "setup_log_note": "Gradle build daemon disappeared before server readiness",
+      "hashes": {
+        "result.json": "b0c04843ca18e5746daa901f25372593f6afa14700b26abbc50a053d4f6a0f6a",
+        "owner.sqlite": "bcc4cc79e1ce12df9ee4c5932f3d93c3234bfaf91643413b9425549fdcfee4fe",
+        "cohort.json": "158741bc7925a81838ae434ec2c495bb52e1d91f978dd29eeba9683ac2ab9a9e",
+        "setup.log": "e46e41e84bc311ddee965a54b6bb1205dc4f541bb937e6f4ae962d99084ce263"
+      }
+    },
+    {
+      "slot": "sham-reservation-end-cut",
+      "source": "e7bfcf32a6907cc5a2cd40d3d890197a5ef99447",
+      "local": true,
+      "rcon_sha256": "e857a9ca5006a002b2936ea06b47908ea66885c9febc3045adb01e2ab6b4aaa8",
+      "status": "verified",
+      "world": "730fe4c9-0a64-402e-aaac-9906cf622992",
+      "context": "ba3ce3cd929ea2d4a8b6a0e98bb91bfbf90e3ccca8ea108b823406492e32ee5d",
+      "terminal": "ACTIVE",
+      "cohort": "158741bc7925a81838ae434ec2c495bb52e1d91f978dd29eeba9683ac2ab9a9e",
+      "receiver_count": 8,
+      "proof": {
+        "ready-before": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "2d1c34adfa4c548da913cd746e229abb046787dc4cc3e783418b305f5c9b8590"
+        },
+        "ready-after": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "2d1c34adfa4c548da913cd746e229abb046787dc4cc3e783418b305f5c9b8590"
+        },
+        "start-before": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "ae19618fa92b515c5c2bbee61f0967fa7748e78b5df04d0c5085bcce6c79684e"
+        },
+        "start-after": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "ae19618fa92b515c5c2bbee61f0967fa7748e78b5df04d0c5085bcce6c79684e"
+        },
+        "terminal-before": {
+          "owner": "ACTIVE",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "ae19618fa92b515c5c2bbee61f0967fa7748e78b5df04d0c5085bcce6c79684e"
+        },
+        "terminal-after": {
+          "owner": "ACTIVE",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "ae19618fa92b515c5c2bbee61f0967fa7748e78b5df04d0c5085bcce6c79684e"
+        },
+        "cold-before": {
+          "owner": "ACTIVE",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "ae19618fa92b515c5c2bbee61f0967fa7748e78b5df04d0c5085bcce6c79684e"
+        },
+        "cold-after": {
+          "owner": "ACTIVE",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "ae19618fa92b515c5c2bbee61f0967fa7748e78b5df04d0c5085bcce6c79684e"
+        },
+        "final": {
+          "owner": "ACTIVE",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "ae19618fa92b515c5c2bbee61f0967fa7748e78b5df04d0c5085bcce6c79684e"
+        },
+        "end-pending": {
+          "owner": "ACTIVE",
+          "settled": 1,
+          "held": true,
+          "claim_sha256": "ae19618fa92b515c5c2bbee61f0967fa7748e78b5df04d0c5085bcce6c79684e"
+        }
+      }
+    },
+    {
+      "slot": "sham-reservation",
+      "source": "e7bfcf32a6907cc5a2cd40d3d890197a5ef99447",
+      "local": true,
+      "rcon_sha256": "26f4bdcecde89f6f991cfaca9cf333e7c149e49e71c3d8290b39117cb2e74873",
+      "status": "verified",
+      "world": "e86ab804-d362-4937-9b9e-aa994998e8ba",
+      "context": "7e5ab6f2b30432082e683add4ee5eb50b32fad856784a837311c4fa867b682e4",
+      "terminal": "ENDED",
+      "cohort": "158741bc7925a81838ae434ec2c495bb52e1d91f978dd29eeba9683ac2ab9a9e",
+      "receiver_count": 14,
+      "proof": {
+        "ready-before": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "4040058821557ae261ef84a0123d70ae85fc57cd8f1c991af76d6d647532f54e"
+        },
+        "ready-after": {
+          "owner": "FIXTURE",
+          "settled": 0,
+          "held": false,
+          "claim_sha256": "4040058821557ae261ef84a0123d70ae85fc57cd8f1c991af76d6d647532f54e"
+        },
+        "start-before": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "d75f022189e863efc9a52263e5625dbce1f73c358de49e2a8a8943212bf4c1b4"
+        },
+        "start-after": {
+          "owner": "ACTIVE",
+          "settled": 0,
+          "held": true,
+          "claim_sha256": "d75f022189e863efc9a52263e5625dbce1f73c358de49e2a8a8943212bf4c1b4"
+        },
+        "terminal-before": {
+          "owner": "ENDED",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "77b83d89724d14f8549045c09e7066762fd2d287a6a29b4cea5cc43a66bd8189"
+        },
+        "terminal-after": {
+          "owner": "ENDED",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "77b83d89724d14f8549045c09e7066762fd2d287a6a29b4cea5cc43a66bd8189"
+        },
+        "cold-before": {
+          "owner": "ENDED",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "77b83d89724d14f8549045c09e7066762fd2d287a6a29b4cea5cc43a66bd8189"
+        },
+        "cold-after": {
+          "owner": "ENDED",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "77b83d89724d14f8549045c09e7066762fd2d287a6a29b4cea5cc43a66bd8189"
+        },
+        "final": {
+          "owner": "ENDED",
+          "settled": 2,
+          "held": false,
+          "claim_sha256": "77b83d89724d14f8549045c09e7066762fd2d287a6a29b4cea5cc43a66bd8189"
+        },
+        "end-pending": {
+          "owner": "ACTIVE",
+          "settled": 1,
+          "held": true,
+          "claim_sha256": "d75f022189e863efc9a52263e5625dbce1f73c358de49e2a8a8943212bf4c1b4"
+        }
+      }
+    }
+  ],
+  "local_no_event": {
+    "slot": "reservation-no-event",
+    "status": "not run",
+    "reason": "GitHub cohort already independently verified"
+  }
+}

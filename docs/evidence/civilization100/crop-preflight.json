@@ -1,0 +1,177 @@
+{
+  "preflight": {
+    "world": "335dd138-0ba5-4835-b935-3ccb70953959",
+    "sha256": "a80cbadbc0fe3b756ac9b2b1b974c0ce4e9e5d0e7e7229abc57942f0c9b3ad03",
+    "artifact": 15285364537,
+    "checks": [
+      "ADMITTED",
+      "BOUNDS",
+      "ADMITTED",
+      "SUPPORT 3 64 1",
+      "CROP 3 64 1",
+      "CROP 3 64 1",
+      "CROP 3 64 1"
+    ],
+    "observed_tick": 1200
+  },
+  "sham_replay": {
+    "source": "c347a54a9ac9090054d9a80954d268107f869bae",
+    "run": "46200519148",
+    "attempt": "1",
+    "all_verified": true,
+    "slots": [
+      {
+        "slot": "sham-nominal",
+        "world": "698e6275-ec85-4740-9b20-b02cd4272a3d",
+        "artifact": 15285404293,
+        "sha256": "6738f9cf587fe2f3b98248b809b7b07c3d2d5ac36177dd4b53d97b111f00d535",
+        "durable": 14,
+        "interrupted": {
+          "settled": 2,
+          "held": false
+        },
+        "final": {
+          "settled": 2,
+          "held": false
+        },
+        "rejected_edits": [
+          [
+            "start",
+            "transition"
+          ],
+          [
+            "start",
+            "previous"
+          ],
+          [
+            "start",
+            "tick"
+          ],
+          [
+            "start",
+            "chest"
+          ],
+          [
+            "end",
+            "transition"
+          ],
+          [
+            "end",
+            "previous"
+          ],
+          [
+            "end",
+            "tick"
+          ],
+          [
+            "end",
+            "chest"
+          ]
+        ],
+        "verified": true
+      },
+      {
+        "slot": "sham-start-capture",
+        "world": "bf1da3b2-7e0a-4622-a9f7-edfdbae7c958",
+        "artifact": 15284793885,
+        "sha256": "092c703361b1b0852e6519b790665dd702145aab01003907defe3674e6157ca6",
+        "durable": 3,
+        "interrupted": {
+          "settled": 0,
+          "held": true
+        },
+        "final": {
+          "settled": 0,
+          "held": true
+        },
+        "rejected_edits": [],
+        "verified": true
+      },
+      {
+        "slot": "sham-start-receipt",
+        "world": "9d5ff539-3976-4292-ad95-810facae1b1e",
+        "artifact": 15285840713,
+        "sha256": "056a4bde8e7438a519cb0064d03bea210453cd373030b10caa3f763ba45aa26c",
+        "durable": 4,
+        "interrupted": {
+          "settled": 0,
+          "held": true
+        },
+        "final": {
+          "settled": 1,
+          "held": false
+        },
+        "rejected_edits": [],
+        "verified": true
+      },
+      {
+        "slot": "sham-start-ack",
+        "world": "1e19eaa3-4a34-4722-9a1c-2129660e384c",
+        "artifact": 15284759683,
+        "sha256": "297fc58e1229329b7136e0b5df077f8ada5e69b2ae462d3acf738b98dea9225d",
+        "durable": 4,
+        "interrupted": {
+          "settled": 1,
+          "held": false
+        },
+        "final": {
+          "settled": 1,
+          "held": false
+        },
+        "rejected_edits": [],
+        "verified": true
+      },
+      {
+        "slot": "sham-end-capture",
+        "world": "6562f7cb-d3fd-45ae-b82d-fa4678836064",
+        "artifact": 15285825786,
+        "sha256": "896aac726df8514cfcfcf26c19d9bccc9a6c924d881d40f3164e952a58571afa",
+        "durable": 7,
+        "interrupted": {
+          "settled": 1,
+          "held": true
+        },
+        "final": {
+          "settled": 1,
+          "held": true
+        },
+        "rejected_edits": [],
+        "verified": true
+      },
+      {
+        "slot": "sham-end-receipt",
+        "world": "a3722ddf-e712-40cc-bd1a-216a0e8f965e",
+        "artifact": 15285553689,
+        "sha256": "5ce21f82b746141546451af8c6c2797e4445692b2a1256be2da5c6710f71f8e2",
+        "durable": 8,
+        "interrupted": {
+          "settled": 1,
+          "held": true
+        },
+        "final": {
+          "settled": 2,
+          "held": false
+        },
+        "rejected_edits": [],
+        "verified": true
+      },
+      {
+        "slot": "sham-end-ack",
+        "world": "d32a2934-e4bb-4aa8-baf4-567975ae53d3",
+        "artifact": 15284604977,
+        "sha256": "2ef602738b9b3cc08a36304b17abdff5ad865aa0d5700ae48a9be6a3ac0c10ca",
+        "durable": 8,
+        "interrupted": {
+          "settled": 2,
+          "held": false
+        },
+        "final": {
+          "settled": 2,
+          "held": false
+        },
+        "rejected_edits": [],
+        "verified": true
+      }
+    ]
+  }
+}

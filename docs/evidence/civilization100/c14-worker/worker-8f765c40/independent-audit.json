@@ -1,0 +1,763 @@
+{
+  "archives": {
+    "contracts": {
+      "artifact_id": 15346870538,
+      "bytes": 7486,
+      "github_digest_verified": true,
+      "sha256": "84153fca235a93eabeae466808b8d39c6e054ea9c8f4743ca14ef7a09f40537c"
+    },
+    "sham": {
+      "artifact_id": 15345559876,
+      "bytes": 315170,
+      "github_digest_verified": true,
+      "sha256": "dd8038239b2cb977013cec8fa2432e86e4e6dcb644760bb84ec4a63b0d2b9b86"
+    },
+    "stale": {
+      "artifact_id": 15346582809,
+      "bytes": 605485,
+      "github_digest_verified": true,
+      "sha256": "7e47208b3c10e841be43a94c1f9741673412cc1192383c4c1772f5497bd4eeea"
+    },
+    "treatment": {
+      "artifact_id": 15347195004,
+      "bytes": 311603,
+      "github_digest_verified": true,
+      "sha256": "490a666de95eae6b520c4bdf7f76b2e1ca8a89131f50ad8f27a1bd88aa653d12"
+    }
+  },
+  "audit_scope": "All three originally declared attempt-one v3 worker slots retained. Passing results independently replayed at the exact clean source; any failed result remains a failure. No reruns or worlds launched by this audit.",
+  "ci": {
+    "artifacts": {
+      "contracts": {
+        "archive_download_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15346870538/zip",
+        "created_at": "2026-11-30T04:09:38Z",
+        "digest": "sha256:84153fca235a93eabeae466808b8d39c6e054ea9c8f4743ca14ef7a09f40537c",
+        "expired": false,
+        "expires_at": "2027-02-28T04:09:05Z",
+        "id": 15346870538,
+        "name": "event-scheduler-contracts-46351399277",
+        "size_in_bytes": 7486,
+        "updated_at": "2026-11-30T04:09:38Z",
+        "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15346870538",
+        "workflow_run": {
+          "head_branch": "feature/C14-02-native-context",
+          "head_repository_id": 1418116426,
+          "head_sha": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+          "id": 46351399277,
+          "repository_id": 1418116426
+        }
+      },
+      "sham": {
+        "archive_download_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15345559876/zip",
+        "created_at": "2026-11-30T04:12:11Z",
+        "digest": "sha256:dd8038239b2cb977013cec8fa2432e86e4e6dcb644760bb84ec4a63b0d2b9b86",
+        "expired": false,
+        "expires_at": "2027-02-28T04:09:01Z",
+        "id": 15345559876,
+        "name": "worker-worker-loaded-sham",
+        "size_in_bytes": 315170,
+        "updated_at": "2026-11-30T04:12:11Z",
+        "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15345559876",
+        "workflow_run": {
+          "head_branch": "feature/C14-02-native-context",
+          "head_repository_id": 1418116426,
+          "head_sha": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+          "id": 46351392476,
+          "repository_id": 1418116426
+        }
+      },
+      "stale": {
+        "archive_download_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15346582809/zip",
+        "created_at": "2026-11-30T04:13:25Z",
+        "digest": "sha256:7e47208b3c10e841be43a94c1f9741673412cc1192383c4c1772f5497bd4eeea",
+        "expired": false,
+        "expires_at": "2027-02-28T04:09:01Z",
+        "id": 15346582809,
+        "name": "worker-worker-stale-unloaded",
+        "size_in_bytes": 605485,
+        "updated_at": "2026-11-30T04:13:25Z",
+        "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15346582809",
+        "workflow_run": {
+          "head_branch": "feature/C14-02-native-context",
+          "head_repository_id": 1418116426,
+          "head_sha": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+          "id": 46351392476,
+          "repository_id": 1418116426
+        }
+      },
+      "treatment": {
+        "archive_download_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15347195004/zip",
+        "created_at": "2026-11-30T04:13:06Z",
+        "digest": "sha256:490a666de95eae6b520c4bdf7f76b2e1ca8a89131f50ad8f27a1bd88aa653d12",
+        "expired": false,
+        "expires_at": "2027-02-28T04:09:01Z",
+        "id": 15347195004,
+        "name": "worker-worker-loaded-treatment",
+        "size_in_bytes": 311603,
+        "updated_at": "2026-11-30T04:13:06Z",
+        "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15347195004",
+        "workflow_run": {
+          "head_branch": "feature/C14-02-native-context",
+          "head_repository_id": 1418116426,
+          "head_sha": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+          "id": 46351392476,
+          "repository_id": 1418116426
+        }
+      }
+    },
+    "contracts_jobs": [
+      {
+        "conclusion": "success",
+        "id": 141625543595,
+        "logs_url": null,
+        "name": "contracts",
+        "run_id": 46351399277,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-java@v4",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Validate delivery, seeded scenarios, crash recovery, and language parity",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-java@v4",
+            "number": 11,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 12,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "conclusion": "success",
+        "created_at": "2026-11-30T04:09:01Z",
+        "head_sha": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+        "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46351392476",
+        "id": 46351392476,
+        "name": "Native crop worker sensing prerequisite",
+        "run_attempt": 1,
+        "status": "completed",
+        "updated_at": "2026-11-30T04:13:30Z"
+      },
+      {
+        "conclusion": "success",
+        "created_at": "2026-11-30T04:09:05Z",
+        "head_sha": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+        "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46351399277",
+        "id": 46351399277,
+        "name": "Experimental event scheduler contracts",
+        "run_attempt": 1,
+        "status": "completed",
+        "updated_at": "2026-11-30T04:09:41Z"
+      }
+    ],
+    "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+    "worker_jobs": [
+      {
+        "conclusion": "success",
+        "id": 141625522085,
+        "logs_url": null,
+        "name": "worker (worker-loaded-sham)",
+        "run_id": 46351392476,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Record prospective slot",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify worker boundaries and imports",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-java@v4",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run gradle/actions/setup-gradle@v4",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python3 scripts/run_forge_build_preflight.py --output worker-build",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run ordinary worker fixture",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Independently replay worker evidence",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run gradle/actions/setup-gradle@v4",
+            "number": 18,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-java@v4",
+            "number": 19,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "conclusion": "success",
+        "id": 141625522349,
+        "logs_url": null,
+        "name": "worker (worker-stale-unloaded)",
+        "run_id": 46351392476,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Record prospective slot",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify worker boundaries and imports",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-java@v4",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run gradle/actions/setup-gradle@v4",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python3 scripts/run_forge_build_preflight.py --output worker-build",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run ordinary worker fixture",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Independently replay worker evidence",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run gradle/actions/setup-gradle@v4",
+            "number": 18,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-java@v4",
+            "number": 19,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "conclusion": "success",
+        "id": 141625522376,
+        "logs_url": null,
+        "name": "worker (worker-loaded-treatment)",
+        "run_id": 46351392476,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Record prospective slot",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify worker boundaries and imports",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-java@v4",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run gradle/actions/setup-gradle@v4",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python3 scripts/run_forge_build_preflight.py --output worker-build",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run ordinary worker fixture",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Independently replay worker evidence",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run gradle/actions/setup-gradle@v4",
+            "number": 18,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-java@v4",
+            "number": 19,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "status": "completed"
+          }
+        ]
+      }
+    ]
+  },
+  "contracts": {
+    "artifact_id": 15346870538,
+    "java_delivery_groups": 20,
+    "java_release": 17,
+    "java_scenario_groups": 11,
+    "job_id": 141625543595,
+    "manifest_sha256": "9de0bb475b4662cdc9b40e0c29b368046a3311f7085ff9c0685ceb9892527ac8",
+    "native_validation": false,
+    "python_tests": 79,
+    "run_id": 46351399277,
+    "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+    "source_fixture_hashes_verified": 46,
+    "source_tree_clean": true,
+    "stages": [
+      {
+        "exit_code": 0,
+        "name": "compile_java17"
+      },
+      {
+        "exit_code": 0,
+        "name": "java_contracts"
+      },
+      {
+        "exit_code": 0,
+        "name": "java_scenario_contracts"
+      },
+      {
+        "exit_code": 0,
+        "name": "python_and_cross_language_contracts"
+      },
+      {
+        "exit_code": 0,
+        "name": "java_crop_reservations"
+      }
+    ]
+  },
+  "preflights": {
+    "sham": {
+      "automatic_retries": 0,
+      "build_attempts": 1,
+      "build_input_hashes_verified": 6,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T04:11:21.223065+00:00",
+      "log_sha256": "2cd769920300ddb7c6ad5c36d5042fbde3f0d6896466927201927ba3ba796206",
+      "source_commit": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+      "started_at": "2026-11-30T04:09:11.688349+00:00",
+      "status": "PASS"
+    },
+    "stale": {
+      "automatic_retries": 0,
+      "build_attempts": 1,
+      "build_input_hashes_verified": 6,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T04:11:56.917872+00:00",
+      "log_sha256": "5ffcb1a99d830f3e950fbc9b9147d72612a6f08699ab9089757f42a46cd587dc",
+      "source_commit": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+      "started_at": "2026-11-30T04:09:13.279965+00:00",
+      "status": "PASS"
+    },
+    "treatment": {
+      "automatic_retries": 0,
+      "build_attempts": 1,
+      "build_input_hashes_verified": 6,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T04:12:04.335825+00:00",
+      "log_sha256": "dd02854a8b361abfbe96e30262c010dd1bdd74f84eb9921a474f651226ada398",
+      "source_commit": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+      "started_at": "2026-11-30T04:09:14.696184+00:00",
+      "status": "PASS"
+    }
+  },
+  "runtime_jar_comparison": {
+    "differences": {
+      "forge-1.20.1-47.4.10_mapped_official_1.20.1.jar": {
+        "sham": "be4ded55028d2fe1ee837567632db7bab5c3cffe2812cfeafde1c5181acc7810",
+        "stale": "2375c352099be02d22ba1552fab73598f0c8351ff0c690c831bc098f6664e7ac",
+        "treatment": "9fd56cbdde8717527be3535b91f07fa2b6fad0a8b58a1f4da1eec924c244b01a"
+      }
+    },
+    "identical": 108,
+    "jar_count": 109,
+    "limitation": "JAR inventory only; no byte-identical complete runtime claim and no inferred semantic equivalence."
+  },
+  "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+  "tree": "0daaed5872e0b5ac6aeabc3ad0ceae8990a4a6d0",
+  "worlds": [
+    {
+      "arm": "treatment",
+      "independent_replay": {
+        "actor": "6d267ba3-7c4b-4edc-a9a5-eadf6e476bac",
+        "crop_refreshes": 6,
+        "expired_unloaded_pairs": 0,
+        "frame_pairs": 4,
+        "harvest_performed": false,
+        "measurement_hashes_verified": 9,
+        "observed_missing": 2,
+        "ordinary_living_tick": true,
+        "scheduler_armed": false,
+        "slot": "worker-loaded-treatment",
+        "unloaded_pairs": 0,
+        "wait_decisions": 2,
+        "wait_settlements": 2,
+        "world": "32c7cd91-e43a-4b0f-bcc3-4df3b81bc8cc"
+      },
+      "measurement_sha256": {
+        "crop_treatment_evidence.py": "69d59c73cd8e774a6749a576fd4d4aa4409160a2ea665f7ea3d6339639cb7784",
+        "crop_worker_evidence.py": "0472a1ad8f6d885c606d3c58a6195ef458a747d8622ad1d0689d6400528db44a",
+        "event_scenarios.py": "759e92a663368887c0f7743c3b7902ce2838c3774e038ad7b2b048f7fc6653c0",
+        "rcon_private_communication_trial.py": "f2683d7cbbcb00a0192057423809c7a7cca56d9115089428d3217bc5bc1ab459",
+        "run_cf07_native.py": "65d0a7c6e557f82e379918b2fbba3b968027b47424c51378193a6a3269854ac4",
+        "run_crop_tick_witness.py": "94d467cabd96150b717d51440a8d9549d544615f082c7c075cdeca9c0c52fb3c",
+        "run_crop_treatment.py": "736422ca13cfaa00ba08ac25446766a14a2fd491799b5b388964825f2c250602",
+        "run_crop_worker_probe.py": "cd6b19cd23c1477c9dbf906b4447630e64d75338f1b474c06a4e602ae7707c0f",
+        "test_event_scheduler_crop_context.py": "1685b71c3499fca7d9ca5d5d36710c979673041203519828c30652de5f93b8fa"
+      },
+      "plan_sha256": "56b2448ee7877dc4f8982c31d533acca96c1e1e7d56e02878118306ac9ec5a34",
+      "resource_sha256": "2957ba460b61ae4ef435638dac06f57834a9269466546cd273ddc4ed88e6fefe",
+      "result": {
+        "attempt": "1",
+        "frame_count": 8,
+        "harvest_performed": false,
+        "ordinary_worker_sensing_only": true,
+        "plan_sha256": "56b2448ee7877dc4f8982c31d533acca96c1e1e7d56e02878118306ac9ec5a34",
+        "run_id": "46351392476",
+        "scheduler_armed": false,
+        "slot": "worker-loaded-treatment",
+        "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+        "status": "passed",
+        "world": "32c7cd91-e43a-4b0f-bcc3-4df3b81bc8cc"
+      },
+      "saved_identity_seed_village_and_crop_chunk_verified": true,
+      "teardown": {
+        "frame_count": 8,
+        "release_tick": 135,
+        "released_ticket": [
+          null,
+          null
+        ],
+        "stopped_actor_alive": true,
+        "stopped_observer_ticket": [
+          128,
+          0
+        ],
+        "stopped_tick": 134,
+        "strategy": "snapshot-before-ticket-release-v1"
+      },
+      "transcript_sha256": "80f6262abfb77f99da3b4f3aed7f93a5548bf9dc908a878269c7cf71a311be4d"
+    },
+    {
+      "arm": "sham",
+      "independent_replay": {
+        "actor": "90545fbf-0496-436f-9c70-c748a3aaf7b9",
+        "crop_refreshes": 4,
+        "expired_unloaded_pairs": 0,
+        "frame_pairs": 5,
+        "harvest_performed": false,
+        "measurement_hashes_verified": 9,
+        "observed_missing": 0,
+        "ordinary_living_tick": true,
+        "scheduler_armed": false,
+        "slot": "worker-loaded-sham",
+        "unloaded_pairs": 0,
+        "wait_decisions": 2,
+        "wait_settlements": 2,
+        "world": "fd08b78a-960d-47e2-a8d9-065020587f7e"
+      },
+      "measurement_sha256": {
+        "crop_treatment_evidence.py": "69d59c73cd8e774a6749a576fd4d4aa4409160a2ea665f7ea3d6339639cb7784",
+        "crop_worker_evidence.py": "0472a1ad8f6d885c606d3c58a6195ef458a747d8622ad1d0689d6400528db44a",
+        "event_scenarios.py": "759e92a663368887c0f7743c3b7902ce2838c3774e038ad7b2b048f7fc6653c0",
+        "rcon_private_communication_trial.py": "f2683d7cbbcb00a0192057423809c7a7cca56d9115089428d3217bc5bc1ab459",
+        "run_cf07_native.py": "65d0a7c6e557f82e379918b2fbba3b968027b47424c51378193a6a3269854ac4",
+        "run_crop_tick_witness.py": "94d467cabd96150b717d51440a8d9549d544615f082c7c075cdeca9c0c52fb3c",
+        "run_crop_treatment.py": "736422ca13cfaa00ba08ac25446766a14a2fd491799b5b388964825f2c250602",
+        "run_crop_worker_probe.py": "cd6b19cd23c1477c9dbf906b4447630e64d75338f1b474c06a4e602ae7707c0f",
+        "test_event_scheduler_crop_context.py": "1685b71c3499fca7d9ca5d5d36710c979673041203519828c30652de5f93b8fa"
+      },
+      "plan_sha256": "bc1b8530a9287409214e7639b20eba32cad687c9b283161458509e0452609edd",
+      "resource_sha256": "ef01032b8dfb535d19f659d7b1ee22d85b078d2914746d18d9c070fb01a86131",
+      "result": {
+        "attempt": "1",
+        "frame_count": 10,
+        "harvest_performed": false,
+        "ordinary_worker_sensing_only": true,
+        "plan_sha256": "bc1b8530a9287409214e7639b20eba32cad687c9b283161458509e0452609edd",
+        "run_id": "46351392476",
+        "scheduler_armed": false,
+        "slot": "worker-loaded-sham",
+        "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+        "status": "passed",
+        "world": "fd08b78a-960d-47e2-a8d9-065020587f7e"
+      },
+      "saved_identity_seed_village_and_crop_chunk_verified": true,
+      "teardown": {
+        "frame_count": 10,
+        "release_tick": 148,
+        "released_ticket": [
+          null,
+          null
+        ],
+        "stopped_actor_alive": true,
+        "stopped_observer_ticket": [
+          128,
+          0
+        ],
+        "stopped_tick": 147,
+        "strategy": "snapshot-before-ticket-release-v1"
+      },
+      "transcript_sha256": "5bc1ff66daca8cbaea228172b6f0aa7851ea0531a8d3dcd16532d0669f4519ed"
+    },
+    {
+      "arm": "stale",
+      "independent_replay": {
+        "actor": "7fdbd6ac-25aa-4dfd-9c53-ff35887eae15",
+        "crop_refreshes": 8,
+        "expired_unloaded_pairs": 2,
+        "frame_pairs": 35,
+        "harvest_performed": false,
+        "measurement_hashes_verified": 9,
+        "observed_missing": 2,
+        "ordinary_living_tick": true,
+        "scheduler_armed": false,
+        "slot": "worker-stale-unloaded",
+        "unloaded_pairs": 31,
+        "wait_decisions": 12,
+        "wait_settlements": 12,
+        "world": "4d09191d-8851-4397-9ff4-e9217032facf"
+      },
+      "measurement_sha256": {
+        "crop_treatment_evidence.py": "69d59c73cd8e774a6749a576fd4d4aa4409160a2ea665f7ea3d6339639cb7784",
+        "crop_worker_evidence.py": "0472a1ad8f6d885c606d3c58a6195ef458a747d8622ad1d0689d6400528db44a",
+        "event_scenarios.py": "759e92a663368887c0f7743c3b7902ce2838c3774e038ad7b2b048f7fc6653c0",
+        "rcon_private_communication_trial.py": "f2683d7cbbcb00a0192057423809c7a7cca56d9115089428d3217bc5bc1ab459",
+        "run_cf07_native.py": "65d0a7c6e557f82e379918b2fbba3b968027b47424c51378193a6a3269854ac4",
+        "run_crop_tick_witness.py": "94d467cabd96150b717d51440a8d9549d544615f082c7c075cdeca9c0c52fb3c",
+        "run_crop_treatment.py": "736422ca13cfaa00ba08ac25446766a14a2fd491799b5b388964825f2c250602",
+        "run_crop_worker_probe.py": "cd6b19cd23c1477c9dbf906b4447630e64d75338f1b474c06a4e602ae7707c0f",
+        "test_event_scheduler_crop_context.py": "1685b71c3499fca7d9ca5d5d36710c979673041203519828c30652de5f93b8fa"
+      },
+      "plan_sha256": "eee8afa20e043422bbba6d10f9dd06f3f998429f653cc398a6e41a2b3ad72a4e",
+      "resource_sha256": "50cc5a3cfc44c7393d756fbe427003dc3fa40893da64835c7913593f84184aee",
+      "result": {
+        "attempt": "1",
+        "frame_count": 70,
+        "harvest_performed": false,
+        "ordinary_worker_sensing_only": true,
+        "plan_sha256": "eee8afa20e043422bbba6d10f9dd06f3f998429f653cc398a6e41a2b3ad72a4e",
+        "run_id": "46351392476",
+        "scheduler_armed": false,
+        "slot": "worker-stale-unloaded",
+        "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+        "status": "passed",
+        "world": "4d09191d-8851-4397-9ff4-e9217032facf"
+      },
+      "saved_identity_seed_village_and_crop_chunk_verified": true,
+      "teardown": {
+        "frame_count": 70,
+        "release_tick": 753,
+        "released_ticket": [
+          null,
+          null
+        ],
+        "stopped_actor_alive": true,
+        "stopped_observer_ticket": [
+          128,
+          0
+        ],
+        "stopped_tick": 752,
+        "strategy": "snapshot-before-ticket-release-v1"
+      },
+      "transcript_sha256": "d9424501ea488f8f67227e685a6ee3d65c90572ceabac6f58f3e96e291338aac"
+    }
+  ]
+}

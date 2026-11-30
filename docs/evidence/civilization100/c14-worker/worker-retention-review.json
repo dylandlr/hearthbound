@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "findings": [],
+  "log": "worker-retention-full-crop-tests.log",
+  "log_sha256": "b80df70b81bdc735fd94622bb5900bd6e25d4ba103b39ac6383beda5c258cb65",
+  "native_worlds_launched": 0,
+  "review": "failure-retention patch independent review",
+  "reviewed_file_sha256": {
+    "scripts/run_crop_worker_probe.py": "b81fb1bced240880416746ebee504d5f2b32b53e035fdb8f4cf06ab4f281bcf3",
+    "scripts/test_crop_worker_boundary.py": "caa2905115d0759a1eed29ebdb302055f337935e77d4d0ed63292e0130c3266f",
+    "scripts/test_crop_worker_retention.py": "ce10aa2ef6073280d888b097d90c8a7438f0153525331aedaab26d454c39fb22"
+  },
+  "scope": "Reviewed malformed CFW preservation, bounded frame capture, original-exception retention across live/server/disk cleanup, and source architecture guard. Unit/mock tests are not native validation.",
+  "tests": 73
+}
