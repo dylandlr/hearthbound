@@ -338,6 +338,19 @@ class CropActorEvidenceTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     verify_private_plans(data,plans,WORLD)
 
+    def test_outer_serializer_cannot_drop_explicit_nulls_from_hashed_snapshot(self):
+        plans,data=private_comparison()
+        removed=0
+        for field in ("baseline","restored"):
+            for actor in data[field]["actors"]:
+                for row in actor["known"]:
+                    if row.get("value","missing") is None:
+                        del row["value"]
+                        removed+=1
+        self.assertGreater(removed,0,"null-field challenge was vacuous")
+        with self.assertRaisesRegex(ValueError,"raw surface disagreement"):
+            verify_private_plans(data,plans,WORLD)
+
     def test_private_canary_rejected_even_with_consistent_hashes(self):
         plans,data=private_comparison()
         data["baseline"]["actors"][0]["memory"] += plans[0].trial_id

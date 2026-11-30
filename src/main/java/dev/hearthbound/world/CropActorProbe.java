@@ -133,7 +133,9 @@ public final class CropActorProbe {
             result.addProperty("status", "REFUSED");
             result.addProperty("reason", failure.getMessage());
         }
-        String response = "CFA " + VillageEconomyRuntime.GSON.toJson(result);
+        // Use the same JsonElement serializer as the exact digest/Base64 bytes.
+        // Gson's default object writer otherwise drops explicit JsonNull fields.
+        String response = "CFA " + result.toString();
         source.sendSuccess(() -> Component.literal(response), false);
         return result.get("status").getAsString().equals("OK") ? 1 : 0;
     }
