@@ -1,5 +1,6 @@
 """Preregistered native ownership cases. These definitions are not execution evidence."""
 from dataclasses import dataclass
+from math import floor
 
 PROTOCOL = "crop-ownership-native-v1"
 SEED = 23001
@@ -64,4 +65,18 @@ def declared_cases():
     return {slot: {"case_id": case.case_id, "mode": case.mode, "restart": case.restart,
                    "fault": case.fault, "expected_writes": case.expected_writes}
             for slot, case in CASES.items()}
+
+
+def cold_ticket_commands(slot):
+    """Loading fixed public geometry never reacquires crop or material ownership."""
+    x,_,z=geometry(slot)["district"]
+    return [f"forceload add {x-1} {z-1} {x+44} {z+13}","forceload add 2047 -1 2050 2"]
+
+
+def cold_load_commands(slot):
+    g=geometry(slot);positions=g["event_guard"]+g["worker_crops"]+list(g["nodes"].values())+[g["actor"]]
+    chunks={}
+    for x,y,z in sorted({tuple(floor(v) for v in p) for p in positions}):
+        chunks.setdefault((x//16,z//16),(x,y,z))
+    return ["execute if loaded "+" ".join(map(str,chunks[c])) for c in sorted(chunks)]
 

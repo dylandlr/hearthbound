@@ -91,6 +91,18 @@ without clearing custody so terminal snapshots and stopped files can be compared
 
 Process-loss cases publish an atomic boundary marker, then an external watchdog
 validates and SIGKILLs the owned Java process. Restart is a real second JVM.
+Cold loading does not depend on vanilla force-load tickets surviving the first
+process. The prospective plan declares the two exact chunk-ticket commands for
+the original district and event guard. After authenticated RCON readiness, the
+runner records the unique Java PID, process start time and exact fixture working
+directory from `/proc`, plus a read-only `list` response. It then reasserts only
+those declared tickets while ownership execution remains globally fenced. The
+runner then checks every distinct chunk containing an observed fixture cell and
+the original enrolled entity UUID within a shared 30-second readiness deadline.
+All successful read-only readiness responses are retained before inspection. The
+native cold inspection must identify that same new PID/world, and an external
+identity readback must retain the same process start time. This loading operation
+does not enable workers or change blocks, inventories, claims or journal history.
 File-fault cases retain original bytes before changing the exact stopped fixture
 file. Crash evidence permits only independently verified save-prefix differences;
 normal completion requires matching terminal physical and saved custody state.

@@ -1,6 +1,6 @@
 """Adversarial offline journal tests. Fixture hashes are not native evidence."""
 import unittest
-from crop_ownership_evidence import parse_journal, sha, resource_digest
+from crop_ownership_evidence import parse_journal, sha, resource_digest, native_nodes
 from crop_ownership_protocol import CASES, SLOTS, geometry
 
 WORLD="00000000-0000-0000-0000-000000000001"
@@ -145,6 +145,42 @@ class JournalTests(unittest.TestCase):
         self.assertTrue(all(c not in alias["event_guard"] for c in alias["worker_crops"]))
         distant=geometry("ow-n07-disjoint")
         self.assertTrue(all(c not in distant["event_guard"] for c in distant["worker_crops"]))
+
+
+class NativeNodeCodecTests(unittest.TestCase):
+    def row(self,block="minecraft:air",**fields):
+        return dict(x=2048,y=64,z=0,loaded=True,block=block,**fields)
+
+    def test_nullable_nonmaterial_fields_may_be_omitted_by_gson(self):
+        missing={"nodes":[self.row()]}
+        explicit={"nodes":[self.row(age=None,moisture=None,items=None)]}
+        self.assertEqual(native_nodes(missing),native_nodes(explicit))
+
+    def test_crop_and_support_properties_remain_required(self):
+        for block,key in (("minecraft:wheat","age"),("minecraft:farmland","moisture")):
+            for value in (None,True,-1,8,"7"):
+                with self.subTest(block=block,value=value),self.assertRaises(ValueError):
+                    native_nodes({"nodes":[self.row(block,**{key:value})]})
+            with self.subTest(block=block),self.assertRaises(ValueError):
+                native_nodes({"nodes":[self.row(block)]})
+            self.assertEqual(native_nodes({"nodes":[self.row(block,**{key:7})]})[(2048,64,0)][key],7)
+
+    def test_container_custody_remains_required(self):
+        for block in ("minecraft:chest","minecraft:furnace"):
+            with self.subTest(block=block),self.assertRaises(ValueError):
+                native_nodes({"nodes":[self.row(block)]})
+            self.assertEqual(native_nodes({"nodes":[self.row(block,items={})]})[(2048,64,0)]["items"],{})
+        for inventory in ({"minecraft:wheat":True},{"minecraft:wheat":0},{"minecraft:wheat":-1}):
+            with self.subTest(inventory=inventory),self.assertRaises(ValueError):
+                native_nodes({"nodes":[self.row("minecraft:chest",items=inventory)]})
+
+    def test_duplicate_unloaded_or_inapplicable_fields_rejected(self):
+        row=self.row()
+        bad=[{"nodes":[row,row]}, {"nodes":[dict(row,loaded=False)]},
+             {"nodes":[dict(row,age=0)]},{"nodes":[dict(row,items={})]},
+             {"nodes":[dict(row,x=True)]}]
+        for snapshot in bad:
+            with self.subTest(snapshot=snapshot),self.assertRaises(ValueError):native_nodes(snapshot)
 
 
 if __name__=="__main__":

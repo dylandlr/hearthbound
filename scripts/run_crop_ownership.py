@@ -17,7 +17,7 @@ import threading
 import time
 
 from crop_ownership_protocol import (ACTOR, CASES, COMMAND, END_OFFSET, PREFIX, PROTOCOL,
-                                     SCHEMA, SEED, SLOTS, START_TICK, declared_cases, geometry)
+                                     SCHEMA, SEED, SLOTS, START_TICK, cold_load_commands, cold_ticket_commands, declared_cases, geometry)
 from crop_ownership_evidence import check, read_json, sha
 from run_cf07_native import ROOT, WORLD, INPUT, server
 from run_colony_reliability_trial import world_evidence
@@ -81,6 +81,10 @@ def plan(slot, source):
                 n19_start_rule="1200 + floorMod(20-floorMod(bindActorTick+1200-bindGameTick,20),20)",
                 policy="authored", productive_kinds=["HARVEST_REPLANT"], read_only_kinds=["WAIT","OBSERVE"],
                 worker_physics="ordinary-gravity",
+                cold_chunk_tickets=cold_ticket_commands(slot) if CASES[slot].restart else [],
+                cold_chunk_reads=cold_load_commands(slot) if CASES[slot].restart else [],
+                cold_entity_rule="sole enrolled UUID from BIND; loaded before inspect",cold_readiness_seconds=30,
+                cold_process_witness="unique-proc-java-cwd-starttime-plus-authenticated-rcon-list",
                 other_material_kinds="fail-closed-before-pickup", retries=0,
                 crash="actual-SIGKILL" if slot in CRASH_SLOTS else "none",
                 restart=CASES[slot].restart, reenable_after_restart=False,
@@ -183,6 +187,34 @@ def safe_copy(source,target):
     target.parent.mkdir(parents=True,exist_ok=True)
     with source.open("rb") as src,target.open("xb") as dst:
         shutil.copyfileobj(src,dst);dst.flush();os.fsync(dst.fileno())
+
+
+def native_process_identity():
+    """Read only process identity; never record command lines or environment."""
+    found=[]
+    for directory in Path("/proc").iterdir():
+        if not directory.name.isdecimal():continue
+        try:
+            if (directory/"comm").read_text().strip()!="java" or (directory/"cwd").resolve()!=WORLD.parent.resolve():continue
+            raw=(directory/"stat").read_text();fields=raw[raw.rfind(")")+2:].split()
+            if fields[0]=="Z":continue
+            found.append(dict(pid=int(directory.name),start_ticks=int(fields[19]),cwd=str(WORLD.parent.resolve()),comm="java"))
+        except (FileNotFoundError,PermissionError,ProcessLookupError):continue
+    check(len(found)==1,"native fixture Java process not uniquely identified")
+    return found[0]
+
+
+def wait_cold_loaded(r,slot,actor):
+    deadline=time.monotonic()+30;observed=[]
+    for command in [*cold_load_commands(slot),"execute if entity "+actor]:
+        while True:
+            response=r.run(command)
+            check(time.monotonic()<deadline,"cold fixture chunk/entity readiness deadline")
+            if "test passed" in response.lower():
+                observed.append(dict(command=command,response=response));break
+            check("test failed" in response.lower(),"unexpected cold readiness response")
+            time.sleep(.1)
+    return observed
 
 
 def region_payload(directory,cx,cz):
@@ -418,10 +450,26 @@ def trial(slot,out,source):
                 r=RecordedRcon(plain.sock,transcript)
                 # Continue raw command sequence across actual JVM process change.
                 r.sequence=sum(1 for _ in (out/"commands.jsonl").open())
-                g=geometry(slot)
-                wait_loaded(r,*g["nodes"]["depot"]);wait_loaded(r,2048,64,0)
+                process=native_process_identity()
+                check(process["pid"]!=pid,"cold readiness reused original JVM")
+                ready_response=r.run("list")
+                check("players online" in ready_response.lower(),"authenticated cold readiness response missing")
+                check(native_process_identity()==process,"cold JVM identity changed during readiness")
+                save(out/"cold-process-ready.json",dict(schema="ownership-cold-process-v1",world=world,context=context,
+                     process=process,list_sequence=r.sequence,list_response=ready_response))
+                tickets=[]
+                for command in cold_ticket_commands(slot):
+                    response=r.run(command)
+                    check("force load" in response.lower(),"cold chunk ticket response missing")
+                    tickets.append(dict(command=command,response=response))
+                save(out/"cold-tickets.json",dict(world=world,context=context,tickets=tickets))
+                actor=bound["snapshot"]["actors"][0]["uuid"]
+                loaded=wait_cold_loaded(r,slot,actor)
+                save(out/"cold-loaded.json",dict(world=world,context=context,actor=actor,observations=loaded))
                 reopened=probe(r,f"inspect {slot} {context}",out/"reopened.json")
-                check(reopened["world"]==world and reopened["state"]=="FENCED","reopen did not retain global fence")
+                check(reopened["world"]==world and reopened["state"]=="FENCED" and reopened["pid"]==process["pid"],"reopen did not retain global fence/process")
+                check(native_process_identity()==process,"cold JVM identity changed during ticketing/inspect")
+                save(out/"cold-process-confirmed.json",dict(world=world,context=context,process=process))
                 capture(r,out,"reopened")
                 probe(r,"challenge-restart",out/"restart-challenge.json")
                 r.require("save-all flush","saved")

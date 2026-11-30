@@ -9,7 +9,7 @@ import zlib
 from pathlib import Path
 
 from crop_treatment_evidence import strict_object
-from crop_ownership_protocol import CASES, COMMAND, PREFIX, SCHEMA, EVENT_GUARD, SEED, geometry
+from crop_ownership_protocol import CASES, COMMAND, PREFIX, SCHEMA, EVENT_GUARD, SEED, cold_load_commands, cold_ticket_commands, geometry
 from run_colony_reliability_trial import NbtReader
 
 HEX = re.compile(r"[0-9a-f]{64}\Z")
@@ -299,6 +299,25 @@ def manifest(directory,slot):
     return value
 
 
+def native_nodes(snapshot):
+    """Gson crash arrays omit explicit JsonNull fields; material fields are mandatory."""
+    result={}
+    for original in snapshot["nodes"]:
+        row=dict(age=None,moisture=None,items=None);row.update(original)
+        point=(row["x"],row["y"],row["z"])
+        check(all(type(v) is int for v in point) and point not in result and row["loaded"] is True
+              and isinstance(row["block"],str),"invalid/unloaded/duplicate native node")
+        for name,block_name in (("age","minecraft:wheat"),("moisture","minecraft:farmland")):
+            if row["block"]==block_name:check(type(row[name]) is int and 0<=row[name]<=7,"missing/invalid material block property")
+            else:check(row[name] is None,"unexpected property on nonmaterial block")
+        if row["block"] in ("minecraft:chest","minecraft:furnace"):
+            check(isinstance(row["items"],dict) and all(isinstance(k,str) and type(v) is int and v>0 for k,v in row["items"].items()),
+                  "missing/invalid loaded native container inventory")
+        else:check(row["items"] is None,"unexpected inventory on noncontainer")
+        result[point]=row
+    return result
+
+
 def saved_state(directory,snapshot,world,readonly_prefix=False):
     """Read actual NBT/Anvil blocks, containers, actor cargo and worker history."""
     identity=nbt(directory/"data/hearthbound_world_identity_v1.dat")["data"]
@@ -315,7 +334,7 @@ def saved_state(directory,snapshot,world,readonly_prefix=False):
                 containers[(be["x"],be["y"],be["z"])]=be
         else:
             entities.extend(tree["Entities"])
-    for row in snapshot["nodes"]:
+    for row in native_nodes(snapshot).values():
         pos=(row["x"],row["y"],row["z"]);x,y,z=pos
         check(row["loaded"] is True and (x//16,z//16) in chunks,"unloaded or absent saved observed cell")
         actual=block(chunks[x//16,z//16][y//16],x,y,z)
@@ -494,7 +513,7 @@ def case_oracle(slot,frames,terminal,parsed,schedule,start,proofs):
     for frame in frames:by_phase.setdefault(frame["phase"],[]).append(frame["snapshot"])
     def phase(name):
         check(name in by_phase,"missing native boundary "+name);return by_phase[name][0]
-    def nodes(s):return {(r["x"],r["y"],r["z"]):r for r in s["nodes"]}
+    def nodes(s):return native_nodes(s)
     def owner_claims(s,domain):return [c for c in s["bridge"]["ownership"]["claims"] if c["token"]["owner"]["domain"]==domain]
     initial=phase("BIND");base=nodes(initial);last=nodes(terminal)
     crops={tuple(p) for p in g["worker_crops"]+g["event_crops"]};eventcrops=[tuple(p) for p in g["event_crops"]]
@@ -680,9 +699,9 @@ def replay(directory,source,slot):
     # After arming, the executor may observe/control the ordinary worker and save;
     # it may not install blocks, cargo, claims, or invoke a farming implementation.
     arm_index=next(i for i,c in enumerate(calls) if c["command"]==COMMAND+" arm")
-    cold_load_commands={"execute if loaded "+" ".join(map(str,geometry(slot)["nodes"]["depot"])),"execute if loaded 2048 64 0"}
+    cold_reads=[*cold_load_commands(slot),"execute if entity "+bound["snapshot"]["actors"][0]["uuid"]]
     for c in calls[arm_index+1:]:
-        if c["command"] in cold_load_commands:
+        if c["command"] in cold_reads or c["command"] in cold_ticket_commands(slot) or c["command"]=="list":
             check(case.restart,"undeclared cold load query")
         else:
             check(c["command"].startswith((COMMAND+" ","hearthbound-village target ","hearthbound-village start","save-all flush","stop")),
@@ -774,7 +793,34 @@ def replay(directory,source,slot):
         check((COMMAND+f" inspect {slot} {context}",reopened) in replies and (COMMAND+" challenge-restart",challenge) in replies
               and reopened["pid"]!=bound["pid"] and reopened["state"]=="FENCED" and cold["bridge"]["fenced"] is True,
               "real cold JVM fence/challenge missing")
-        check(cold["actors"][0]["cargo"]==terminal["actors"][0]["cargo"] and cold["nodes"]==terminal["nodes"],"restart changed physical resources")
+        ticketed=read_json(out/"cold-tickets.json")
+        ready=read_json(out/"cold-process-ready.json");confirmed=read_json(out/"cold-process-confirmed.json")
+        process=ready["process"];list_sequence=ready["list_sequence"]
+        check(ready["schema"]=="ownership-cold-process-v1" and ready["world"]==confirmed["world"]==world
+              and ready["context"]==confirmed["context"]==context and process==confirmed["process"]
+              and process["pid"]==reopened["pid"]!=bound["pid"] and process["comm"]=="java"
+              and type(process["start_ticks"]) is int and process["start_ticks"]>0
+              and process["cwd"].startswith("/") and process["cwd"].endswith("/run")
+              and type(list_sequence) is int and arm_index+1<list_sequence<=len(calls)
+              and calls[list_sequence-1]["command"]=="list" and calls[list_sequence-1]["response"]==ready["list_response"]
+              and "players online" in ready["list_response"].lower()
+              and sum(c["command"]=="list" for c in calls[arm_index+1:])==1,"cold pre-ticket JVM readiness identity missing")
+        if crash:check(process["cwd"]==killed["validated_java_cwd"],"cold JVM belongs to another fixture directory")
+        ticket_calls=[(i,c) for i,c in enumerate(calls) if i>arm_index and c["command"] in cold_ticket_commands(slot)]
+        inspect_index=next(i for i,c in enumerate(calls) if c["command"]==COMMAND+f" inspect {slot} {context}")
+        check(ticketed["world"]==world and ticketed["context"]==context and len(ticket_calls)==2
+              and [c["command"] for _,c in ticket_calls]==cold_ticket_commands(slot)
+              and list_sequence-1<ticket_calls[0][0]<ticket_calls[-1][0]<inspect_index
+              and ticketed["tickets"]==[dict(command=c["command"],response=c["response"]) for _,c in ticket_calls]
+              and all("force load" in c["response"].lower() for _,c in ticket_calls),"cold geometry was not prospectively ticketed")
+        check(all(list_sequence-1<i<inspect_index for i,c in enumerate(calls)
+                  if i>arm_index and c["command"] in cold_reads),"cold chunk/entity reads outside verified new-JVM readiness interval")
+        loaded=read_json(out/"cold-loaded.json")
+        check(loaded["world"]==world and loaded["context"]==context and loaded["actor"]==bound["snapshot"]["actors"][0]["uuid"]
+              and [r["command"] for r in loaded["observations"]]==cold_reads
+              and all("test passed" in row["response"].lower() and any(c["command"]==row["command"] and c["response"]==row["response"]
+                       for c in calls[ticket_calls[-1][0]+1:inspect_index]) for row in loaded["observations"]),"incomplete cold observed-chunk/enrolled-actor readiness")
+        check(cold["actors"][0]["cargo"]==terminal["actors"][0]["cargo"] and native_nodes(cold)==native_nodes(terminal),"restart changed physical resources")
         finalledger=out/"stopped/crop-ownership-v1/crop-ownership-v1.log"
         if slot=="ow-n18-missing":check(not finalledger.exists(),"missing journal recreated")
         elif slot=="ow-n18-corrupt":check(finalledger.read_bytes()==ledger+b"CORRUPT\n","corrupt prefix rewritten")
@@ -794,6 +840,7 @@ def replay(directory,source,slot):
                 old=(out/"initial-marker.dat").read_bytes()
                 check((out/"stopped/data/hearthbound_crop_ownership_v1.dat").read_bytes()==old
                       and nbt(out/"initial-marker.dat")["data"]["revision"]<marker_data["revision"],"rollback did not preserve actual older checkpoint")
+                model_agrees(cold["bridge"]["ownership"],parsed,restored=True)
         else:model_agrees(cold["bridge"]["ownership"],parsed,restored=True)
         saved_state(out/"stopped",cold,world)
     return dict(protocol=p["protocol"],source=source,slot=slot,case=case.case_id,world=world,
