@@ -1,0 +1,41 @@
+{
+  "ticket": 323,
+  "basis": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+  "source": "8157949a384bfb3a48d1104a791e34c814f58d07",
+  "tree": "fd5111c39d651ac523c5414f7b59c35d4c48950a",
+  "changed_paths": [
+    ".github/workflows/event-scheduler-contracts.yml",
+    "docs/C14_CROP_OWNERSHIP_CONTRACT.md",
+    "scripts/test-event-scheduler-contracts.py",
+    "src/main/java/dev/hearthbound/experiment/CropOwnership.java",
+    "src/test/java/dev/hearthbound/experiment/CropOwnershipTest.java"
+  ],
+  "unchanged_native_world_directory": true,
+  "native_callers": [],
+  "all_local_manifest_inputs_match_committed_blobs": true,
+  "input_hashes_verified": 49,
+  "source_sha256": {
+    ".github/workflows/event-scheduler-contracts.yml": "f3ff2638b0693e156ac6e3fd5ac833305cddf50f9cf47becad4bcc9f4175930c",
+    "docs/C14_CROP_OWNERSHIP_CONTRACT.md": "4a664fafe99d0ea7d0fdaa44be0cf32bb28bc807bdb2cb63dd1d4db0923d5b10",
+    "scripts/test-event-scheduler-contracts.py": "7f33eb6ea4766a6932a374ff1368c6bf39684656351f268f6bfcb707a82442a4",
+    "src/main/java/dev/hearthbound/experiment/CropOwnership.java": "2c2868a2b3d8ed4147486703b399ae17df09751c7aaa1f69ba4abb95d2798e1f",
+    "src/test/java/dev/hearthbound/experiment/CropOwnershipTest.java": "e8e51cf37e124915a5baf06b69123c6a721a7f5c578833c3cda329facbe6948d"
+  },
+  "review": {
+    "model_implementation": "ownership_scheduler_audit",
+    "independent_tests": "ownership_worker_audit",
+    "independent_contract_review": "ownership_reference_review",
+    "findings_fixed": [
+      "same-tick retry after event refusal; refusal now retained across restart",
+      "foreign refusal context transplant; refusal now binds full expected context"
+    ],
+    "remaining_limits": [
+      "standalone semantic model only",
+      "caller-attested evidence not authenticated",
+      "single native arbiter and complete legacy custody mapping absent",
+      "native persistence and cross-store save rollback fence absent",
+      "real tick and mutation-authority checks remain bridge obligations",
+      "no native coexistence worlds executed"
+    ]
+  }
+}

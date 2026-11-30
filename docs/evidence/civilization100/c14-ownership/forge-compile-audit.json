@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "ticket": 323,
+  "source": "8157949a384bfb3a48d1104a791e34c814f58d07",
+  "source_tree": "fd5111c39d651ac523c5414f7b59c35d4c48950a",
+  "workflow_run": 46356069224,
+  "job": 141640332539,
+  "attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "checkout_commit": "aebea6e1ed24ae7a8a796a451aa5fc303c518573",
+  "checkout_tree": "fd5111c39d651ac523c5414f7b59c35d4c48950a",
+  "tree_equal_to_head": true,
+  "command": "gradle --no-daemon compileJava",
+  "log_sha256": "6fc833603fbf9fc2f3787c7f13834509c31220b77e7a45380b1528c5a0bf7cd7",
+  "native_coexistence_executed": false,
+  "scope": "Actual Forge compilation only; workflow status, raw compile log, checkout commit and Git tree identity independently checked."
+}
