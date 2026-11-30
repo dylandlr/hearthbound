@@ -40,6 +40,7 @@ public final class HearthboundMod {
             CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
             dev.hearthbound.world.CropPublicationProbe.register(dispatcher);
             dev.hearthbound.world.CropTickWitness.register(dispatcher);
+            dev.hearthbound.world.CropActorProbe.register(dispatcher);
             dispatcher.register(Commands.literal("hearthbound")
                     .then(Commands.literal("perception_watch")
                             .requires(source -> source.hasPermission(2))

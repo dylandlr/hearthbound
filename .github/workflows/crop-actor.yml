@@ -1,0 +1,59 @@
+name: Native crop actor method boundary
+on:
+  push:
+    branches: ['feature/C14-02-native-context']
+    paths:
+      - '.github/workflows/crop-actor.yml'
+      - 'src/main/java/dev/hearthbound/world/CropActorProbe.java'
+      - 'scripts/*crop_actor*.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [physical-23001-treatment, physical-23001-sham, physical-23001-noevent]
+    env:
+      HEARTHBOUND_EXPECTED_COMMIT: ${{ github.sha }}
+      HEARTHBOUND_TICK_SLOT: ${{ matrix.slot }}
+      HEARTHBOUND_CROP_ACTOR_PROBE: '1'
+      SLOT: ${{ matrix.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Record prospective slot
+        run: |
+          mkdir actor-plan
+          printf '%s %s %s %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$SLOT" > actor-plan/slot.txt
+      - name: Verify privacy architecture and imports
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_crop_actor*.py' -v
+          python3 scripts/run_crop_actor_probe.py --help
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - run: python3 scripts/run_forge_build_preflight.py --output actor-build
+      - name: Run native observer fixture
+        run: |
+          set -o pipefail
+          python3 -u scripts/run_crop_actor_probe.py "$SLOT" actor-evidence | tee actor-rcon.log
+      - name: Independently replay recorded native observations
+        run: python3 scripts/run_crop_actor_probe.py "$SLOT" actor-evidence --replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actor-${{ matrix.slot }}
+          path: |
+            actor-plan/
+            actor-build/
+            actor-evidence/
+            actor-rcon.log
