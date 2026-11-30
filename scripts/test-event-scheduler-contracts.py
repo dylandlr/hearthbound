@@ -54,7 +54,8 @@ def main():
         "replay_crop_crash_boundary.py", "test_event_scheduler_crop_crash_replay.py",
         "test-event-scheduler-contracts.py")]
     tracked_inputs += [root / "docs/C14_EVENT_SCHEDULER_CONTRACT.md", root / "docs/C14_SEEDED_SCENARIO_CONTRACT.md",
-                       root / "docs/C14_CROP_FIXTURE_CONTEXT.md", root / "docs/C00_03_CROP_RECOVERY.md"]
+                       root / "docs/C14_CROP_FIXTURE_CONTEXT.md", root / "docs/C00_03_CROP_RECOVERY.md",
+                       root / "docs/C14_CROP_OWNERSHIP_CONTRACT.md"]
     fixtures = sorted((root / "tests/fixtures/event_scheduler").glob("*"))
     fixtures += sorted((root / "tests/fixtures/event_scenarios").glob("*"))
     fixtures += sorted((root / "tests/fixtures/crop_context").glob("*"))
@@ -71,7 +72,7 @@ def main():
         "native_scope_enforcement_tested": False, "native_sham_state_preservation_tested": False,
         "stages": [{"name": name, "status": "not_run", "exit_code": None}
                    for name in ("compile_java17", "java_contracts", "java_scenario_contracts", "python_and_cross_language_contracts",
-                                "java_crop_reservations")],
+                                "java_crop_reservations", "java_crop_ownership")],
     }
 
     def save():
@@ -118,6 +119,7 @@ def main():
                  "-p", "test_event_scheduler*.py", "-v"],
                 [java, "-ea", "-cp", output, "dev.hearthbound.world.CropReservationsTest",
                  str(root / "tests/fixtures/crop_context/eight-plots.config"), output],
+                [java, "-ea", "-cp", output, "dev.hearthbound.experiment.CropOwnershipTest"],
             ]
             env = dict(os.environ, HEARTHBOUND_EVENT_JAVA_CLASSPATH=output)
             for index, command in enumerate(commands):
@@ -129,7 +131,7 @@ def main():
             exit_code = 1
             print(manifest["error"], file=sys.stderr)
             return exit_code
-        print("PASS delivery, seeded scenario and crop fixture Python, Java, and cross-language contracts; Forge not executed")
+        print("PASS delivery, seeded scenario, crop fixture and standalone ownership contracts; Forge not executed")
         return 0
     except Exception as error:
         exit_code = 1

@@ -16,6 +16,7 @@ on:
       - 'tests/fixtures/crop_context/**'
       - 'docs/C14_CROP_FIXTURE_CONTEXT.md'
       - 'docs/C00_03_CROP_RECOVERY.md'
+      - 'docs/C14_CROP_OWNERSHIP_CONTRACT.md'
       - 'docs/C14_SEEDED_SCENARIO_CONTRACT.md'
       - '.github/workflows/event-scheduler-contracts.yml'
   push:
@@ -34,6 +35,7 @@ on:
       - 'tests/fixtures/crop_context/**'
       - 'docs/C14_CROP_FIXTURE_CONTEXT.md'
       - 'docs/C00_03_CROP_RECOVERY.md'
+      - 'docs/C14_CROP_OWNERSHIP_CONTRACT.md'
       - 'docs/C14_SEEDED_SCENARIO_CONTRACT.md'
       - '.github/workflows/event-scheduler-contracts.yml'
   workflow_dispatch:
