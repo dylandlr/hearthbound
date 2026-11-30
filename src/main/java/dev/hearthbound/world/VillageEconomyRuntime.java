@@ -9,6 +9,7 @@ import dev.hearthbound.civilization.NeedServiceKernel.Scope;
 import dev.hearthbound.civilization.VillageWorkPolicy;
 import dev.hearthbound.civilization.VillageWorkPolicy.Kind;
 import dev.hearthbound.civilization.VillageWorkPolicy.Offer;
+import java.nio.file.Files;
 import java.util.*;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -23,7 +24,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.AABB;
 
 /** Renewable food economy: private observations -> contextual choice -> native skill.
  * All citizens have every capability. No role quotas or shared actor stock board.
@@ -98,6 +102,47 @@ public final class VillageEconomyRuntime {
     }
     static Data data(ServerLevel level){Data d=level.getDataStorage().computeIfAbsent(Data::load,Data::new,STORE);UUID world=HearthboundWorldIdentity.get(level);
         if(d.world==null)d.world=world;else if(!d.world.equals(world))d.failure="FOREIGN_WORLD";return d;}
+    /** The dedicated crop fixture requires exclusive use and zero participating citizens. */
+    static String inspectCropFixture(ServerLevel level, AABB guard) {
+        if (level.dimension() != Level.OVERWORLD) return "CUSTODY_CONTEXT";
+        Data existing = level.getDataStorage().get(Data::load, STORE);
+        if (existing == null) {
+            // SavedData.get can also return null for a file that could not be decoded.
+            var file = level.getServer().getWorldPath(LevelResource.ROOT).resolve("data/" + STORE + ".dat");
+            if (!Files.notExists(file)) return "CUSTODY_UNREADABLE";
+        } else {
+            if (existing.world == null || !existing.world.equals(HearthboundWorldIdentity.peek(level))
+                    || !existing.failure.isEmpty()) return "CUSTODY_UNRESOLVED";
+            if (!existing.leases.isEmpty()) return "CUSTODY_LEASE";
+            for (UUID id : existing.citizens) {
+                if (!(level.getEntity(id) instanceof Villager citizen) || !citizen.isAlive())
+                    return "CUSTODY_UNRESOLVED";
+                if (hasWorkOrCargo(citizen)) return "CUSTODY_WORK";
+            }
+            if (existing.enabled || existing.draining) return "CUSTODY_RUNNING";
+            if (!existing.citizens.isEmpty()) return "CUSTODY_VILLAGER";
+            for (District district : existing.districts) {
+                for (long crop : district.crops()) {
+                    if (guard.contains(BlockPos.of(crop).getCenter())) return "CUSTODY_DISTRICT";
+                }
+            }
+        }
+        // Count physical villagers even if their saved economy registration is absent.
+        var present = level.getEntitiesOfClass(Villager.class, guard);
+        if (present.stream().anyMatch(VillageEconomyRuntime::hasWorkOrCargo)) return "CUSTODY_WORK";
+        return present.isEmpty() ? "ADMITTED" : "CUSTODY_VILLAGER";
+    }
+
+    private static boolean hasWorkOrCargo(Villager citizen) {
+        // Forge's persistent-data getter can create an empty compound on an unmarked villager.
+        if (!citizen.saveWithoutId(new CompoundTag()).contains("ForgeData", Tag.TAG_COMPOUND)) return false;
+        var state = memory(citizen);
+        String phase = state.getString("phase");
+        return state.getBoolean("active") || (!phase.isEmpty() && !phase.equals("IDLE"))
+                || state.contains("cargo") || state.contains(ServiceProductionBridge.CARGO)
+                || SableHauling.active(citizen);
+    }
+
     static Scope scope(Data d,ServerLevel level){return new Scope(d.world,level.dimension().location().toString());}
     static CompoundTag memory(Villager v){return v.getPersistentData().getCompound(KEY);}
     public static boolean controls(Villager v){return v.getPersistentData().getCompound(KEY).getBoolean("enrolled");}
@@ -127,6 +172,7 @@ public final class VillageEconomyRuntime {
         UUID job=m.getUUID("optionId");d.leases.entrySet().removeIf(e->e.getValue().equals(job));m.putBoolean("active",false);m.putString("phase","IDLE");m.putLong("until",now+(completed?20:60));
         if(!completed)d.cooldowns.computeIfAbsent(v.getUUID(),x->new HashMap<>()).put(offer.id(),now+100);
         m.remove("reason");v.setCustomName(Component.literal(m.getString("name")+" · idle"));stopMotion(v);d.setDirty();
+        CropOwnershipBridge.afterWorkerSettlement(d,level,v,job);
     }
     static Map<Long,Known> book(Data d,UUID id){return d.books.computeIfAbsent(id,x->new LinkedHashMap<>());}
     static Known known(Data d,UUID id,long p,long now){Known k=book(d,id).get(p);return k!=null&&now>=k.fact.tick&&now-k.fact.tick<=TTL?k:null;}
@@ -194,9 +240,12 @@ public final class VillageEconomyRuntime {
         m.remove(ServiceProductionBridge.PHASE);m.remove(ServiceProductionBridge.CARGO);m.remove("cargo");
         event(d,level,"WORK_STARTED",v).add("offer",GSON.toJsonTree(chosen));v.setCustomName(Component.literal(m.getString("name")+" · "+chosen.kind().name().toLowerCase(Locale.ROOT).replace('_',' ')));
         if(chosen.kind()==Kind.WAIT||chosen.kind()==Kind.OBSERVE)return;
-        var locks=locks(chosen,district(d,m));if(locks.stream().anyMatch(d.leases::containsKey)){settle(d,level,v,false,"","RESOURCE_RESERVED");return;}locks.forEach(k->d.leases.put(k,id));d.setDirty();
+        var locks=locks(chosen,district(d,m));if(locks.stream().anyMatch(d.leases::containsKey)){settle(d,level,v,false,"","RESOURCE_RESERVED");return;}
+        if(!CropOwnershipBridge.acquireWorker(d,level,v,chosen)){settle(d,level,v,false,"","RESOURCE_RESERVED");return;}
+        locks.forEach(k->d.leases.put(k,id));d.setDirty();
     }
     static boolean tick(ServerLevel level,Villager v){if(!controls(v))return false;Data d=data(level);CompoundTag m=memory(v);
+        if(!CropOwnershipBridge.workerAllowed(level)||!CropOwnershipProbe.workerTickAllowed(level,v)){stopMotion(v);return true;}
         if(!d.failure.isEmpty()||!d.citizens.contains(v.getUUID())){stopMotion(v);return true;}
         if(m.getBoolean("active")&&(!m.hasUUID("session")||!m.getUUID("session").equals(d.session))){hold(d,level,v,"RESTORED_WORK_REQUIRES_REVIEW");return true;}
         if("HELD".equals(m.getString("phase"))){stopMotion(v);return true;}
@@ -212,7 +261,7 @@ public final class VillageEconomyRuntime {
             if(SableHauling.active(v)||m.contains("cargo")||m.contains(ServiceProductionBridge.CARGO)){hold(d,level,v,"ORPHANED_CUSTODY");return true;}
             if(d.draining){stopMotion(v);return true;}
             if(now>=m.getLong("until"))choose(d,level,v);
-        }catch(RuntimeException invalid){hold(d,level,v,"WORK_BOUNDARY: "+invalid.getClass().getSimpleName()+": "+invalid.getMessage());}return true;
+        }catch(RuntimeException invalid){CropOwnershipBridge.workerFailed(level,v);hold(d,level,v,"WORK_BOUNDARY: "+invalid.getClass().getSimpleName()+": "+invalid.getMessage());}return true;
     }
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher){dispatcher.register(Commands.literal("hearthbound-village").requires(s->s.hasPermission(2))
         .then(Commands.literal("district").then(Commands.argument("origin",BlockPosArgument.blockPos()).executes(c->configure(c.getSource(),BlockPosArgument.getBlockPos(c,"origin")))))

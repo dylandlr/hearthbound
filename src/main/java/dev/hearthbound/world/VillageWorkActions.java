@@ -44,27 +44,36 @@ final class VillageWorkActions {
         switch(kind){case HARVEST_REPLANT->farm(d,level,actor,s);case MILL_FLOUR->mill(d,level,actor,s);case PREPARE_DOUGH->craft(d,level,actor,s);case BAKE_BREAD->bake(d,level,actor,s);case REFILL_WATER->water(d,level,actor,s);case EAT_BREAD->eat(d,level,actor,s);default->throw new IllegalStateException("Unknown native work");}
     }
     private static boolean pickup(Data d,ServerLevel level,Villager v,long position,String item,String next){
-        BlockPos p=BlockPos.of(position);if(!go(v,p))return false;CompoundTag m=memory(v);var proof=VillageInventory.take(level,v,m,p,item);
+        BlockPos p=BlockPos.of(position);if(!go(v,p))return false;
+        if(!CropOwnershipProbe.allowWorkerMutation(level,v,"pickup"))return false;
+        CompoundTag m=memory(v);var proof=VillageInventory.take(level,v,m,p,item);
         if(proof==null){if(!m.contains("cargo"))settle(d,level,v,false,"","INPUT_NOT_AVAILABLE");else hold(d,level,v,"INPUT_CHANGED_WITH_OWNED_CARGO");return false;}
-        witness(d,level,v,"ITEM_PICKED_UP",proof);m.putString("phase",next);return true;
+        witness(d,level,v,"ITEM_PICKED_UP",proof);m.putString("phase",next);CropOwnershipProbe.afterWorkerMutation(level,v,"pickup");return true;
     }
     private static boolean deliver(Data d,ServerLevel level,Villager v,long position,String only,String next){
-        BlockPos p=BlockPos.of(position);if(!go(v,p))return false;CompoundTag m=memory(v);var proof=VillageInventory.put(level,v,m,p,only);
+        BlockPos p=BlockPos.of(position);if(!go(v,p))return false;
+        if(!CropOwnershipProbe.allowWorkerMutation(level,v,"deliver"))return false;
+        CompoundTag m=memory(v);var proof=VillageInventory.put(level,v,m,p,only);
         if(proof==null){hold(d,level,v,"DESTINATION_FULL_CARGO_RETAINED");return false;}witness(d,level,v,"ITEMS_DELIVERED",proof);m.putString("phase",next);return true;
     }
     private static String receipt(Data d,Villager v,String process){return d.world+"|"+process+"|"+memory(v).getUUID("optionId");}
     private static void farm(Data d,ServerLevel level,Villager v,District s){CompoundTag m=memory(v);BlockPos crop=BlockPos.of(m.getLong("auxiliary"));
         switch(m.getString("phase")){
             case "FARM_SEED"->{var state=level.getBlockState(crop);if(!state.is(Blocks.WHEAT)||!((CropBlock)state.getBlock()).isMaxAge(state)){settle(d,level,v,false,"","CROP_NO_LONGER_MATURE");return;}pickup(d,level,v,s.depot(),SEED,"FARM_CROP");}
-            case "FARM_CROP"->{if(!go(v,crop))return;var state=level.getBlockState(crop);
-                if(!state.is(Blocks.WHEAT)||!((CropBlock)state.getBlock()).isMaxAge(state)||!level.getBlockState(crop.below()).is(Blocks.FARMLAND)){m.putString("phase","FARM_RETURN_SEED");return;}
+            case "FARM_CROP"->{if(!go(v,crop))return;var state=level.getBlockState(crop);var support=level.getBlockState(crop.below());
+                if(!state.is(Blocks.WHEAT)||!((CropBlock)state.getBlock()).isMaxAge(state)||!support.is(Blocks.FARMLAND)){m.putString("phase","FARM_RETURN_SEED");return;}
                 if(VillageInventory.cargoContents(m).getOrDefault(SEED,0)!=1)throw new IllegalStateException("Replant seed custody mismatch");
                 var drops=Block.getDrops(state,level,crop,null,v,ItemStack.EMPTY);var counts=new LinkedHashMap<String,Integer>();
                 for(ItemStack drop:drops){if(!drop.is(Items.WHEAT)&&!drop.is(Items.WHEAT_SEEDS))throw new IllegalStateException("Unexpected crop loot");counts.merge(VillageInventory.id(drop),drop.getCount(),Integer::sum);}
                 if(counts.getOrDefault(WHEAT,0)!=1)throw new IllegalStateException("Unsupported native crop yield");
+                if(!CropOwnershipProbe.allowWorkerMutation(level,v,"crop-remove"))return;
+                CropOwnershipBridge.beforeWorkerMutation(level,v,crop,crop.below());
+                if(!level.getBlockState(crop).equals(state)||!level.getBlockState(crop.below()).equals(support))throw new IllegalStateException("Crop changed during ownership witness");
                 m.putString("phase","HARVESTING");
                 if(!level.setBlockAndUpdate(crop,Blocks.AIR.defaultBlockState()))throw new IllegalStateException("Crop removal refused");
                 for(ItemStack drop:drops)VillageInventory.add(m,drop);
+                CropOwnershipBridge.beforeWorkerMutation(level,v,crop,crop.below());
+                if(!level.getBlockState(crop).isAir()||!level.getBlockState(crop.below()).equals(support))throw new IllegalStateException("Crop changed before owned replant");
                 VillageInventory.consume(m,SEED,1);
                 if(!level.setBlockAndUpdate(crop,Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE,0)))throw new IllegalStateException("Native replant failed");
                 witness(d,level,v,"HARVEST_REPLANT_VERIFIED",Map.of("crop",crop.asLong(),"before_age",7,"after_age",level.getBlockState(crop).getValue(CropBlock.AGE),"native_drops",counts,"seed_consumed",1,"cargo",VillageInventory.cargoContents(m),"receipt",receipt(d,v,"harvest")));

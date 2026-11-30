@@ -1,0 +1,76 @@
+name: Native crop physical effects
+on:
+  push:
+    branches: ['feature/C14-02-native-context']
+    paths:
+      - 'src/main/java/dev/hearthbound/world/Crop*.java'
+      - 'scripts/run_crop_tick_witness.py'
+      - 'scripts/run_crop_treatment.py'
+      - 'scripts/*crop_crash*.py'
+      - 'scripts/crop_treatment_evidence.py'
+      - 'scripts/run_cf07_native.py'
+      - '.github/workflows/crop-treatment.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        slot:
+          - physical-23001-crash-before-write
+          - physical-23001-crash-before-after
+          - physical-23001-treatment
+          - physical-23001-sham
+          - physical-23001-noevent
+          - physical-23002-treatment
+          - physical-23002-sham
+          - physical-23002-noevent
+          - physical-23001-cut-0
+          - physical-23001-cut-1
+          - physical-23001-cut-3
+          - physical-23001-drift
+          - physical-23001-crash-1
+    env:
+      HEARTHBOUND_EXPECTED_COMMIT: ${{ github.sha }}
+      HEARTHBOUND_TICK_SLOT: ${{ matrix.slot }}
+      SLOT: ${{ matrix.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Record prospective slot before setup
+        run: |
+          mkdir -p tick-plan
+          echo "$GITHUB_SHA $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT $SLOT" > tick-plan/slot.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - name: Compile exact Forge sources
+        run: python3 scripts/run_forge_build_preflight.py --output tick-build --log tick-build.log
+      - name: Observe physical effects and quarantine partial trials
+        run: |
+          set -o pipefail
+          python3 -u scripts/run_crop_treatment.py "$SLOT" treatment-evidence | tee treatment-rcon.log
+      - name: Replay interrupted START from the retained evidence
+        if: matrix.slot == 'physical-23001-crash-before-write' || matrix.slot == 'physical-23001-crash-before-after'
+        run: |
+          python3 scripts/replay_crop_crash_boundary.py treatment-evidence \
+            --source "$GITHUB_SHA" --slot "$SLOT" --transcript treatment-rcon.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: treatment-${{ matrix.slot }}
+          path: |
+            tick-plan/
+            tick-build/
+            tick-build.log
+            treatment-evidence/
+            treatment-rcon.log

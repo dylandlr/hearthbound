@@ -1,0 +1,58 @@
+name: Native crop worker sensing prerequisite
+on:
+  push:
+    branches: ['feature/C14-02-native-context']
+    paths:
+      - '.github/workflows/crop-worker.yml'
+      - 'src/main/java/dev/hearthbound/world/CropWorkerProbe.java'
+      - 'scripts/*crop_worker*.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [worker-loaded-treatment, worker-loaded-sham, worker-stale-unloaded]
+    env:
+      HEARTHBOUND_EXPECTED_COMMIT: ${{ github.sha }}
+      HEARTHBOUND_CROP_WORKER_PROBE: '1'
+      SLOT: ${{ matrix.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Record prospective slot
+        run: |
+          mkdir worker-plan
+          printf '%s %s %s %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$SLOT" > worker-plan/slot.txt
+      - name: Verify worker boundaries and imports
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_crop_worker*.py' -v
+          python3 scripts/run_crop_worker_probe.py --help
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - run: python3 scripts/run_forge_build_preflight.py --output worker-build
+      - name: Run ordinary worker fixture
+        run: |
+          set -o pipefail
+          python3 -u scripts/run_crop_worker_probe.py "$SLOT" worker-evidence | tee worker-rcon.log
+      - name: Independently replay worker evidence
+        run: python3 scripts/run_crop_worker_probe.py "$SLOT" worker-evidence --replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: worker-${{ matrix.slot }}
+          path: |
+            worker-plan/
+            worker-build/
+            worker-evidence/
+            worker-rcon.log

@@ -480,6 +480,7 @@ public final class PrivateCommunicationTrial {
 
     @SubscribeEvent public static void levelTick(TickEvent.LevelTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) return;
+        CropTickWitness.mark(level, "communication");
         Trial trial = TRIALS.get(level);
         if (trial == null || !(trial.status.equals("SCHEDULED") || trial.status.equals("RUNNING"))) return;
         try {

@@ -1,0 +1,57 @@
+name: Native sham transition recovery
+on:
+  push:
+    branches: ['feature/C14-02-native-context']
+    paths:
+      - 'src/main/java/dev/hearthbound/world/CropTickWitness.java'
+      - 'src/main/java/dev/hearthbound/world/CropPreflight.java'
+      - 'src/main/java/dev/hearthbound/world/CropPublicationProbe.java'
+      - 'scripts/run_crop_sham.py'
+      - 'scripts/crop_tick_evidence.py'
+      - '.github/workflows/crop-sham.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [sham-preflight, sham-nominal, sham-start-capture, sham-start-receipt, sham-start-ack, sham-end-capture, sham-end-receipt, sham-end-ack]
+    env:
+      HEARTHBOUND_EXPECTED_COMMIT: ${{ github.sha }}
+      HEARTHBOUND_TICK_SLOT: ${{ matrix.slot }}
+      SLOT: ${{ matrix.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Record prospective slot before setup
+        run: |
+          mkdir -p tick-plan
+          echo "$GITHUB_SHA $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT $SLOT" > tick-plan/slot.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - name: Compile exact Forge sources
+        run: python3 scripts/run_forge_build_preflight.py --output tick-build --log tick-build.log
+      - name: Read native level-END boundaries and persist independent receipts
+        run: |
+          set -o pipefail
+          python3 -u scripts/run_crop_sham.py "$SLOT" sham-evidence | tee tick-rcon.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sham-${{ matrix.slot }}
+          path: |
+            tick-plan/
+            tick-build/
+            tick-build.log
+            sham-evidence/
+            tick-rcon.log

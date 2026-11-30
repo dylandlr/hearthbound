@@ -1,0 +1,55 @@
+name: CF-07 native crop publication recovery
+on:
+  push:
+    branches: ['feature/C14-02-native-context']
+    paths:
+      - 'src/main/java/dev/hearthbound/world/CropPublicationProbe.java'
+      - 'src/main/java/dev/hearthbound/world/CropReservations.java'
+      - 'scripts/run_cf07_native.py'
+      - '.github/workflows/cf07-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interruption:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [before-incomplete, after-incomplete, before-sidecar, after-sidecar, before-journal, after-journal, before-ready, after-ready, reservation-claim-cut]
+    env:
+      HEARTHBOUND_EXPECTED_COMMIT: ${{ github.sha }}
+      HEARTHBOUND_TICK_SLOT: ${{ matrix.slot }}
+      SLOT: ${{ matrix.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Record prospective slot before setup
+        run: |
+          mkdir -p cf07-plan
+          echo "$GITHUB_SHA $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT $SLOT" > cf07-plan/slot.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - name: Compile exact Forge sources
+        run: python3 scripts/run_forge_build_preflight.py --output cf07-build --log cf07-build.log
+      - name: Interrupt native publication and inspect on cold restart
+        run: |
+          set -o pipefail
+          python3 -u scripts/run_cf07_native.py "$SLOT" cf07-evidence | tee cf07-rcon.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cf07-${{ matrix.slot }}
+          path: |
+            cf07-plan/
+            cf07-build/
+            cf07-build.log
+            cf07-evidence/
+            cf07-rcon.log

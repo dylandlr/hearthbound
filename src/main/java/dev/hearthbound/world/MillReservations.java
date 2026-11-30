@@ -100,6 +100,7 @@ public final class MillReservations extends SavedData {
 
     /** Non-mill destinations don't require an exclusive reservation. */
     public static boolean acquireIfMill(ServerLevel level, BlockPos pos, UUID job, UUID citizen) {
+        if (!CropOwnershipBridge.allowNativeClaim(level, pos, citizen)) return false;
         if (!isMill(level, pos)) return true;
         MillReservations data = get(level);
         if (data.released.containsKey(job)) return false;
@@ -214,6 +215,33 @@ public final class MillReservations extends SavedData {
 
     public static boolean held(ServerLevel level, BlockPos pos) {
         return get(level).leases.containsKey(pos.asLong());
+    }
+
+    /** Existing reservations only; tainted or unreadable stores require review. */
+    static Map<Long, Reservation> ownershipSnapshot(ServerLevel level) {
+        var path = level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("data/" + KEY + ".dat");
+        if (!java.nio.file.Files.notExists(path)) {
+            try {
+                if (!java.nio.file.Files.isRegularFile(path, java.nio.file.LinkOption.NOFOLLOW_LINKS) || java.nio.file.Files.size(path) > 16 * 1024 * 1024) throw new IllegalStateException("Invalid mill store file");
+                CompoundTag disk=net.minecraft.nbt.NbtIo.readCompressed(path.toFile()).getCompound("data");
+                var active=new java.util.HashSet<UUID>();
+                for(String key:java.util.List.of("reservations","released","tainted")) {
+                    if(!disk.contains(key,Tag.TAG_LIST))throw new IllegalStateException("Missing native mill history");
+                    ListTag rows=disk.getList(key,Tag.TAG_COMPOUND);
+                    if(rows.size()!=((ListTag)disk.get(key)).size()||rows.size()>4096)throw new IllegalStateException("Invalid native mill history");
+                    var jobs=new java.util.HashSet<UUID>();var positions=new java.util.HashSet<Long>();
+                    for(int i=0;i<rows.size();i++) {CompoundTag row=rows.getCompound(i);
+                        if(!row.hasUUID("job")||!jobs.add(row.getUUID("job"))||(!key.equals("tainted")&&!row.contains("position",Tag.TAG_LONG)))throw new IllegalStateException("Malformed native mill history");
+                        if(key.equals("reservations")){if(!row.hasUUID("citizen")||!positions.add(row.getLong("position")))throw new IllegalStateException("Malformed native mill owner");active.add(row.getUUID("job"));}
+                        else if(key.equals("released")&&active.contains(row.getUUID("job")))throw new IllegalStateException("Active and released native mill job");
+                    }
+                }
+            }catch(java.io.IOException bad){throw new IllegalStateException("Unreadable native mill reservations",bad);}
+        }
+        MillReservations existing = level.getDataStorage().get(MillReservations::load, KEY);
+        if (existing == null && !java.nio.file.Files.notExists(path)) throw new IllegalStateException("Unreadable native mill reservations");
+        if (existing != null && !existing.tainted.isEmpty()) throw new IllegalStateException("Tainted native mill custody");
+        return existing == null ? Map.of() : Map.copyOf(existing.leases);
     }
 
     public static boolean isTainted(ServerLevel level, UUID job) {

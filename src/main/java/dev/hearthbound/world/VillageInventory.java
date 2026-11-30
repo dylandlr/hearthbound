@@ -35,7 +35,11 @@ final class VillageInventory {
         Container c=container(level,source);var before=contents(c);if(before.getOrDefault(item,0)<1)return null;
         String previous=m.getString("phase");m.putString("phase","EXTRACTING");
         ItemStack taken=ItemStack.EMPTY;
-        for(int i=0;i<c.getContainerSize();i++)if(!c.getItem(i).isEmpty()&&id(c.getItem(i)).equals(item)){taken=c.removeItem(i,1);add(m,taken);break;}
+        for(int i=0;i<c.getContainerSize();i++)if(!c.getItem(i).isEmpty()&&id(c.getItem(i)).equals(item)){
+            ItemStack expected=c.getItem(i).copy();CropOwnershipBridge.beforeWorkerMutation(level,actor,source);
+            if(container(level,source)!=c||!sameStack(c.getItem(i),expected))throw new IllegalStateException("Pickup slot changed during ownership check");
+            taken=c.removeItem(i,1);add(m,taken);break;
+        }
         c.setChanged();var after=contents(c);var expected=new LinkedHashMap<>(before);expected.compute(item,(k,v)->v==1?null:v-1);
         if(taken.getCount()!=1||!id(taken).equals(item)||!after.equals(expected))throw new IllegalStateException("Native pickup conservation failed");
         m.putString("phase",previous);return Map.of("site",source.asLong(),"item",item,"before",before,"after",after,"units",1);
@@ -52,12 +56,16 @@ final class VillageInventory {
         for(var s:all)if(only==null||id(s).equals(only))for(int i=0;i<c.getContainerSize()&&!s.isEmpty();i++){
             ItemStack present=c.getItem(i);if(!c.canPlaceItem(i,s)||(!present.isEmpty()&&!ItemStack.isSameItemSameTags(present,s)))continue;
             int n=Math.min(s.getCount(),Math.min(c.getMaxStackSize(),s.getMaxStackSize())-present.getCount());if(n<=0)continue;
-            ItemStack inserted=present.isEmpty()?s.copy():present.copy();inserted.setCount(present.getCount()+n);c.setItem(i,inserted);s.shrink(n);cargo(m,all);
+            ItemStack expected=present.copy();ItemStack inserted=present.isEmpty()?s.copy():present.copy();inserted.setCount(present.getCount()+n);
+            Tag cargoBefore=m.get("cargo")==null?null:m.get("cargo").copy();CropOwnershipBridge.beforeWorkerMutation(level,actor,destination);
+            if(container(level,destination)!=c||!sameStack(c.getItem(i),expected)||!java.util.Objects.equals(cargoBefore,m.get("cargo")))throw new IllegalStateException("Delivery custody changed during ownership check");
+            c.setItem(i,inserted);s.shrink(n);cargo(m,all);
         }
         c.setChanged();var after=contents(c);var expected=new LinkedHashMap<>(before);moved.forEach((k,n)->expected.merge(k,n,Integer::sum));
         if(!after.equals(expected))throw new IllegalStateException("Native delivery conservation failed");m.putString("phase",previous);
         return Map.of("site",destination.asLong(),"items",moved,"before",before,"after",after);
     }
+    private static boolean sameStack(ItemStack left,ItemStack right){return left.getCount()==right.getCount()&&ItemStack.isSameItemSameTags(left,right);}
     private static boolean fit(Container c,List<ItemStack> copies,ItemStack s){for(int i=0;i<copies.size()&&!s.isEmpty();i++){
         ItemStack p=copies.get(i);if(!c.canPlaceItem(i,s)||(!p.isEmpty()&&!ItemStack.isSameItemSameTags(p,s)))continue;
         int n=Math.min(s.getCount(),Math.min(c.getMaxStackSize(),s.getMaxStackSize())-p.getCount());if(n<=0)continue;
