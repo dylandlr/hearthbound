@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import struct
 import uuid
 import zlib
@@ -12,7 +13,7 @@ from crop_actor_evidence import packed
 from crop_treatment_evidence import strict_object
 
 SCHEMA = "hearthbound.crop-worker-probe.v1"
-PROTOCOL = "crop-worker-livingtick-v1"
+PROTOCOL = "crop-worker-livingtick-v2"
 SLOTS = ("worker-loaded-treatment", "worker-loaded-sham", "worker-stale-unloaded")
 PLOTS = ((2048,64,0),(2048,64,1),(2049,64,0),(2049,64,1))
 TARGETS = {packed(p) for p in PLOTS[:2]}
@@ -330,6 +331,70 @@ def verify_evidence(frames, stages, world, actor_id, slot):
                 scheduler_armed=False,harvest_performed=False)
 
 
+def verify_relocation(commands, plan, slot, world, actor_id, ticket_far=None, far=None):
+    """Bind the prospective relocation to ordered native commands and receipts."""
+    check(slot in SLOTS, "unknown worker relocation slot")
+    stale = slot == SLOTS[2]
+    expected = dict(strategy="vanilla-double-teleport-v1" if stale else "none",
+                    far_teleports=2 if stale else 0,near_initial_teleports=1,
+                    near_return_teleports=1 if stale else 0)
+    relocation = plan.get("relocation")
+    check(plan.get("protocol") == PROTOCOL and relocation == expected
+          and all(type(relocation[k]) is int for k in
+                  ("far_teleports","near_initial_teleports","near_return_teleports")),
+          "worker relocation plan/version")
+    check(all(row["sequence"] == i for i,row in enumerate(commands,1)), "relocation command sequence")
+    actor = "@e[type=minecraft:villager,tag=cf_worker,limit=1]"
+    near_command = f"tp {actor} 2056.5 64 0.5"
+    far_command = f"tp {actor} 2304.5 64 0.5"
+    teleports = [(i,row) for i,row in enumerate(commands)
+                 if re.search(r"(?:^|\s)(?:minecraft:)?(?:tp|teleport)(?:\s|$)",row["command"])]
+    expected_commands = [near_command,far_command,far_command,near_command] if stale else [near_command]
+    check([row["command"] for _,row in teleports] == expected_commands,
+          "unexpected worker relocation commands")
+    starts = [i for i,row in enumerate(commands) if row["command"] == "hearthbound-village start"]
+    check(len(starts) == 1 and teleports[0][0] < starts[0], "initial relocation must precede village start")
+    for _,row in teleports:
+        x = "2304.500000" if row["command"] == far_command else "2056.500000"
+        receipt = r"Teleported .+ to " + re.escape(x + ", 64.000000, 0.500000")
+        check(re.fullmatch(receipt,row["response"].strip()) is not None,
+              "native teleport success/coordinate receipt")
+    if not stale:
+        check(ticket_far is None and far is None, "loaded arm has far relocation evidence")
+        return
+    first,second = teleports[1][0],teleports[2][0]
+    check(second == first+1 and second+2 < len(commands), "far teleports must be consecutive")
+    ticket_row,snapshot_row = commands[second+1:second+3]
+    check(ticket_row["command"] == "hb-crop-worker reticket"
+          and snapshot_row["command"] == "hb-crop-worker snapshot", "far relocation/reticket order")
+    for row,artifact in ((ticket_row,ticket_far),(snapshot_row,far)):
+        raw = row["response"].strip()
+        check(raw.startswith("CFW ") and isinstance(artifact,dict), "missing far relocation artifact")
+        check(json.loads(raw[4:],object_pairs_hook=strict_object) == artifact,
+              "far relocation artifact differs from its raw receipt")
+        check(artifact.get("schema") == SCHEMA and artifact.get("status") == "OK"
+              and artifact.get("state") == "CAPTURING" and artifact.get("reason") == ""
+              and artifact.get("world") == world and artifact.get("uuid") == actor_id,
+              "far relocation world/actor/state binding")
+    check(ticket_far.get("operation") == "reticket" and ticket_far.get("ticketX") == 144
+          and ticket_far.get("ticketZ") == 0 and ticket_far.get("observationOnly") is True,
+          "far relocation ticket binding")
+    check(far.get("operation") == "snapshot" and far["snapshot"]["world"] == world
+          and far["snapshot"]["actor"]["uuid"] == actor_id
+          and tuple(far["snapshot"]["actor"][key] for key in ("x","y","z")) == FAR,
+          "far relocation snapshot binding")
+    mutation = "fill 2048 64 0 2048 64 1 minecraft:air replace"
+    changes = [i for i,row in enumerate(commands) if row["command"] == mutation]
+    removals = [i for i,row in enumerate(commands) if row["command"].startswith("forceload remove ")]
+    check(len(changes) == 1 and second+2 < changes[0] and removals
+          and all(second+2 < i for i in removals), "far snapshot must precede crop change/ticket removal")
+    initial_removals = ("forceload remove 2043 -9 2086 4","forceload remove 2304 0")
+    for command in initial_removals:
+        indices = [i for i,row in enumerate(commands) if row["command"] == command]
+        check(len(indices) == 1 and changes[0] < teleports[-1][0] and indices[0] < teleports[-1][0],
+              "return relocation must follow crop change and initial ticket removals")
+
+
 def replay(directory, source, slot):
     out = Path(directory)
     result = read(out/"result.json")
@@ -360,7 +425,8 @@ def replay(directory, source, slot):
           "native worker enrollment binding")
     verified = verify_evidence(frames,stages,result["world"],actor_id,slot)
     resources = read(out/"resources.json")
-    check(resources["build"]["source"] == source, "worker build source binding")
+    check(resources["build"]["source"] == source and resources["measurement"]["protocol"] == PROTOCOL,
+          "worker build source/protocol binding")
     root = Path(__file__).resolve().parent
     count = 0
     for name,digest in resources["measurement"].items():
@@ -371,6 +437,9 @@ def replay(directory, source, slot):
     check(count >= 2, "missing worker measurement hashes")
     commands = [json.loads(line,object_pairs_hook=strict_object) for line in (out/"commands.jsonl").read_text().splitlines()]
     check(all(c["sequence"] == i for i,c in enumerate(commands,1)), "raw command sequence")
+    verify_relocation(commands,plan,slot,result["world"],actor_id,
+                      read(out/"ticket-far.json") if slot == SLOTS[2] else None,
+                      read(out/"stages/far.json") if slot == SLOTS[2] else None)
     check(not any("hb-crop-actor" in c["command"] or "hb-tick" in c["command"]
                   or "hb-cf07" in c["command"] for c in commands), "unexpected scheduler/method-fixture command")
     operations = [c["command"] for c in commands]

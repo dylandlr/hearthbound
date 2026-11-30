@@ -18,7 +18,7 @@ from run_crop_tick_witness import check, persist
 from run_crop_treatment import inputs
 
 SLOTS = ("worker-loaded-treatment", "worker-loaded-sham", "worker-stale-unloaded")
-PROTOCOL = "crop-worker-livingtick-v1"
+PROTOCOL = "crop-worker-livingtick-v2"
 SEED = 23001
 ACTOR = "@e[type=minecraft:villager,tag=cf_worker,limit=1]"
 CROPS = [[x, 64, z] for x in (2048, 2049) for z in (0, 1)]
@@ -386,6 +386,9 @@ def trial(slot,out,source):
                         r.require("forceload add 2304 0", "force loaded")
                         wait_loaded(r,2304,64,0)
                         r.require(f"tp {ACTOR} 2304.5 64 0.5", "teleported")
+                        # Vanilla repeats its support check on this identical
+                        # relocation, clearing the old near support reference.
+                        r.require(f"tp {ACTOR} 2304.5 64 0.5", "teleported")
                         probe(r,"reticket",out/"ticket-far.json")
                         far = capture(r,out,"far")
                         crop_ticks = [row["known"]["fact"]["tick"] for row in far["actor"]["book"]
@@ -443,7 +446,11 @@ def run(slot,out,source):
     check(os.environ.get("HEARTHBOUND_CROP_WORKER_PROBE")=="1","worker probe flag missing")
     check(not os.environ.get("HEARTHBOUND_TICK_SLOT") and not os.environ.get("HEARTHBOUND_CROP_ACTOR_PROBE"),
           "competing crop experiment enabled")
+    relocation = dict(strategy="vanilla-double-teleport-v1" if slot=="worker-stale-unloaded" else "none",
+                      far_teleports=2 if slot=="worker-stale-unloaded" else 0,near_initial_teleports=1,
+                      near_return_teleports=1 if slot=="worker-stale-unloaded" else 0)
     plan = dict(protocol=PROTOCOL,source=source,slot=slot,slots=list(SLOTS),seed=SEED,geometry=GEOMETRY,
+                relocation=relocation,
                 policy="authored",food_target=0,keep_ticking=False,scheduler_armed=False,
                 mutation="native fill replaces two crops after initial actual LivingTick observations",
                 unloaded_interpretation="combined distant and unloaded condition; no isolated in-range unload claim")

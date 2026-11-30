@@ -43,6 +43,25 @@ pose alone cannot count as an unloaded observation. The worker's own chunk recei
 an explicit fixture force-tick ticket; reticketing acquires its new chunk before
 releasing only the old fixture ticket. Other tickets are not removed.
 
+### Version 2 relocation prerequisite
+
+Protocol `crop-worker-livingtick-v2` preregisters two consecutive, identical vanilla
+teleports to the far pose before reticketing. The second teleport clears a native
+support-position cache that can survive the first airborne teleport. In installed
+Minecraft 1.20.1, TeleportCommand calls setOnGround(true); checkSupportingBlock can
+retain the previous supporting position on the first empty result, then assign the
+empty result on the second. Native freezing checks can otherwise read the old
+support through getBlockStateOnLegacy and renew an UNKNOWN chunk ticket.
+
+This is a fixture relocation correction. It does not clear tickets directly or
+change the worker, sensor, observer, custody rules, far coordinates or 70-second
+unload deadline. The two success receipts, their order, exact coordinates, far
+ticket and subsequent far snapshot must be bound by offline replay. Loaded arms
+retain one initial near teleport; the stale arm also retains one near return.
+Old version 1 results and diagnostics stay attached to their original source and
+are not reclassified by this prospective correction. Native results must be
+recorded separately before claiming the revised prerequisite passes.
+
 ## Native evidence and independent oracle
 
 A gated probe listens at HIGHEST and LOWEST priorities around actual Forge
