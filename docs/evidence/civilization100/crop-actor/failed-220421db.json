@@ -1,0 +1,38 @@
+[
+  {
+    "slot": "physical-23001-noevent",
+    "world": "67eafd54-798e-4461-846a-aa13073f1e45",
+    "source": "220421dbafd029511f1c87b708d9ddf83b9f11de",
+    "status": "failed",
+    "error": "ValueError('private differential raw surface disagreement')",
+    "artifact_sha256": "cd1c75e59b35c98d5b6a3e4f9150ee06ed35ae042428792f1136cf188e46fa30",
+    "comparison_tick": 1081,
+    "run_id": 46340319042,
+    "artifact_id": 15342645307,
+    "archive_hash_verified": true
+  },
+  {
+    "slot": "physical-23001-sham",
+    "world": "1b4fd141-ea5c-4d36-8575-2f5f86e95dad",
+    "source": "220421dbafd029511f1c87b708d9ddf83b9f11de",
+    "status": "failed",
+    "error": "ValueError('private differential raw surface disagreement')",
+    "artifact_sha256": "883ebbf098edac4bac1e1028ca986123ec356c79f5e107270c8acaab19b0c32b",
+    "comparison_tick": 1083,
+    "run_id": 46340319042,
+    "artifact_id": 15341839058,
+    "archive_hash_verified": true
+  },
+  {
+    "slot": "physical-23001-treatment",
+    "world": "35ff5606-8bc7-45e7-80e3-84827567458e",
+    "source": "220421dbafd029511f1c87b708d9ddf83b9f11de",
+    "status": "failed",
+    "error": "ValueError('private differential raw surface disagreement')",
+    "artifact_sha256": "c02c678d7c10bdca24a826c8148cad78e48f1727c1370da5c8510054f047afe1",
+    "comparison_tick": 1082,
+    "run_id": 46340319042,
+    "artifact_id": 15341663453,
+    "archive_hash_verified": true
+  }
+]

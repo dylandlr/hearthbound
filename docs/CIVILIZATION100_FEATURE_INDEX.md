@@ -63,9 +63,9 @@ At [f108b69f on draft #355](https://github.com/dylandlr/hearthbound/commit/f108b
 
 **C14-02 native harvest verified, 29 November 2026.** The [corrected native run](https://github.com/dylandlr/hearthbound/actions/runs/46286522131) at `9fa541dd` passed six fresh worlds using the same 109 runtime JAR hashes. At seeds 23001 and 23002 respectively the treatment produced 4 wheat / 11 seeds and 4 wheat / 9 seeds. Sham and no-event each produced 8 wheat / 26 seeds at 23001 and 8 wheat / 21 seeds at 23002. All 84 scheduled observations, saved blocks and reported comparisons passed offline replay. A separate local treatment world produced 4 wheat / 11 seeds. The earlier verifier import failure remains recorded separately. [Report, raw archives and reproduction](C14_CROP_TREATMENT_VALIDATION.md#measured-harvest-in-six-native-worlds).
 
-**CF-19/20 method fixture underway at `b9851817`, 29 November 2026.** The isolated observer fixture and strict replay pass 26 local Linux tests. All three first-source native worlds compiled but failed a pre-START comparison because the outer JSON serializer omitted explicit null fields present in the hashed bytes. Their ZIP digests and distinct UUIDs were verified and retained. The corrected native cohort and separate local cohort are pending. [Actor validation, exact sources, failure accounting and next gate](C14_CROP_ACTOR_VALIDATION.md).
+**CF-19/20 isolated method fixture verified at `b9851817`, 29 November 2026.** All three [corrected GitHub worlds](https://github.com/dylandlr/hearthbound/actions/runs/46340671147) and three separately preregistered local worlds passed native execution and independent artifact replay. Treatment actors learned two missing crops among four configured crop positions only after sensing; sham/no-event observed none. Distant facts, contact provenance, expiry and exact surfaces under eight undispatched private plans passed. These are explicit method calls with ephemeral data, not ordinary enrolled-worker behavior. All six prior pre-START serialization failures remain recorded. The local arms share all 109 runtime JAR hashes; CI shares 108/109 with an unexplained generated mapped-Forge hash difference. [Actor validation, artifacts, failures and scope](C14_CROP_ACTOR_VALIDATION.md).
 
-**Resume #323 by completing and replaying the corrected method fixture.** This fixture invokes existing sensing/contact/menu methods without production worker enrollment. Ordinary LivingTick timing, unloaded actor sensing and full production information-flow isolation remain open, alongside CF-21 observer I/O faults, C03 learning, baseline #227, QA #348/#353/#354 and specialization #346.
+**Resume #323 with ordinary-worker integration that preserves custody.** Preregister and verify real LivingTick ordering before/after intervention, unloaded actor sensing and production scheduler-to-actor isolation. Keep the passing method fixture as a regression. CF-19/20 as a whole, CF-21 observer I/O faults, C03 learning, baseline #227, QA #348/#353/#354 and specialization #346 remain open; the stacked draft PRs remain unmerged.
 
 ### Prior reservations
 
@@ -127,7 +127,7 @@ All eight distinct Forge worlds passed. Replay of the seven sham regression arch
   START-only destruction and real harvested-output measurement. The native context, admission,
   reservation, partial-write/restart and six-world harvest evidence now appear in the
   [physical validation report](C14_CROP_TREATMENT_VALIDATION.md). CF-19/20 actor-method validation
-  is [underway with failures retained](C14_CROP_ACTOR_VALIDATION.md); worker/learning integration
+  has [six verified worlds and six earlier failures retained](C14_CROP_ACTOR_VALIDATION.md); worker/learning integration
   and final acceptance remain open.
 - [QA #353](https://github.com/dylandlr/hearthbound/issues/353): the
   [retained native lifecycle failure](C00_CITIZEN_LIFECYCLE_FAILURE.md) distinguishes completed

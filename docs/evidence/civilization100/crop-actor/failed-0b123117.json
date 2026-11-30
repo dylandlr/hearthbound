@@ -8,7 +8,10 @@
     "artifact_sha256": "c311dfe6306a888b33a6cdac3a7b38de4c8ac6bb734a6bc40c5ec2f1ea393152",
     "baseline_digest": "14b6aa0b31d3cf9bb20e56b22a7f08b75da66c71cd7b573d44f479e2390d3baf",
     "raw_digest_matches": true,
-    "comparison_tick": 1081
+    "comparison_tick": 1081,
+    "run_id": 46339821865,
+    "artifact_id": 15342440524,
+    "archive_hash_verified": true
   },
   {
     "slot": "physical-23001-sham",
@@ -19,7 +22,10 @@
     "artifact_sha256": "0881c9b07cc2c666ea91f4b0e262cec52237835f7b50be85f8889d53b171ff6e",
     "baseline_digest": "99832edd46791fb895518d51de56639067f3fa64e13865c49deaaf0819301cb6",
     "raw_digest_matches": true,
-    "comparison_tick": 1083
+    "comparison_tick": 1083,
+    "run_id": 46339821865,
+    "artifact_id": 15341427225,
+    "archive_hash_verified": true
   },
   {
     "slot": "physical-23001-treatment",
@@ -30,6 +36,9 @@
     "artifact_sha256": "84a7e6df930b3100703b68ec58149d31009afd80b8df94776c2577f5bc8c4956",
     "baseline_digest": "2591b8bc3b191ec3efcf7782ccb9231ddd74db087f785053085302986947340a",
     "raw_digest_matches": true,
-    "comparison_tick": 1083
+    "comparison_tick": 1083,
+    "run_id": 46339821865,
+    "artifact_id": 15342490607,
+    "archive_hash_verified": true
   }
 ]
