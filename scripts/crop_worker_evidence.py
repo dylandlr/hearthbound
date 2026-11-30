@@ -243,6 +243,13 @@ def journal_book(records, actor_id, actual):
     return result
 
 
+def verify_frame_coverage(records, witnessed):
+    required = {r["sequence"] for r in records if r["type"] in
+                ("LOCAL_OBSERVATION","WORK_DECISION","WORK_STARTED") or
+                (r["type"] == "WORK_SETTLED" and r["reason"] == "WAIT_COMPLETED")}
+    check(required <= witnessed, "ordinary sensor/work event outside witnessed LivingTick")
+
+
 def verify_evidence(frames, stages, world, actor_id, slot):
     check(slot in SLOTS and 8 <= len(frames) <= 192 and len(frames)%2 == 0, "native frame count")
     canonical_id(world)
@@ -265,6 +272,7 @@ def verify_evidence(frames, stages, world, actor_id, slot):
     previous = None
     refreshed = 0
     record_cursor = 0
+    witnessed = set()
     for i in range(0,len(frames),2):
         first,last = frames[i:i+2]
         check(first["sequence"] == i and last["sequence"] == i+1
@@ -276,12 +284,16 @@ def verify_evidence(frames, stages, world, actor_id, slot):
         if previous:
             check(a["actorTick"]-previous["actorTick"] == 20 and a["tick"]-previous["tick"] >= 20
                   and a["session"] == previous["session"] and book(a) == book(previous), "missing native callback or silent book change")
+        else:
+            check(book(a) == book(stages["initial"]) == {}, "first native callback already has sensor facts")
         for s in (a,b):
             check(s["recordOffset"] == record_cursor
                   and s["records"] == final_records[record_cursor:s["recordTotal"]], "native frame record chain")
             record_cursor = s["recordTotal"]
         refreshed += verify_pair(a,b,world,actor_id)
+        witnessed.update(r["sequence"] for r in b["records"])
         previous = b
+    verify_frame_coverage(final_records,witnessed)
     check(not stages["initial"]["enabled"] and not book(stages["initial"])
           and stages["sensed-before"]["enabled"] and not stages["stopped"]["enabled"], "ordinary start/stop states")
     initial_book = book(stages["sensed-before"])

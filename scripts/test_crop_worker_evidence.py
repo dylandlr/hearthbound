@@ -133,6 +133,17 @@ class WorkerEvidenceTests(unittest.TestCase):
         after["recordTotal"]=5
         self.assertEqual(evidence.verify_pair(before,after,WORLD,ACTOR),1)
 
+    def test_unwitnessed_sensor_and_work_events_are_rejected(self):
+        for kind in ("LOCAL_OBSERVATION","WORK_DECISION","WORK_STARTED","WORK_SETTLED"):
+            record=dict(sequence=1,type=kind,reason="WAIT_COMPLETED")
+            evidence.verify_frame_coverage([record],{1})
+            with self.assertRaises(ValueError):
+                evidence.verify_frame_coverage([record],set())
+
+    def test_explicit_operator_cancellation_is_not_a_tick_claim(self):
+        evidence.verify_frame_coverage([dict(sequence=1,type="WORK_SETTLED",
+                                             reason="OPERATOR_CANCELLED_NONMATERIAL_OPTION")],set())
+
 
 if __name__ == "__main__":
     unittest.main()
