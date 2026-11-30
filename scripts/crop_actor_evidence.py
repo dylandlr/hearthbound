@@ -43,6 +43,17 @@ def crop_book(actor):
             if (row["x"], row["y"], row["z"]) in PLOTS}
 
 
+def policy_surface(actor):
+    """The fixture's fixed actor/facts permit clock age to advance, not scores.
+
+    Native HARVEST_REPLANT scores do not use offer.age; unresolved OBSERVE
+    offers have no supporting facts and age zero. Preserve every other offer
+    field, actual feature and score, including evidence and private samples.
+    """
+    return [dict(offer={k:v for k,v in row["offer"].items() if k != "age"},
+                 features=row["features"], score=row["score"]) for row in actor["offers"]]
+
+
 def validate(snapshot, world):
     check(snapshot["schema"] == SCHEMA and snapshot["status"] == "OK"
           and snapshot["methodBoundaryOnly"] is True and snapshot["world"] == world
@@ -128,6 +139,9 @@ def verify_actor_snapshots(snapshots, scenario, world):
         for field in ("book", "outcomes", "memory", "cargo"):
             check(groups["moved-stale"][role][field] == groups["after-effect-before-sense"][role][field],
                   "adapter altered actor surface before sensing: " + field)
+        check(policy_surface(groups["moved-stale"][role]) ==
+              policy_surface(groups["after-effect-before-sense"][role]),
+              "adapter altered policy offers, features or scores before sensing")
     for field in ("records", "totals", "leases"):
         check(snapshots["moved-stale"][field] == snapshots["after-effect-before-sense"][field],
               "adapter leaked through " + field)
@@ -201,6 +215,40 @@ def verify_private_plans(data, plans, world):
     return digest
 
 
+def verify_private_plan_phase(data, snapshots, world):
+    """Bind the same-tick differential to the recorded, already sensed actors.
+
+    An internally consistent comparison from another session or the empty
+    initial state cannot stand in for challenging these native observations.
+    """
+    before = snapshots["sensed-before"]
+    moved = snapshots["moved-stale"]
+    baseline = data["baseline"]
+    restored = data["restored"]
+    check(data["operation"] == "compare-plans" and data["world"] == world
+          and before["tick"] <= data["tick"] == baseline["tick"] == restored["tick"] <= moved["tick"] < 1199,
+          "private differential is outside its observed actor phase")
+    groups = {name:validate(value,world) for name,value in
+              (("before",before),("moved",moved),("baseline",baseline),("restored",restored))}
+    for surface in (baseline,restored,moved):
+        for field in ("session","districts","records","totals","leases"):
+            check(surface[field] == before[field], "private differential actor phase differs: " + field)
+    for role in ROLES:
+        prior = groups["before"][role]
+        for name in ("baseline","restored","moved"):
+            actor = groups[name][role]
+            for field in ("uuid","book","known","outcomes","memory","cargo",
+                          "alive","noAi","noGravity","enrolled"):
+                check(actor[field] == prior[field], "private differential actor state differs: " + field)
+            expected_pose = (40.5,64,.5) if name == "moved" and role == "stale" else (
+                prior["x"],prior["y"],prior["z"])
+            check((actor["x"],actor["y"],actor["z"]) == expected_pose,
+                  "private differential actor pose differs")
+            if name != "moved":
+                check(policy_surface(actor) == policy_surface(prior),
+                      "private differential policy differs from the sensed actor")
+
+
 def replay(directory, source, expected_slot):
     out = Path(directory)
     plan = read(out / "cohort.json")
@@ -266,5 +314,7 @@ def replay(directory, source, expected_slot):
     plans = list(private_plan_variants())
     for i,sc_plan in enumerate(plans):
         check((out/"private-plans"/f"{i}.manifest").read_bytes() == sc_plan.manifest, "private plan bytes replaced")
-    verify_private_plans(read(out/"private-plan-comparison.json"),plans,world)
+    differential = read(out/"private-plan-comparison.json")
+    verify_private_plans(differential,plans,world)
+    verify_private_plan_phase(differential,snapshots,world)
     return verify_actor_snapshots(snapshots, sc, world)

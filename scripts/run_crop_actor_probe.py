@@ -11,7 +11,7 @@ import re
 import time
 
 import crop_fixture_registry as registry
-from crop_actor_evidence import replay, verify_actor_snapshots, verify_private_plans
+from crop_actor_evidence import replay, verify_actor_snapshots, verify_private_plans, verify_private_plan_phase
 from crop_treatment_evidence import strict_object, verify
 from run_cf07_native import INPUT, ROOT, native, save, server, sha
 from run_crop_tick_witness import check, persist, probe, run
@@ -106,6 +106,7 @@ def trial(out,password,sc,key):
         differential = actor(r,"compare-plans",out/"private-plan-comparison.json")
         verify_private_plans(differential,private_plan_variants(),world)
         capture(r,"moved-stale","move-stale")
+        verify_private_plan_phase(differential,snapshots,world)
         previous = "genesis"
         deadline = time.monotonic()+110
         for i in range(14):

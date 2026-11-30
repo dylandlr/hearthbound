@@ -12,7 +12,8 @@ import math
 import unittest
 import uuid
 
-from crop_actor_evidence import PLOTS, SCHEMA, verify_actor_snapshots, verify_private_plans
+from crop_actor_evidence import (PLOTS, SCHEMA, verify_actor_snapshots,
+                                 verify_private_plans, verify_private_plan_phase)
 from crop_treatment_evidence import AIR, crop_states
 from event_scenarios import Scenario
 from test_event_scheduler_crop_context import fixture, WORLD, FOREIGN
@@ -214,6 +215,16 @@ class CropActorEvidenceTests(unittest.TestCase):
     def test_premature_private_book_edit(self):
         self.reject(lambda s:crop(s,"after-effect-before-sense","near")["known"]["fact"].update(mature=False))
 
+    def test_adapter_cannot_change_policy_without_changing_books(self):
+        self.reject(lambda s:actor(s,"after-effect-before-sense","near")["offers"][0]["score"].update(total=999.0))
+        self.reject(lambda s:actor(s,"after-effect-before-sense","near")["offers"][0]["offer"].update(evidence="foreign-evidence"))
+
+        def altered_feature(s):
+            row=actor(s,"after-effect-before-sense","near")["offers"][0]
+            row["offer"]["hunger"] = .7
+            row["features"][3] = .7
+        self.reject(altered_feature)
+
     def test_foreign_provenance_and_missing_packet(self):
         for change in (dict(sender=IDS["stale"]),dict(hops=0),dict(packet=None),dict(packet="foreign-packet")):
             with self.subTest(change=change):
@@ -263,6 +274,46 @@ class CropActorEvidenceTests(unittest.TestCase):
     def test_private_differential_accepts_exact_raw_surface(self):
         plans,data=private_comparison()
         self.assertEqual(verify_private_plans(data,plans,WORLD),data["surfaceSha256"])
+        _,snapshots=snapshots_for()
+        verify_private_plan_phase(data,snapshots,WORLD)
+
+    def test_private_differential_must_challenge_the_sensed_actor_phase(self):
+        def empty_initial(data,snapshots):
+            data["baseline"] = deepcopy(snapshots["initial"])
+            data["baseline"].update(operation="private-surface",tick=data["tick"])
+
+        def other_session(data,snapshots):
+            alternate="10000000-0000-4000-8000-000000000002"
+            data["baseline"]["session"]=alternate
+            for record in data["baseline"]["records"]:
+                record["session"]=alternate
+
+        def wrong_policy(data,snapshots):
+            data["baseline"]["actors"][0]["offers"][0]["score"]["total"]=999.0
+
+        def wrong_pose(data,snapshots):
+            data["baseline"]["actors"][0]["x"]=10.5
+
+        def wrong_time(data,snapshots):
+            data["tick"]=1199
+            data["baseline"]["tick"]=1199
+
+        for mutation in (empty_initial,other_session,wrong_policy,wrong_pose,wrong_time):
+            with self.subTest(mutation=mutation.__name__):
+                plans,data=private_comparison()
+                _,snapshots=snapshots_for()
+                mutation(data,snapshots)
+                raw=json.dumps(data["baseline"],separators=(",",":"),ensure_ascii=False).encode()
+                digest=hashlib.sha256(raw).hexdigest()
+                data.update(restored=deepcopy(data["baseline"]),surfaceSha256=digest,
+                            baselineUtf8Base64=base64.b64encode(raw).decode(),
+                            restoredUtf8Base64=base64.b64encode(raw).decode())
+                for row in data["plans"]:
+                    row["surfaceSha256"]=digest
+                # Internally valid hashes and actor snapshots are insufficient.
+                verify_private_plans(data,plans,WORLD)
+                with self.assertRaises(ValueError):
+                    verify_private_plan_phase(data,snapshots,WORLD)
 
     def test_private_differential_rejects_raw_or_plan_hash_changes(self):
         cases=(lambda d:d.update(baselineUtf8Base64=base64.b64encode(b"{}").decode()),
