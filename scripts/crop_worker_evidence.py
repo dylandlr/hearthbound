@@ -13,7 +13,7 @@ from crop_actor_evidence import packed
 from crop_treatment_evidence import strict_object
 
 SCHEMA = "hearthbound.crop-worker-probe.v1"
-PROTOCOL = "crop-worker-livingtick-v2"
+PROTOCOL = "crop-worker-livingtick-v3"
 SLOTS = ("worker-loaded-treatment", "worker-loaded-sham", "worker-stale-unloaded")
 PLOTS = ((2048,64,0),(2048,64,1),(2049,64,0),(2049,64,1))
 TARGETS = {packed(p) for p in PLOTS[:2]}
@@ -251,6 +251,34 @@ def verify_frame_coverage(records, witnessed):
     check(required <= witnessed, "ordinary sensor/work event outside witnessed LivingTick")
 
 
+def verify_expired_unloaded_pairs(frames, far, expired):
+    """Require two whole native pairs within the expired, distant unloaded phase."""
+    check(len(frames) % 2 == 0, "incomplete expired unloaded pair")
+    prior = book(far)
+    check(set(POSITIONS) <= set(prior), "missing far crop facts")
+    count = 0
+    for first,last in zip(frames[::2],frames[1::2]):
+        check(first["phase"] == "before" and last["phase"] == "after",
+              "expired unloaded pair phases")
+        a,b = first["snapshot"],last["snapshot"]
+        check(a["tick"] == b["tick"] and a["actorTick"] == b["actorTick"],
+              "expired unloaded pair time")
+        eligible = True
+        for snapshot in (a,b):
+            crop_nodes = {n["position"]:n for n in snapshot["nodes"] if n["crop"]}
+            own = book(snapshot)
+            eligible &= (far["tick"] <= snapshot["tick"] <= expired["tick"]
+                         and tuple(snapshot["actor"][k] for k in ("x","y","z")) == FAR
+                         and set(crop_nodes) == set(POSITIONS)
+                         and all(n["loaded"] is False for n in crop_nodes.values())
+                         and all(own.get(p) == prior[p]
+                                 and snapshot["tick"]-prior[p]["fact"]["tick"] > 600
+                                 for p in POSITIONS))
+        count += eligible
+    check(count >= 2, "missing two expired distant unloaded LivingTick pairs")
+    return count
+
+
 def verify_evidence(frames, stages, world, actor_id, slot):
     check(slot in SLOTS and 8 <= len(frames) <= 192 and len(frames)%2 == 0, "native frame count")
     canonical_id(world)
@@ -321,12 +349,15 @@ def verify_evidence(frames, stages, world, actor_id, slot):
         unloaded_pairs = sum(all(not n["loaded"] for n in f["snapshot"]["nodes"] if n["crop"])
                              for f in frames if f["phase"] == "after")
         check(unloaded_pairs >= 2, "missing actual unloaded LivingTick evidence")
+        expired_unloaded_pairs = verify_expired_unloaded_pairs(frames,far,expired)
     else:
         unloaded_pairs = 0
+        expired_unloaded_pairs = 0
     check(stages["stopped"]["actor"]["outcomes"] == [r["outcome"] for r in final_records if r["type"] == "WORK_SETTLED"],
           "final learner history differs from native settlements")
     return dict(world=world,actor=actor_id,slot=slot,frame_pairs=len(frames)//2,
                 crop_refreshes=refreshed,observed_missing=len(missing),unloaded_pairs=unloaded_pairs,
+                expired_unloaded_pairs=expired_unloaded_pairs,
                 wait_decisions=decisions,wait_settlements=settlements,ordinary_living_tick=True,
                 scheduler_armed=False,harvest_performed=False)
 
@@ -395,6 +426,47 @@ def verify_relocation(commands, plan, slot, world, actor_id, ticket_far=None, fa
               "return relocation must follow crop change and initial ticket removals")
 
 
+def verify_teardown(commands, plan, world, actor_id, stopped, capture_stop, frame_count):
+    """Require disabled-village identity capture before the final ticket release."""
+    check(plan.get("protocol") == PROTOCOL
+          and plan.get("teardown") == dict(strategy="snapshot-before-ticket-release-v1"),
+          "worker teardown plan/version")
+    check(all(row["sequence"] == i for i,row in enumerate(commands,1)), "teardown command sequence")
+    village_stops = [i for i,row in enumerate(commands) if row["command"] == "hearthbound-village stop"]
+    probe_stops = [i for i,row in enumerate(commands) if row["command"] == "hb-crop-worker stop"]
+    check(len(village_stops) == 1 and probe_stops == [village_stops[0]+2],
+          "village stop/snapshot/probe stop sequence")
+    offset = village_stops[0]
+    village_row,snapshot_row,release_row = commands[offset:offset+3]
+    check(village_row["response"].strip().startswith("VILLAGE_OK ")
+          and snapshot_row["command"] == "hb-crop-worker snapshot", "stopped snapshot must precede ticket release")
+    for row,artifact,operation,state in ((snapshot_row,stopped,"snapshot","CAPTURING"),
+                                         (release_row,capture_stop,"stop","STOPPED")):
+        raw = row["response"].strip()
+        check(raw.startswith("CFW ") and isinstance(artifact,dict), "missing teardown response/artifact")
+        check(json.loads(raw[4:],object_pairs_hook=strict_object) == artifact,
+              "teardown artifact differs from its raw receipt")
+        check(artifact.get("schema") == SCHEMA and artifact.get("status") == "OK"
+              and artifact.get("operation") == operation and artifact.get("state") == state
+              and artifact.get("reason") == "" and artifact.get("world") == world
+              and artifact.get("uuid") == actor_id and artifact.get("observationOnly") is True,
+              "teardown identity/state binding")
+        check(type(artifact.get("frameCount")) is int and artifact["frameCount"] == frame_count,
+              "frame count changed during teardown")
+    check(type(stopped.get("ticketX")) is int and stopped["ticketX"] == 128
+          and type(stopped.get("ticketZ")) is int and stopped["ticketZ"] == 0,
+          "stopped snapshot lost the near worker ticket")
+    snapshot = stopped.get("snapshot",{})
+    actor = snapshot.get("actor",{})
+    check(snapshot.get("world") == world and snapshot.get("enabled") is False
+          and snapshot.get("draining") is False and actor.get("uuid") == actor_id
+          and actor.get("alive") is True and tuple(actor.get(k) for k in ("x","y","z")) == NEAR,
+          "stopped snapshot lacks disabled village/live near actor")
+    check("ticketX" in capture_stop and "ticketZ" in capture_stop
+          and capture_stop["ticketX"] is None and capture_stop["ticketZ"] is None,
+          "worker capture did not release its ticket")
+
+
 def replay(directory, source, slot):
     out = Path(directory)
     result = read(out/"result.json")
@@ -454,10 +526,8 @@ def replay(directory, source, slot):
     for path in paths:
         data = read(path)
         check(any(json.loads(raw,object_pairs_hook=strict_object) == data for raw in responses), "snapshot absent from raw native response")
-    stopped_capture = read(out/"capture-stop.json")
-    check(stopped_capture["state"] == "STOPPED" and stopped_capture["reason"] == ""
-          and stopped_capture["ticketX"] is None and stopped_capture["ticketZ"] is None
-          and stopped_capture["frameCount"] == len(frames), "worker capture did not stop cleanly")
+    verify_teardown(commands,plan,result["world"],actor_id,read(out/"stages/stopped.json"),
+                    read(out/"capture-stop.json"),len(frames))
     from run_colony_reliability_trial import NbtReader
     from replay_crop_crash_boundary import ChunkReader, block
     class WorkerReader(NbtReader):

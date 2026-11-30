@@ -62,6 +62,31 @@ Old version 1 results and diagnostics stay attached to their original source and
 are not reclassified by this prospective correction. Native results must be
 recorded separately before claiming the revised prerequisite passes.
 
+### Version 3 teardown prerequisite
+
+Protocol `crop-worker-livingtick-v3` retains that relocation strategy and declares
+`snapshot-before-ticket-release-v1` for teardown. Stop the village through its
+normal command, capture the disabled village and bound live worker while the
+probe still owns the near ticket, then stop the probe and verify ticket release.
+Export the frozen frames and saved native data afterward. The observer's existing
+eligibility condition requires the village to be enabled, so stopping the village
+prevents new LivingTick captures before the probe releases its ticket.
+
+The version 2 GitHub stale world reached unload, expiry, return and crop refresh,
+but its required stopped snapshot was refused immediately after probe stop had
+released the last ticket. The generic identity guard did not identify the failed
+predicate. Capturing the stopped village before release avoids requiring a live
+entity reference after removal of its ticking support. The guard stays unchanged;
+replay must bind the consecutive stopped-village snapshot and ticket-release
+receipts, including the same world, actor and frame count. The version 2 failure
+remains recorded. Failure cleanup also attempts the snapshot before ticket release.
+
+Replay additionally requires two complete native before/after pairs while the
+worker is far, all four sources are unloaded, and all four unchanged crop facts
+are already more than 600 ticks old, no later than the unloaded-expired snapshot.
+Earlier unloaded pairs alone do not establish this post-expiry dwell. This
+strengthens the independent timing oracle without changing the native sensor.
+
 ## Native evidence and independent oracle
 
 A gated probe listens at HIGHEST and LOWEST priorities around actual Forge

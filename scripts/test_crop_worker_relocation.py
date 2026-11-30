@@ -19,7 +19,7 @@ def cfw(value):
 
 def fixture(slot=evidence.SLOTS[2]):
     stale = slot == evidence.SLOTS[2]
-    plan = dict(protocol="crop-worker-livingtick-v2",relocation=dict(
+    plan = dict(protocol="crop-worker-livingtick-v3",relocation=dict(
         strategy="vanilla-double-teleport-v1" if stale else "none",
         far_teleports=2 if stale else 0,near_initial_teleports=1,near_return_teleports=1 if stale else 0))
     ticket = dict(schema=evidence.SCHEMA,status="OK",state="CAPTURING",reason="",

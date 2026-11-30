@@ -18,7 +18,7 @@ from run_crop_tick_witness import check, persist
 from run_crop_treatment import inputs
 
 SLOTS = ("worker-loaded-treatment", "worker-loaded-sham", "worker-stale-unloaded")
-PROTOCOL = "crop-worker-livingtick-v2"
+PROTOCOL = "crop-worker-livingtick-v3"
 SEED = 23001
 ACTOR = "@e[type=minecraft:villager,tag=cf_worker,limit=1]"
 CROPS = [[x, 64, z] for x in (2048, 2049) for z in (0, 1)]
@@ -190,11 +190,12 @@ def retain_live_failure(out,r,boot,original,errors):
     response=attempt_retention(errors,"village-stop",lambda:village(r,"stop"))
     if response is not None:
         retain_response(dest,"village-stop",response,errors)
+    # Identity is still checkable while the probe's own chunk ticket is held.
+    response=attempt_retention(errors,"probe-snapshot",lambda:r.run("hb-crop-worker snapshot"))
+    snapshot=retain_response(dest,"snapshot",response,errors) if response is not None else None
     response=attempt_retention(errors,"probe-stop",lambda:r.run("hb-crop-worker stop"))
     if response is not None:
         retain_response(dest,"probe-stop",response,errors)
-    response=attempt_retention(errors,"probe-snapshot",lambda:r.run("hb-crop-worker snapshot"))
-    snapshot=retain_response(dest,"snapshot",response,errors) if response is not None else None
     response=attempt_retention(errors,"probe-status",lambda:r.run("hb-crop-worker status"))
     status=retain_response(dest,"status",response,errors) if response is not None else None
     candidates=[value.get("frameCount") for value in (snapshot,status) if isinstance(value,dict)]
@@ -426,8 +427,8 @@ def trial(slot,out,source):
                         capture(r,out,"observed")
                     capture(r,out,"final")
                     village(r,"stop")
-                    probe(r,"stop",out/"capture-stop.json")
                     capture(r,out,"stopped")
+                    probe(r,"stop",out/"capture-stop.json")
                     frame_count = probe(r,"status")["frameCount"]
                     for offset in range(frame_count):
                         value = probe(r,f"frames {offset}",out/"frames"/f"{offset:03}.json")
@@ -451,6 +452,7 @@ def run(slot,out,source):
                       near_return_teleports=1 if slot=="worker-stale-unloaded" else 0)
     plan = dict(protocol=PROTOCOL,source=source,slot=slot,slots=list(SLOTS),seed=SEED,geometry=GEOMETRY,
                 relocation=relocation,
+                teardown=dict(strategy="snapshot-before-ticket-release-v1"),
                 policy="authored",food_target=0,keep_ticking=False,scheduler_armed=False,
                 mutation="native fill replaces two crops after initial actual LivingTick observations",
                 unloaded_interpretation="combined distant and unloaded condition; no isolated in-range unload claim")

@@ -78,8 +78,8 @@ class WorkerRetentionTests(unittest.TestCase):
     def test_held_capture_retains_all_frames_and_remains_failed(self):
         rcon,boot,report=self.live_failure()
         self.assertTrue(boot.ended)
-        self.assertEqual(rcon.commands[:4],["hearthbound-village stop","hb-crop-worker stop",
-                                           "hb-crop-worker snapshot","hb-crop-worker status"])
+        self.assertEqual(rcon.commands[:4],["hearthbound-village stop","hb-crop-worker snapshot",
+                                           "hb-crop-worker stop","hb-crop-worker status"])
         self.assertEqual(rcon.commands[-2:],["save-all flush","stop"])
         self.assertEqual(len(list((self.out/"failure/frames").glob("*.json"))),3)
         for offset in range(3):
@@ -89,6 +89,28 @@ class WorkerRetentionTests(unittest.TestCase):
         self.assertEqual(report["errors"],[])
         self.assertFalse((self.out/"stopped").exists())
         self.assertFalse((self.out/"frames").exists())
+
+    def test_identity_snapshot_is_retained_before_release_makes_actor_unavailable(self):
+        rcon=FakeRcon()
+        original_run=rcon.run
+        released=False
+        def unload_after_release(command):
+            nonlocal released
+            if command=="hb-crop-worker snapshot" and released:
+                rcon.commands.append(command)
+                return 'CFW {"status":"REFUSED","reason":"worker identity or server context changed"}\n'
+            response=original_run(command)
+            if command=="hb-crop-worker stop":
+                released=True
+            return response
+        rcon.run=unload_after_release
+        rcon,boot,report=self.live_failure(rcon)
+        self.assertTrue(released)
+        self.assertTrue(boot.ended)
+        self.assertEqual(report["errors"],[])
+        self.assertEqual(json.loads((self.out/"failure/snapshot.json").read_text())["snapshot"],{"tick":1497})
+        self.assertEqual(len(list((self.out/"failure/frames").glob("*.json"))),3)
+        self.assertIn('"status":"REFUSED"',rcon.run("hb-crop-worker snapshot"))
 
     def test_stop_and_frame_failure_do_not_prevent_remaining_evidence_or_shutdown(self):
         rcon=FakeRcon(failures=("hearthbound-village stop","hb-crop-worker stop","hb-crop-worker frames 1"))
