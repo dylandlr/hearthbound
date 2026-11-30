@@ -1,0 +1,86 @@
+{
+  "comparisons": {
+    "ci": {
+      "differences": {
+        "forge-1.20.1-47.4.10_mapped_official_1.20.1.jar": {
+          "ci-sham": "be4ded55028d2fe1ee837567632db7bab5c3cffe2812cfeafde1c5181acc7810",
+          "ci-stale": "2375c352099be02d22ba1552fab73598f0c8351ff0c690c831bc098f6664e7ac",
+          "ci-treatment": "9fd56cbdde8717527be3535b91f07fa2b6fad0a8b58a1f4da1eec924c244b01a"
+        }
+      },
+      "identical_hashes": 108,
+      "jar_count": 109,
+      "worlds": [
+        "ci-treatment",
+        "ci-sham",
+        "ci-stale"
+      ]
+    },
+    "combined": {
+      "differences": {
+        "Ponder-Forge-1.20.1-1.0.91_mapped_official_1.20.1.jar": {
+          "ci-sham": "9cf81aaeb1b90ce3c01d7ec7263e12928801c1fc7e0e6053ad165408dd032e38",
+          "ci-stale": "9cf81aaeb1b90ce3c01d7ec7263e12928801c1fc7e0e6053ad165408dd032e38",
+          "ci-treatment": "9cf81aaeb1b90ce3c01d7ec7263e12928801c1fc7e0e6053ad165408dd032e38",
+          "local-sham": "ba665f8207750fcc57539650616f658407bd6157eb31e99b80e8af28ea270199",
+          "local-stale": "ba665f8207750fcc57539650616f658407bd6157eb31e99b80e8af28ea270199",
+          "local-treatment": "ba665f8207750fcc57539650616f658407bd6157eb31e99b80e8af28ea270199"
+        },
+        "Registrate-MC1.20-1.3.3_mapped_official_1.20.1.jar": {
+          "ci-sham": "713a4c2a0c141664bae59cc1249e05a82b59425191aad1e75a070d6122fefce2",
+          "ci-stale": "713a4c2a0c141664bae59cc1249e05a82b59425191aad1e75a070d6122fefce2",
+          "ci-treatment": "713a4c2a0c141664bae59cc1249e05a82b59425191aad1e75a070d6122fefce2",
+          "local-sham": "4d72521a9618896b83556156446ccf0462daadf186ccf8c41636a4b3cf821de4",
+          "local-stale": "4d72521a9618896b83556156446ccf0462daadf186ccf8c41636a4b3cf821de4",
+          "local-treatment": "4d72521a9618896b83556156446ccf0462daadf186ccf8c41636a4b3cf821de4"
+        },
+        "create-1.20.1-6.0.8-289_mapped_official_1.20.1-slim.jar": {
+          "ci-sham": "7a1188ecdf3bc8ac5665f874858166eaf7e2495c9a1a024da7b6c96aeac45ab4",
+          "ci-stale": "7a1188ecdf3bc8ac5665f874858166eaf7e2495c9a1a024da7b6c96aeac45ab4",
+          "ci-treatment": "7a1188ecdf3bc8ac5665f874858166eaf7e2495c9a1a024da7b6c96aeac45ab4",
+          "local-sham": "6763c44477d4d52e03a0166e589a5a65283706f489432069406c7fce688b373c",
+          "local-stale": "6763c44477d4d52e03a0166e589a5a65283706f489432069406c7fce688b373c",
+          "local-treatment": "6763c44477d4d52e03a0166e589a5a65283706f489432069406c7fce688b373c"
+        },
+        "flywheel-forge-1.20.1-1.0.5_mapped_official_1.20.1.jar": {
+          "ci-sham": "6b1dc90d34911fefc8d10daf0e877764dce5803323f8b1c3f0a14a761f83ed58",
+          "ci-stale": "6b1dc90d34911fefc8d10daf0e877764dce5803323f8b1c3f0a14a761f83ed58",
+          "ci-treatment": "6b1dc90d34911fefc8d10daf0e877764dce5803323f8b1c3f0a14a761f83ed58",
+          "local-sham": "559d9c7dddefc262a3b9c73da59f2dde1bf67fe2ba96ae6f0ebfe84453aeaaee",
+          "local-stale": "559d9c7dddefc262a3b9c73da59f2dde1bf67fe2ba96ae6f0ebfe84453aeaaee",
+          "local-treatment": "559d9c7dddefc262a3b9c73da59f2dde1bf67fe2ba96ae6f0ebfe84453aeaaee"
+        },
+        "forge-1.20.1-47.4.10_mapped_official_1.20.1.jar": {
+          "ci-sham": "be4ded55028d2fe1ee837567632db7bab5c3cffe2812cfeafde1c5181acc7810",
+          "ci-stale": "2375c352099be02d22ba1552fab73598f0c8351ff0c690c831bc098f6664e7ac",
+          "ci-treatment": "9fd56cbdde8717527be3535b91f07fa2b6fad0a8b58a1f4da1eec924c244b01a",
+          "local-sham": "4450ae6aa65e163c9452974bdfeb5de8451d354c234da3f39ebc6f5fcd07221b",
+          "local-stale": "4450ae6aa65e163c9452974bdfeb5de8451d354c234da3f39ebc6f5fcd07221b",
+          "local-treatment": "4450ae6aa65e163c9452974bdfeb5de8451d354c234da3f39ebc6f5fcd07221b"
+        }
+      },
+      "identical_hashes": 104,
+      "jar_count": 109,
+      "worlds": [
+        "ci-treatment",
+        "ci-sham",
+        "ci-stale",
+        "local-treatment",
+        "local-sham",
+        "local-stale"
+      ]
+    },
+    "local": {
+      "differences": {},
+      "identical_hashes": 109,
+      "jar_count": 109,
+      "worlds": [
+        "local-treatment",
+        "local-sham",
+        "local-stale"
+      ]
+    }
+  },
+  "scope": "Runtime JAR byte hashes only; semantic equivalence is not established.",
+  "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a"
+}

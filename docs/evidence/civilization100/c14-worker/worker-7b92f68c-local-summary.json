@@ -1,0 +1,95 @@
+{
+  "all_resources_identical": true,
+  "archive": {
+    "bytes": 807907,
+    "name": "worker-7b92f68c-local.zip",
+    "sha256": "7febfc0036819c42f380e5a9bc24cd2b25b0655fec12eb21ad299927dd59289d",
+    "verified_files": 169
+  },
+  "build": {
+    "attempts": 1,
+    "log_sha256": "bf6f4d72d2ea9c39e58b398a5830d70f274a052e4cd9308413d9eb9ab35c9375",
+    "preflight_sha256": "4897f514773dc581ded67755634d689d443edd97433c8d0968a1ea7087396beb",
+    "retries": 0,
+    "status": "PASS"
+  },
+  "declared_worlds": 3,
+  "plan_sha256": "b5a8f2ebcdcb98c95f4e26688a0f83fba8320f326140ce28062b58ef8d8fe978",
+  "protocol": "crop-worker-livingtick-v2",
+  "scope": "Separate local ordinary LivingTick sensing prerequisite, no harvest or armed crop scheduler; separate CI stale failure is not overwritten or explained by this local success.",
+  "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+  "worlds": [
+    {
+      "actor": "679da78a-cf19-460c-b999-6bfb80d2cd83",
+      "class_tree_sha256": "aeb6f9eabc46a6c039f589dbc4fd8c0d64f7c09e48a9c78a3697d5863126ecaa",
+      "frames": 8,
+      "replay": {
+        "actor": "679da78a-cf19-460c-b999-6bfb80d2cd83",
+        "crop_refreshes": 4,
+        "frame_pairs": 4,
+        "harvest_performed": false,
+        "measurement_hashes_verified": 9,
+        "observed_missing": 0,
+        "ordinary_living_tick": true,
+        "scheduler_armed": false,
+        "slot": "worker-loaded-sham",
+        "unloaded_pairs": 0,
+        "wait_decisions": 2,
+        "wait_settlements": 2,
+        "world": "b579d114-02dc-4e5e-adb8-2e055efd4535"
+      },
+      "resources_sha256": "fec7f6055e27020983b38aa65e9ec3e141ff35b8a21512a98a3f8df3d07d1f9f",
+      "runtime_inventory_sha256": "5547ecddc8a15b097029cc994d321912d46f5cb944a5dfd67571e9015fdeabd6",
+      "slot": "worker-loaded-sham",
+      "world": "b579d114-02dc-4e5e-adb8-2e055efd4535"
+    },
+    {
+      "actor": "af9e7e58-9a7a-4400-b681-6a6c02c3e903",
+      "class_tree_sha256": "aeb6f9eabc46a6c039f589dbc4fd8c0d64f7c09e48a9c78a3697d5863126ecaa",
+      "frames": 8,
+      "replay": {
+        "actor": "af9e7e58-9a7a-4400-b681-6a6c02c3e903",
+        "crop_refreshes": 6,
+        "frame_pairs": 4,
+        "harvest_performed": false,
+        "measurement_hashes_verified": 9,
+        "observed_missing": 2,
+        "ordinary_living_tick": true,
+        "scheduler_armed": false,
+        "slot": "worker-loaded-treatment",
+        "unloaded_pairs": 0,
+        "wait_decisions": 2,
+        "wait_settlements": 2,
+        "world": "7882361f-c875-4aa9-8d59-7a286e71ce9c"
+      },
+      "resources_sha256": "fec7f6055e27020983b38aa65e9ec3e141ff35b8a21512a98a3f8df3d07d1f9f",
+      "runtime_inventory_sha256": "5547ecddc8a15b097029cc994d321912d46f5cb944a5dfd67571e9015fdeabd6",
+      "slot": "worker-loaded-treatment",
+      "world": "7882361f-c875-4aa9-8d59-7a286e71ce9c"
+    },
+    {
+      "actor": "d8357aeb-3641-48db-8c83-333779bab7c6",
+      "class_tree_sha256": "aeb6f9eabc46a6c039f589dbc4fd8c0d64f7c09e48a9c78a3697d5863126ecaa",
+      "frames": 70,
+      "replay": {
+        "actor": "d8357aeb-3641-48db-8c83-333779bab7c6",
+        "crop_refreshes": 8,
+        "frame_pairs": 35,
+        "harvest_performed": false,
+        "measurement_hashes_verified": 9,
+        "observed_missing": 2,
+        "ordinary_living_tick": true,
+        "scheduler_armed": false,
+        "slot": "worker-stale-unloaded",
+        "unloaded_pairs": 31,
+        "wait_decisions": 12,
+        "wait_settlements": 12,
+        "world": "39ce3d4e-170a-4510-bdda-cb3259be3373"
+      },
+      "resources_sha256": "fec7f6055e27020983b38aa65e9ec3e141ff35b8a21512a98a3f8df3d07d1f9f",
+      "runtime_inventory_sha256": "5547ecddc8a15b097029cc994d321912d46f5cb944a5dfd67571e9015fdeabd6",
+      "slot": "worker-stale-unloaded",
+      "world": "39ce3d4e-170a-4510-bdda-cb3259be3373"
+    }
+  ]
+}

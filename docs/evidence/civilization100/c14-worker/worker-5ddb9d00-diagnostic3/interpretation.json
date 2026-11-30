@@ -1,0 +1,25 @@
+{
+  "actor": "36c05612-a702-4784-b84c-bd6cfd08b3be",
+  "deadline_extended": false,
+  "diagnostic_completed": true,
+  "extra_teleports": 1,
+  "inference": "The one controlled native teleport removed the extra freezing-block chunk read and source residency while preserving the measured actor surfaces. Together with exact installed bytecode, this supports stale mainSupportingBlockPos as the fixture-specific retention mechanism. The private supporting field itself was not directly captured.",
+  "limits": "This diagnostic includes an external intervention absent from the qualifying runner. It does not replace any failed qualifying slot or promote CF19/scheduler-custody integration. Original cohorts and earlier diagnostics remain unchanged. No further diagnostic worlds were launched.",
+  "observed": [
+    "Before intervention: probe tick385 retained all four source crop nodes loaded; native pre-report had source chunk128,0 FULL and UNKNOWN33 created-counter353.",
+    "Exactly one extra same-position far teleport was acknowledged at far+12.99s. World, actor UUID, session and pose2304.5,64,0.5 stayed fixed.",
+    "Immediate actor JSON, including memory, book, cargo, outcomes and metabolism, and records were exactly equal across ticks385 and387.",
+    "Post-report completed at far+24.17s; crop chunk128,0 had no holder row. Probe tick610 showed all four crop nodes unloaded; books and cargo remained equal to pre-intervention.",
+    "Pre native freezing profile:202 entity ticks,404 getChunk calls,192 cache misses. Post:201 entity ticks,201 getChunk calls, no freezing cache-miss counter.",
+    "Unmodified underlying runner observed unloaded-expired at tick736, returned at746, finalized at775, and passed. Independent underlying replay passed35 actual LivingTick pairs,18 unloaded pairs,8crop refreshes,2observed missing,12WAITdecisions and12settlements; no harvest or scheduler."
+  ],
+  "protocol": "crop-worker-residency-diagnostic-v3",
+  "qualifying": false,
+  "raw_world_preserved": "/tmp/hearthbound-worker-5ddb9d00-diagnostic3/world-diagnostic-3",
+  "retries": 0,
+  "source": "5ddb9d0069a4e547b6425091cba5f561b9cb8eca",
+  "source_artifact": "../worker-support-source-5ddb9d00.txt",
+  "source_artifact_sha256": "eaa23968fe52ced78bd0afd9b9ddd33aef39896ee87270acdf2e1b193c2c1cb6",
+  "source_chain": "TeleportCommand calls setOnGround(true); checkSupportingBlock initially retains old support when unsupported and onGroundNoBlocks=false, then clears it on the second unsupported same-position teleport. getOnPosLegacy reads cached support; LivingEntity.tryAddFrost invokes getBlockStateOnLegacy each tick, refreshing UNKNOWN FULL33 via getChunk. Native profile call count falls from2/tick to1/tick after the controlled intervention.",
+  "world": "4fa40a58-2d18-4716-9fbd-d88d93a47d50"
+}

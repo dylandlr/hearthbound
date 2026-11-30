@@ -1,0 +1,284 @@
+{
+  "declared": 24,
+  "diagnostic_worlds_excluded": [
+    "047f18f1-10ca-47de-8176-d86399f38eed",
+    "1315cf8f-fb76-41cf-932d-9be7d3e7fb96",
+    "4fa40a58-2d18-4716-9fbd-d88d93a47d50"
+  ],
+  "distinct_worlds": 24,
+  "saved_identity_verified": 22,
+  "schema": "hearthbound.worker-cumulative-audit.v1",
+  "scope": "All preregistered qualifying worker slots across source versions; diagnostic worlds excluded.",
+  "started": 24,
+  "status_counts": {
+    "failed": 5,
+    "passed": 19
+  },
+  "unstarted": 0,
+  "worlds": [
+    {
+      "cohort": "worker-fd04bf20",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v1",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-treatment",
+      "source": "fd04bf202ddce41cb1844762d0247e1143b0577f",
+      "status": "passed",
+      "world": "efbf049c-f3a2-4fdf-a9fd-64518562d849"
+    },
+    {
+      "cohort": "worker-fd04bf20",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v1",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-sham",
+      "source": "fd04bf202ddce41cb1844762d0247e1143b0577f",
+      "status": "passed",
+      "world": "d89a3085-08f8-4dac-83aa-00c73bd4f1fb"
+    },
+    {
+      "cohort": "worker-fd04bf20",
+      "error": "ValueError('genuine unloaded and expired interval did not occur')",
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v1",
+      "saved_identity_verified": false,
+      "slot": "worker-stale-unloaded",
+      "source": "fd04bf202ddce41cb1844762d0247e1143b0577f",
+      "status": "failed",
+      "world": "835356e5-3222-4e8b-b11b-8965f072fce0"
+    },
+    {
+      "cohort": "worker-5ddb9d00",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v1",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-treatment",
+      "source": "5ddb9d0069a4e547b6425091cba5f561b9cb8eca",
+      "status": "passed",
+      "world": "0703124e-f2e9-4b16-8692-fce1682a2119"
+    },
+    {
+      "cohort": "worker-5ddb9d00",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v1",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-sham",
+      "source": "5ddb9d0069a4e547b6425091cba5f561b9cb8eca",
+      "status": "passed",
+      "world": "51020b92-8c25-4cdd-be5b-f52b6ddf23c6"
+    },
+    {
+      "cohort": "worker-5ddb9d00",
+      "error": "ValueError('genuine unloaded and expired interval did not occur')",
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v1",
+      "saved_identity_verified": false,
+      "slot": "worker-stale-unloaded",
+      "source": "5ddb9d0069a4e547b6425091cba5f561b9cb8eca",
+      "status": "failed",
+      "world": "a8d00a97-09ca-4bc1-9936-a1f41be7f54b"
+    },
+    {
+      "cohort": "worker-5ddb9d00-local",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v1",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-treatment",
+      "source": "5ddb9d0069a4e547b6425091cba5f561b9cb8eca",
+      "status": "passed",
+      "world": "b5908c08-e440-470e-be10-0e8f7518cfad"
+    },
+    {
+      "cohort": "worker-5ddb9d00-local",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v1",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-sham",
+      "source": "5ddb9d0069a4e547b6425091cba5f561b9cb8eca",
+      "status": "passed",
+      "world": "a18d5e40-3e07-490f-9ba0-880ea9a396f9"
+    },
+    {
+      "cohort": "worker-5ddb9d00-local",
+      "error": "ValueError('genuine unloaded and expired interval did not occur')",
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v1",
+      "saved_identity_verified": true,
+      "slot": "worker-stale-unloaded",
+      "source": "5ddb9d0069a4e547b6425091cba5f561b9cb8eca",
+      "status": "failed",
+      "world": "8f33a720-bd9c-4e80-bd27-d251c08a178f"
+    },
+    {
+      "cohort": "worker-d34f2697",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v1",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-treatment",
+      "source": "d34f2697788a4bf6af92169530dac1118f0c75aa",
+      "status": "passed",
+      "world": "ca1ea005-f9ca-400b-84ca-6384c7d686fd"
+    },
+    {
+      "cohort": "worker-d34f2697",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v1",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-sham",
+      "source": "d34f2697788a4bf6af92169530dac1118f0c75aa",
+      "status": "passed",
+      "world": "c63229d4-0aac-4072-947e-1cb7061c09f2"
+    },
+    {
+      "cohort": "worker-d34f2697",
+      "error": "ValueError('genuine unloaded and expired interval did not occur')",
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v1",
+      "saved_identity_verified": true,
+      "slot": "worker-stale-unloaded",
+      "source": "d34f2697788a4bf6af92169530dac1118f0c75aa",
+      "status": "failed",
+      "world": "b59aea5b-b25c-40b7-8083-1fbf66d0aeac"
+    },
+    {
+      "cohort": "worker-7b92f68c",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v2",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-treatment",
+      "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+      "status": "passed",
+      "world": "8a273fac-c5d0-4673-836a-b3319ea1e416"
+    },
+    {
+      "cohort": "worker-7b92f68c",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v2",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-sham",
+      "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+      "status": "passed",
+      "world": "598d2180-f05e-48aa-af2c-2cde8ec164d3"
+    },
+    {
+      "cohort": "worker-7b92f68c",
+      "error": "ValueError(\"worker probe refused: {'schema': 'hearthbound.crop-worker-probe.v1', 'operation': 'snapshot', 'status': 'REFUSED', 'reason': 'java.lang.IllegalStateException: worker identity or server context changed'}\")",
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v2",
+      "saved_identity_verified": true,
+      "slot": "worker-stale-unloaded",
+      "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+      "status": "failed",
+      "world": "cd7b90b9-e6ed-4055-81ad-0d436f0ba897"
+    },
+    {
+      "cohort": "worker-7b92f68c-local",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v2",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-treatment",
+      "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+      "status": "passed",
+      "world": "7882361f-c875-4aa9-8d59-7a286e71ce9c"
+    },
+    {
+      "cohort": "worker-7b92f68c-local",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v2",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-sham",
+      "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+      "status": "passed",
+      "world": "b579d114-02dc-4e5e-adb8-2e055efd4535"
+    },
+    {
+      "cohort": "worker-7b92f68c-local",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v2",
+      "saved_identity_verified": true,
+      "slot": "worker-stale-unloaded",
+      "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+      "status": "passed",
+      "world": "39ce3d4e-170a-4510-bdda-cb3259be3373"
+    },
+    {
+      "cohort": "worker-8f765c40",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v3",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-treatment",
+      "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+      "status": "passed",
+      "world": "32c7cd91-e43a-4b0f-bcc3-4df3b81bc8cc"
+    },
+    {
+      "cohort": "worker-8f765c40",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v3",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-sham",
+      "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+      "status": "passed",
+      "world": "fd08b78a-960d-47e2-a8d9-065020587f7e"
+    },
+    {
+      "cohort": "worker-8f765c40",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v3",
+      "saved_identity_verified": true,
+      "slot": "worker-stale-unloaded",
+      "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+      "status": "passed",
+      "world": "4d09191d-8851-4397-9ff4-e9217032facf"
+    },
+    {
+      "cohort": "worker-8f765c40-local",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v3",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-treatment",
+      "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+      "status": "passed",
+      "world": "f2b072ff-c097-44be-b037-1fba5533227c"
+    },
+    {
+      "cohort": "worker-8f765c40-local",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v3",
+      "saved_identity_verified": true,
+      "slot": "worker-loaded-sham",
+      "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+      "status": "passed",
+      "world": "b550b7be-d174-4b2f-9f01-337e06d27e83"
+    },
+    {
+      "cohort": "worker-8f765c40-local",
+      "error": null,
+      "live_identity_verified": true,
+      "protocol": "crop-worker-livingtick-v3",
+      "saved_identity_verified": true,
+      "slot": "worker-stale-unloaded",
+      "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+      "status": "passed",
+      "world": "1be1fb6f-6000-4f74-8f7d-77f2182a4cf8"
+    }
+  ]
+}

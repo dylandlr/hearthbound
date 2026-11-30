@@ -1,0 +1,645 @@
+{
+  "archives": {
+    "contracts": {
+      "artifact_id": 15344663311,
+      "bytes": 7487,
+      "github_digest_verified": true,
+      "sha256": "f03820593ae363dff31b56ce8b2760d1c9a111b54b2d825a12cc073798b4e13a"
+    },
+    "sham": {
+      "artifact_id": 15345163553,
+      "bytes": 310276,
+      "github_digest_verified": true,
+      "sha256": "f5101b435a7d8af6ca1aeb22cc286094ee3e9671f28f17ee0d1c5c05a58894ab"
+    },
+    "stale": {
+      "artifact_id": 15345352311,
+      "bytes": 1791600,
+      "github_digest_verified": true,
+      "sha256": "6594745f124a8e905cc8826d76b608c126f4d9ece27dfd554c7281281ef27369"
+    },
+    "treatment": {
+      "artifact_id": 15344973781,
+      "bytes": 311299,
+      "github_digest_verified": true,
+      "sha256": "d0cdbe98e7240d3f885f38c9380b271e81925ac936b9614249e06d32072bbb8e"
+    }
+  },
+  "audit_scope": "All three originally declared attempt-one d34f worker slots retained. Two independent full replays pass; stale remains failed, with independently validated diagnostic prefix only. No reruns or new worlds launched by this audit.",
+  "ci": {
+    "contracts_jobs": [
+      {
+        "conclusion": "success",
+        "id": 141615773058,
+        "logs_url": null,
+        "name": "contracts",
+        "run_id": 46348319722,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-java@v4",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Validate delivery, seeded scenarios, crash recovery, and language parity",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-java@v4",
+            "number": 11,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 12,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "conclusion": "success",
+        "id": 141615750816,
+        "logs_url": null,
+        "name": "worker (worker-loaded-sham)",
+        "run_id": 46348312789,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Record prospective slot",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify worker boundaries and imports",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-java@v4",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run gradle/actions/setup-gradle@v4",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python3 scripts/run_forge_build_preflight.py --output worker-build",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run ordinary worker fixture",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Independently replay worker evidence",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run gradle/actions/setup-gradle@v4",
+            "number": 18,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-java@v4",
+            "number": 19,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "conclusion": "success",
+        "id": 141615751115,
+        "logs_url": null,
+        "name": "worker (worker-loaded-treatment)",
+        "run_id": 46348312789,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Record prospective slot",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify worker boundaries and imports",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-java@v4",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run gradle/actions/setup-gradle@v4",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python3 scripts/run_forge_build_preflight.py --output worker-build",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run ordinary worker fixture",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Independently replay worker evidence",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run gradle/actions/setup-gradle@v4",
+            "number": 18,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-java@v4",
+            "number": 19,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "conclusion": "failure",
+        "id": 141615751155,
+        "logs_url": null,
+        "name": "worker (worker-stale-unloaded)",
+        "run_id": 46348312789,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Record prospective slot",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify worker boundaries and imports",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-java@v4",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run gradle/actions/setup-gradle@v4",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python3 scripts/run_forge_build_preflight.py --output worker-build",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "name": "Run ordinary worker fixture",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Independently replay worker evidence",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run gradle/actions/setup-gradle@v4",
+            "number": 18,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-java@v4",
+            "number": 19,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "run_id": 46348312789,
+    "source": "d34f2697788a4bf6af92169530dac1118f0c75aa",
+    "tree": "fae2621d96f659af5097eeb62eb55e7b715fe0cf"
+  },
+  "contracts": {
+    "artifact_id": 15344663311,
+    "java_delivery_groups": 20,
+    "java_release": 17,
+    "java_scenario_groups": 11,
+    "job_id": 141615773058,
+    "manifest_sha256": "024a42fa4e95007d4109a43c8f1eae0bc2a2a3a582e2d1dc7952aadba46cd442",
+    "native_validation": false,
+    "python_tests": 79,
+    "run_id": 46348319722,
+    "source": "d34f2697788a4bf6af92169530dac1118f0c75aa",
+    "source_fixture_hashes_verified": 46,
+    "source_tree_clean": true,
+    "stages": [
+      {
+        "exit_code": 0,
+        "name": "compile_java17"
+      },
+      {
+        "exit_code": 0,
+        "name": "java_contracts"
+      },
+      {
+        "exit_code": 0,
+        "name": "java_scenario_contracts"
+      },
+      {
+        "exit_code": 0,
+        "name": "python_and_cross_language_contracts"
+      },
+      {
+        "exit_code": 0,
+        "name": "java_crop_reservations"
+      }
+    ]
+  },
+  "preflights": {
+    "sham": {
+      "automatic_retries": 0,
+      "build_attempts": 1,
+      "build_input_hashes_verified": 6,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T03:40:47.210389+00:00",
+      "log_sha256": "5b5d814944352fef3f548349223e0a5c5fafb5ab27c98c0a5a71785a6d2d58cb",
+      "source_commit": "d34f2697788a4bf6af92169530dac1118f0c75aa",
+      "started_at": "2026-11-30T03:38:31.738193+00:00",
+      "status": "PASS"
+    },
+    "stale": {
+      "automatic_retries": 0,
+      "build_attempts": 1,
+      "build_input_hashes_verified": 6,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T03:41:26.696866+00:00",
+      "log_sha256": "7f972f446730971e7d8c8eb4f45317b8942a6e93150c858c345588f511053574",
+      "source_commit": "d34f2697788a4bf6af92169530dac1118f0c75aa",
+      "started_at": "2026-11-30T03:38:35.936783+00:00",
+      "status": "PASS"
+    },
+    "treatment": {
+      "automatic_retries": 0,
+      "build_attempts": 1,
+      "build_input_hashes_verified": 6,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T03:40:55.438261+00:00",
+      "log_sha256": "aac940e17439813fbf91476dd23953d3aa297515118a3503e27d79ef5c53e81b",
+      "source_commit": "d34f2697788a4bf6af92169530dac1118f0c75aa",
+      "started_at": "2026-11-30T03:38:32.424951+00:00",
+      "status": "PASS"
+    }
+  },
+  "runtime_jar_comparison": {
+    "differences": {
+      "forge-1.20.1-47.4.10_mapped_official_1.20.1.jar": {
+        "sham": "7bb299d26ddc1a735b92ab84aa7b542742963123f1c4f09380e6209adc5caf56",
+        "stale": "60a737db2dd666bb4ba32d84b317c4a16767a3b50dec5e7364cbb3523df0e594",
+        "treatment": "b5f3a5487a56b50d58259b43dc0310de60e15e486810b0cd276bbcc9ac9e5cbd"
+      }
+    },
+    "identical": 108,
+    "jar_count": 109,
+    "limitation": "JAR inventory only; no byte-identical complete runtime claim and no inferred semantic equivalence.",
+    "source": "d34f2697788a4bf6af92169530dac1118f0c75aa"
+  },
+  "worlds": [
+    {
+      "arm": "treatment",
+      "independent_replay": {
+        "actor": "2ed717ce-d89e-4815-8053-7d39a2a793ff",
+        "crop_refreshes": 6,
+        "frame_pairs": 4,
+        "harvest_performed": false,
+        "measurement_hashes_verified": 9,
+        "observed_missing": 2,
+        "ordinary_living_tick": true,
+        "scheduler_armed": false,
+        "slot": "worker-loaded-treatment",
+        "unloaded_pairs": 0,
+        "wait_decisions": 2,
+        "wait_settlements": 2,
+        "world": "ca1ea005-f9ca-400b-84ca-6384c7d686fd"
+      },
+      "result": {
+        "attempt": "1",
+        "frame_count": 8,
+        "harvest_performed": false,
+        "ordinary_worker_sensing_only": true,
+        "plan_sha256": "4bdfc06dfb663c8f71abeca08f982ff30f57fb37b7bbcea023c0254a32471d66",
+        "run_id": "46348312789",
+        "scheduler_armed": false,
+        "slot": "worker-loaded-treatment",
+        "source": "d34f2697788a4bf6af92169530dac1118f0c75aa",
+        "status": "passed",
+        "world": "ca1ea005-f9ca-400b-84ca-6384c7d686fd"
+      }
+    },
+    {
+      "arm": "sham",
+      "independent_replay": {
+        "actor": "059117dd-180e-4846-8b43-cb7f6e28e9cf",
+        "crop_refreshes": 4,
+        "frame_pairs": 4,
+        "harvest_performed": false,
+        "measurement_hashes_verified": 9,
+        "observed_missing": 0,
+        "ordinary_living_tick": true,
+        "scheduler_armed": false,
+        "slot": "worker-loaded-sham",
+        "unloaded_pairs": 0,
+        "wait_decisions": 2,
+        "wait_settlements": 2,
+        "world": "c63229d4-0aac-4072-947e-1cb7061c09f2"
+      },
+      "result": {
+        "attempt": "1",
+        "frame_count": 8,
+        "harvest_performed": false,
+        "ordinary_worker_sensing_only": true,
+        "plan_sha256": "2de377fec277c2fbab7a6721e8bb63b4baca657317fd84b42a7ad892672732fd",
+        "run_id": "46348312789",
+        "scheduler_armed": false,
+        "slot": "worker-loaded-sham",
+        "source": "d34f2697788a4bf6af92169530dac1118f0c75aa",
+        "status": "passed",
+        "world": "c63229d4-0aac-4072-947e-1cb7061c09f2"
+      }
+    },
+    {
+      "arm": "stale",
+      "diagnostic_prefix": {
+        "acceptance": false,
+        "actor": "e3020762-3c2b-4f35-a507-c95b9381fbd0",
+        "capture_limit": 192,
+        "command_limit": 512,
+        "failure_actor_pose": [
+          2304.5,
+          64.0,
+          0.5
+        ],
+        "failure_crop_fact_ticks": [
+          109,
+          109,
+          109,
+          109
+        ],
+        "failure_crop_facts_valid": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "failure_crop_loaded": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "failure_snapshot_actor_tick": 1485,
+        "failure_snapshot_tick": 1555,
+        "first_frame_tick": 109,
+        "frame_chain_and_records_verified": true,
+        "full_slot_replay": "not accepted: missing actual unloaded interval",
+        "interpretation": "Diagnostic retained prefix only. All captured pairs obey the source sensor boundary, but all crop source chunks stayed loaded; no unloaded-and-expired or return phase qualified.",
+        "last_frame_tick": 1549,
+        "manifest_file_hashes_verified": 7,
+        "manifest_missing": [
+          "cf07-world/data/forcedchunks.dat"
+        ],
+        "measurement_hashes_verified": 9,
+        "normal_frame_pages": 0,
+        "original_error": "ValueError('genuine unloaded and expired interval did not occur')",
+        "pair_semantics_verified": 73,
+        "pre_page_probe_commands": 144,
+        "prefix_crop_refreshes": 4,
+        "prefix_unloaded_pairs": 0,
+        "prefix_wait_decisions": 25,
+        "prefix_wait_settlements": 25,
+        "raw_bound_frame_pages": 146,
+        "raw_command_count": 335,
+        "result_status": "failed",
+        "retained_frame_pairs": 73,
+        "retention_errors": [],
+        "saved_crop_blocks": [
+          {
+            "position": [
+              2048,
+              64,
+              0
+            ],
+            "state": "minecraft:air"
+          },
+          {
+            "position": [
+              2048,
+              64,
+              1
+            ],
+            "state": "minecraft:air"
+          },
+          {
+            "position": [
+              2049,
+              64,
+              0
+            ],
+            "state": "minecraft:wheat[age=7]"
+          },
+          {
+            "position": [
+              2049,
+              64,
+              1
+            ],
+            "state": "minecraft:wheat[age=7]"
+          }
+        ],
+        "saved_journal_and_outcomes_verified": true,
+        "saved_seed": 23001,
+        "saved_tick": 1745,
+        "saved_world_identity_verified": true,
+        "source": "d34f2697788a4bf6af92169530dac1118f0c75aa",
+        "world": "b59aea5b-b25c-40b7-8083-1fbf66d0aeac"
+      },
+      "result": {
+        "attempt": "1",
+        "error": "ValueError('genuine unloaded and expired interval did not occur')",
+        "plan_sha256": "6852f2a831ed7e1431cb20189caaf84af3907044b80990bbfbb9712539233727",
+        "run_id": "46348312789",
+        "slot": "worker-stale-unloaded",
+        "source": "d34f2697788a4bf6af92169530dac1118f0c75aa",
+        "status": "failed",
+        "world": "b59aea5b-b25c-40b7-8083-1fbf66d0aeac"
+      }
+    }
+  ]
+}

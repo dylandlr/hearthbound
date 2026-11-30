@@ -1,0 +1,1005 @@
+{
+  "archives": {
+    "contracts": {
+      "artifact_id": 15346101251,
+      "bytes": 7495,
+      "github_digest_verified": true,
+      "sha256": "08265f70e63bcc15456340f23fc5bc922272726c28730771875c9bdffba4ea8a"
+    },
+    "sham": {
+      "artifact_id": 15345189563,
+      "bytes": 310315,
+      "github_digest_verified": true,
+      "sha256": "50c12b466a26d48e5760a55976efb8f68a9d5d05375e920056604a1028814bee"
+    },
+    "stale": {
+      "artifact_id": 15345573601,
+      "bytes": 826761,
+      "github_digest_verified": true,
+      "sha256": "fc4372ae8382310a81bc5de8dbac4155d8064486c97d0386cc718dc4b9c994dc"
+    },
+    "treatment": {
+      "artifact_id": 15345444232,
+      "bytes": 311221,
+      "github_digest_verified": true,
+      "sha256": "0042b5f868b948c75d40a47d84908c17a82a44671c6079dcc4bb5346f33fde13"
+    }
+  },
+  "audit_scope": "All three originally declared attempt-one v2 worker slots retained: two passing arms independently replayed at the exact clean source, and one failed stale arm with independently checked diagnostic prefix only. No reruns or worlds launched by this audit.",
+  "ci": {
+    "artifacts": {
+      "contracts": {
+        "archive_download_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15346101251/zip",
+        "created_at": "2026-11-30T03:54:23Z",
+        "digest": "sha256:08265f70e63bcc15456340f23fc5bc922272726c28730771875c9bdffba4ea8a",
+        "expired": false,
+        "expires_at": "2027-02-28T03:53:50Z",
+        "id": 15346101251,
+        "name": "event-scheduler-contracts-46349868849",
+        "size_in_bytes": 7495,
+        "updated_at": "2026-11-30T03:54:23Z",
+        "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15346101251",
+        "workflow_run": {
+          "head_branch": "feature/C14-02-native-context",
+          "head_repository_id": 1418116426,
+          "head_sha": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+          "id": 46349868849,
+          "repository_id": 1418116426
+        }
+      },
+      "sham": {
+        "archive_download_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15345189563/zip",
+        "created_at": "2026-11-30T03:57:25Z",
+        "digest": "sha256:50c12b466a26d48e5760a55976efb8f68a9d5d05375e920056604a1028814bee",
+        "expired": false,
+        "expires_at": "2027-02-28T03:53:46Z",
+        "id": 15345189563,
+        "name": "worker-worker-loaded-sham",
+        "size_in_bytes": 310315,
+        "updated_at": "2026-11-30T03:57:25Z",
+        "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15345189563",
+        "workflow_run": {
+          "head_branch": "feature/C14-02-native-context",
+          "head_repository_id": 1418116426,
+          "head_sha": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+          "id": 46349862671,
+          "repository_id": 1418116426
+        }
+      },
+      "stale": {
+        "archive_download_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15345573601/zip",
+        "created_at": "2026-11-30T03:57:23Z",
+        "digest": "sha256:fc4372ae8382310a81bc5de8dbac4155d8064486c97d0386cc718dc4b9c994dc",
+        "expired": false,
+        "expires_at": "2027-02-28T03:53:46Z",
+        "id": 15345573601,
+        "name": "worker-worker-stale-unloaded",
+        "size_in_bytes": 826761,
+        "updated_at": "2026-11-30T03:57:23Z",
+        "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15345573601",
+        "workflow_run": {
+          "head_branch": "feature/C14-02-native-context",
+          "head_repository_id": 1418116426,
+          "head_sha": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+          "id": 46349862671,
+          "repository_id": 1418116426
+        }
+      },
+      "treatment": {
+        "archive_download_url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15345444232/zip",
+        "created_at": "2026-11-30T03:57:19Z",
+        "digest": "sha256:0042b5f868b948c75d40a47d84908c17a82a44671c6079dcc4bb5346f33fde13",
+        "expired": false,
+        "expires_at": "2027-02-28T03:53:46Z",
+        "id": 15345444232,
+        "name": "worker-worker-loaded-treatment",
+        "size_in_bytes": 311221,
+        "updated_at": "2026-11-30T03:57:19Z",
+        "url": "https://api.github.com/repos/dylandlr/hearthbound/actions/artifacts/15345444232",
+        "workflow_run": {
+          "head_branch": "feature/C14-02-native-context",
+          "head_repository_id": 1418116426,
+          "head_sha": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+          "id": 46349862671,
+          "repository_id": 1418116426
+        }
+      }
+    },
+    "contracts_jobs": [
+      {
+        "conclusion": "success",
+        "id": 141620683623,
+        "logs_url": null,
+        "name": "contracts",
+        "run_id": 46349868849,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-java@v4",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Validate delivery, seeded scenarios, crash recovery, and language parity",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-java@v4",
+            "number": 11,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 12,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "conclusion": "failure",
+        "created_at": "2026-11-30T03:53:46Z",
+        "head_sha": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+        "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46349862671",
+        "id": 46349862671,
+        "name": "Native crop worker sensing prerequisite",
+        "run_attempt": 1,
+        "status": "completed",
+        "updated_at": "2026-11-30T03:57:30Z"
+      },
+      {
+        "conclusion": "success",
+        "created_at": "2026-11-30T03:53:50Z",
+        "head_sha": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+        "html_url": "https://github.com/dylandlr/hearthbound/actions/runs/46349868849",
+        "id": 46349868849,
+        "name": "Experimental event scheduler contracts",
+        "run_attempt": 1,
+        "status": "completed",
+        "updated_at": "2026-11-30T03:54:27Z"
+      }
+    ],
+    "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+    "worker_jobs": [
+      {
+        "conclusion": "success",
+        "id": 141620663432,
+        "logs_url": null,
+        "name": "worker (worker-loaded-sham)",
+        "run_id": 46349862671,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Record prospective slot",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify worker boundaries and imports",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-java@v4",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run gradle/actions/setup-gradle@v4",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python3 scripts/run_forge_build_preflight.py --output worker-build",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run ordinary worker fixture",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Independently replay worker evidence",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run gradle/actions/setup-gradle@v4",
+            "number": 18,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-java@v4",
+            "number": 19,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "conclusion": "failure",
+        "id": 141620663683,
+        "logs_url": null,
+        "name": "worker (worker-stale-unloaded)",
+        "run_id": 46349862671,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Record prospective slot",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify worker boundaries and imports",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-java@v4",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run gradle/actions/setup-gradle@v4",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python3 scripts/run_forge_build_preflight.py --output worker-build",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "name": "Run ordinary worker fixture",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Independently replay worker evidence",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run gradle/actions/setup-gradle@v4",
+            "number": 18,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-java@v4",
+            "number": 19,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "conclusion": "success",
+        "id": 141620663753,
+        "logs_url": null,
+        "name": "worker (worker-loaded-treatment)",
+        "run_id": 46349862671,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Record prospective slot",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify worker boundaries and imports",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-java@v4",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run gradle/actions/setup-gradle@v4",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python3 scripts/run_forge_build_preflight.py --output worker-build",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run ordinary worker fixture",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Independently replay worker evidence",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run gradle/actions/setup-gradle@v4",
+            "number": 18,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-java@v4",
+            "number": 19,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "status": "completed"
+          }
+        ]
+      }
+    ]
+  },
+  "contracts": {
+    "artifact_id": 15346101251,
+    "java_delivery_groups": 20,
+    "java_release": 17,
+    "java_scenario_groups": 11,
+    "job_id": 141620683623,
+    "manifest_sha256": "5c97867018cbd9a21cfa0910c5618dd62441f11178eec68f45ac855457f97e2f",
+    "native_validation": false,
+    "python_tests": 79,
+    "run_id": 46349868849,
+    "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+    "source_fixture_hashes_verified": 46,
+    "source_tree_clean": true,
+    "stages": [
+      {
+        "exit_code": 0,
+        "name": "compile_java17"
+      },
+      {
+        "exit_code": 0,
+        "name": "java_contracts"
+      },
+      {
+        "exit_code": 0,
+        "name": "java_scenario_contracts"
+      },
+      {
+        "exit_code": 0,
+        "name": "python_and_cross_language_contracts"
+      },
+      {
+        "exit_code": 0,
+        "name": "java_crop_reservations"
+      }
+    ]
+  },
+  "preflights": {
+    "sham": {
+      "automatic_retries": 0,
+      "build_attempts": 1,
+      "build_input_hashes_verified": 6,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T03:56:32.432073+00:00",
+      "log_sha256": "0712b7a9a0228c13268088d2601d96c6bb47739549dd3e999383f754bbc17bed",
+      "source_commit": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+      "started_at": "2026-11-30T03:53:57.422601+00:00",
+      "status": "PASS"
+    },
+    "stale": {
+      "automatic_retries": 0,
+      "build_attempts": 1,
+      "build_input_hashes_verified": 6,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T03:56:05.525213+00:00",
+      "log_sha256": "7f1b9bf4cc8dc21599ae9f2219a8b52dce4c1bf1b65cc99bb3ddb1a869c163e5",
+      "source_commit": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+      "started_at": "2026-11-30T03:54:02.120062+00:00",
+      "status": "PASS"
+    },
+    "treatment": {
+      "automatic_retries": 0,
+      "build_attempts": 1,
+      "build_input_hashes_verified": 6,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T03:56:25.512159+00:00",
+      "log_sha256": "7c960b2532848e4548f41da8c2071e887ad55e08eb60cd6ecc03b8ae25af526c",
+      "source_commit": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+      "started_at": "2026-11-30T03:53:59.600433+00:00",
+      "status": "PASS"
+    }
+  },
+  "runtime_jar_comparison": {
+    "differences": {
+      "forge-1.20.1-47.4.10_mapped_official_1.20.1.jar": {
+        "sham": "3a7ea131202eb700a90dad6d47bb6fd48175559ee134e96c8ed6e2314be7b20d",
+        "stale": "88f77d4ff0f5e99436e292b1e1af722f1635d7cfba4fa490e228b06afa4740bf",
+        "treatment": "34b0f1e1d4ee5c3a7fa61781ad37137ba679043c9a20eb83d0fdc4ee4e0f249a"
+      }
+    },
+    "identical": 108,
+    "jar_count": 109,
+    "limitation": "JAR inventory only; no byte-identical complete runtime claim and no inferred semantic equivalence."
+  },
+  "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+  "tree": "0f334c143eefba13d437f0d8b5e3495c70278acf",
+  "worlds": [
+    {
+      "arm": "treatment",
+      "independent_replay": {
+        "actor": "e0965bc9-2d88-45ea-8167-d9d5b9fb33c1",
+        "crop_refreshes": 6,
+        "frame_pairs": 4,
+        "harvest_performed": false,
+        "measurement_hashes_verified": 9,
+        "observed_missing": 2,
+        "ordinary_living_tick": true,
+        "scheduler_armed": false,
+        "slot": "worker-loaded-treatment",
+        "unloaded_pairs": 0,
+        "wait_decisions": 2,
+        "wait_settlements": 2,
+        "world": "8a273fac-c5d0-4673-836a-b3319ea1e416"
+      },
+      "measurement_sha256": {
+        "crop_treatment_evidence.py": "69d59c73cd8e774a6749a576fd4d4aa4409160a2ea665f7ea3d6339639cb7784",
+        "crop_worker_evidence.py": "801a36ad7f8bbd60cbd1b7588f685d967d8f17e14044fc2632416fd16c69188e",
+        "event_scenarios.py": "759e92a663368887c0f7743c3b7902ce2838c3774e038ad7b2b048f7fc6653c0",
+        "rcon_private_communication_trial.py": "f2683d7cbbcb00a0192057423809c7a7cca56d9115089428d3217bc5bc1ab459",
+        "run_cf07_native.py": "65d0a7c6e557f82e379918b2fbba3b968027b47424c51378193a6a3269854ac4",
+        "run_crop_tick_witness.py": "94d467cabd96150b717d51440a8d9549d544615f082c7c075cdeca9c0c52fb3c",
+        "run_crop_treatment.py": "736422ca13cfaa00ba08ac25446766a14a2fd491799b5b388964825f2c250602",
+        "run_crop_worker_probe.py": "dc645ec3d9ba122323ac53268a517b0ef77832290fbb3a9517da1f14acb7e3e6",
+        "test_event_scheduler_crop_context.py": "1685b71c3499fca7d9ca5d5d36710c979673041203519828c30652de5f93b8fa"
+      },
+      "plan_sha256": "d41eb6a42171b412d7f2d6da54d81678cc7431f6cd8b50fadd22687b384dd5c4",
+      "resource_sha256": "b357cc35348f9d4766d8620edd41eaa08b47637594c30232a63b8f54b52f45de",
+      "result": {
+        "attempt": "1",
+        "frame_count": 8,
+        "harvest_performed": false,
+        "ordinary_worker_sensing_only": true,
+        "plan_sha256": "d41eb6a42171b412d7f2d6da54d81678cc7431f6cd8b50fadd22687b384dd5c4",
+        "run_id": "46349862671",
+        "scheduler_armed": false,
+        "slot": "worker-loaded-treatment",
+        "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+        "status": "passed",
+        "world": "8a273fac-c5d0-4673-836a-b3319ea1e416"
+      },
+      "saved_identity_seed_village_and_crop_chunk_verified": true,
+      "transcript_sha256": "86efaf95f1b4500fb54163f36dec239724ea53f4ea6443149bc7f72a40e70707"
+    },
+    {
+      "arm": "sham",
+      "independent_replay": {
+        "actor": "12328c07-583f-4e14-8c34-52bdcf5c33ad",
+        "crop_refreshes": 4,
+        "frame_pairs": 4,
+        "harvest_performed": false,
+        "measurement_hashes_verified": 9,
+        "observed_missing": 0,
+        "ordinary_living_tick": true,
+        "scheduler_armed": false,
+        "slot": "worker-loaded-sham",
+        "unloaded_pairs": 0,
+        "wait_decisions": 2,
+        "wait_settlements": 2,
+        "world": "598d2180-f05e-48aa-af2c-2cde8ec164d3"
+      },
+      "measurement_sha256": {
+        "crop_treatment_evidence.py": "69d59c73cd8e774a6749a576fd4d4aa4409160a2ea665f7ea3d6339639cb7784",
+        "crop_worker_evidence.py": "801a36ad7f8bbd60cbd1b7588f685d967d8f17e14044fc2632416fd16c69188e",
+        "event_scenarios.py": "759e92a663368887c0f7743c3b7902ce2838c3774e038ad7b2b048f7fc6653c0",
+        "rcon_private_communication_trial.py": "f2683d7cbbcb00a0192057423809c7a7cca56d9115089428d3217bc5bc1ab459",
+        "run_cf07_native.py": "65d0a7c6e557f82e379918b2fbba3b968027b47424c51378193a6a3269854ac4",
+        "run_crop_tick_witness.py": "94d467cabd96150b717d51440a8d9549d544615f082c7c075cdeca9c0c52fb3c",
+        "run_crop_treatment.py": "736422ca13cfaa00ba08ac25446766a14a2fd491799b5b388964825f2c250602",
+        "run_crop_worker_probe.py": "dc645ec3d9ba122323ac53268a517b0ef77832290fbb3a9517da1f14acb7e3e6",
+        "test_event_scheduler_crop_context.py": "1685b71c3499fca7d9ca5d5d36710c979673041203519828c30652de5f93b8fa"
+      },
+      "plan_sha256": "3b2ef28d2c40b2b73ac1993fa2aa1b9cc1c12e49763aa48c6baaf9542e9d7256",
+      "resource_sha256": "9a2cd73a844a7154f6adbf8cfee51e23d9a000390f26facc44f0da988dc29575",
+      "result": {
+        "attempt": "1",
+        "frame_count": 8,
+        "harvest_performed": false,
+        "ordinary_worker_sensing_only": true,
+        "plan_sha256": "3b2ef28d2c40b2b73ac1993fa2aa1b9cc1c12e49763aa48c6baaf9542e9d7256",
+        "run_id": "46349862671",
+        "scheduler_armed": false,
+        "slot": "worker-loaded-sham",
+        "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+        "status": "passed",
+        "world": "598d2180-f05e-48aa-af2c-2cde8ec164d3"
+      },
+      "saved_identity_seed_village_and_crop_chunk_verified": true,
+      "transcript_sha256": "d352b19f92be2181ffa951168e7ab4f0ca369a08d2fa0fa0f481b6148414e2f2"
+    },
+    {
+      "arm": "stale",
+      "diagnostic_prefix": {
+        "acceptance": false,
+        "actor": "3d8abd61-7025-4aaa-bcef-f833f2f4a779",
+        "capture_limit": 192,
+        "command_limit": 512,
+        "error": "ValueError(\"worker probe refused: {'schema': 'hearthbound.crop-worker-probe.v1', 'operation': 'snapshot', 'status': 'REFUSED', 'reason': 'java.lang.IllegalStateException: worker identity or server context changed'}\")",
+        "failure_command_sequence": 141,
+        "full_slot_replay": "Not accepted; mandatory stopped snapshot refused after probe ticket release.",
+        "interpretation": "Raw prefix validates distant unloaded expiry and reacquisition before shutdown. Refusal occurs after successful final snapshot, ordinary village stop, and observer ticket release. Exact failed identity predicate is not exposed by the shared error, so unloading/removal remains an inference.",
+        "pair_semantics_verified": 35,
+        "pre_page_command_count": 95,
+        "prefix_crop_refreshes": 8,
+        "prefix_unloaded_pairs": 31,
+        "raw_frame_pages_verified": 70,
+        "record_chain_and_coverage_verified": true,
+        "retained_errors": [
+          {
+            "error": "ValueError('java.lang.IllegalStateException: worker identity or server context changed')",
+            "operation": "snapshot-refused"
+          },
+          {
+            "error": "ValueError('available frame count missing or outside 0..192')",
+            "operation": "frame-count"
+          }
+        ],
+        "saved_crop_chunk_verified": true,
+        "saved_identity_verified": true,
+        "saved_manifest_hashes_verified": 7,
+        "saved_seed": 23001,
+        "saved_tick": 809,
+        "saved_wait_decisions": 12,
+        "saved_wait_settlements": 12,
+        "shutdown_command_prefix": [
+          {
+            "command": "hb-crop-worker snapshot",
+            "response": "CFW {\"schema\":\"hearthbound.crop-worker-probe.v1\",\"operation\":\"snapshot\",\"status\":\"OK\",\"state\":\"CAPTURING\",\"reason\":\"\",\"world\":\"cd7b90b9-e6ed-4055-81ad-0d436f0ba897\",\"tick\":744,\"actorTick\":702,\"uuid\":\"3d8abd61-7025-4aaa-bcef-f833f2f4a779\",\"pid\":3537,\"frameCount\":70,\"commands\":90,\"nativeEvent\":\"LivingTickEvent\",\"observationOnly\":true,\"ticketX\":128,\"ticketZ\":0,\"snapshot\":{\"world\":\"cd7b90b9-e6ed-4055-81ad-0d436f0ba897\",\"dimension\":\"minecraft:overworld\",\"tick\":744,\"actorTick\":702,\"session\":\"e83511ba-3f8c-412a-98e4-b8e2b6a51173\",\"enabled\":true,\"draining\":false,\"adaptive\":false,\"foodTarget\":0,\"keepTi",
+            "sequence": 138
+          },
+          {
+            "command": "hearthbound-village stop",
+            "response": "VILLAGE_OK Stopped; unfinished ownership retained\n",
+            "sequence": 139
+          },
+          {
+            "command": "hb-crop-worker stop",
+            "response": "CFW {\"schema\":\"hearthbound.crop-worker-probe.v1\",\"operation\":\"stop\",\"status\":\"OK\",\"state\":\"STOPPED\",\"reason\":\"\",\"world\":\"cd7b90b9-e6ed-4055-81ad-0d436f0ba897\",\"tick\":744,\"actorTick\":702,\"uuid\":\"3d8abd61-7025-4aaa-bcef-f833f2f4a779\",\"pid\":3537,\"frameCount\":70,\"commands\":91,\"nativeEvent\":\"LivingTickEvent\",\"observationOnly\":true,\"ticketX\":null,\"ticketZ\":null}\n",
+            "sequence": 140
+          },
+          {
+            "command": "hb-crop-worker snapshot",
+            "response": "CFW {\"schema\":\"hearthbound.crop-worker-probe.v1\",\"operation\":\"snapshot\",\"status\":\"REFUSED\",\"reason\":\"java.lang.IllegalStateException: worker identity or server context changed\"}\n",
+            "sequence": 141
+          },
+          {
+            "command": "hearthbound-village stop",
+            "response": "VILLAGE_OK Stopped; unfinished ownership retained\n",
+            "sequence": 142
+          },
+          {
+            "command": "hb-crop-worker stop",
+            "response": "CFW {\"schema\":\"hearthbound.crop-worker-probe.v1\",\"operation\":\"stop\",\"status\":\"OK\",\"state\":\"STOPPED\",\"reason\":\"\",\"world\":\"cd7b90b9-e6ed-4055-81ad-0d436f0ba897\",\"tick\":749,\"actorTick\":702,\"uuid\":\"3d8abd61-7025-4aaa-bcef-f833f2f4a779\",\"pid\":3537,\"frameCount\":70,\"commands\":93,\"nativeEvent\":\"LivingTickEvent\",\"observationOnly\":true,\"ticketX\":null,\"ticketZ\":null}\n",
+            "sequence": 143
+          },
+          {
+            "command": "hb-crop-worker snapshot",
+            "response": "CFW {\"schema\":\"hearthbound.crop-worker-probe.v1\",\"operation\":\"snapshot\",\"status\":\"REFUSED\",\"reason\":\"java.lang.IllegalStateException: worker identity or server context changed\"}\n",
+            "sequence": 144
+          },
+          {
+            "command": "hb-crop-worker status",
+            "response": "CFW {\"schema\":\"hearthbound.crop-worker-probe.v1\",\"operation\":\"status\",\"status\":\"OK\",\"state\":\"STOPPED\",\"reason\":\"\",\"world\":\"cd7b90b9-e6ed-4055-81ad-0d436f0ba897\",\"tick\":749,\"actorTick\":702,\"uuid\":\"3d8abd61-7025-4aaa-bcef-f833f2f4a779\",\"pid\":3537,\"frameCount\":70,\"commands\":95,\"nativeEvent\":\"LivingTickEvent\",\"observationOnly\":true,\"ticketX\":null,\"ticketZ\":null}\n",
+            "sequence": 145
+          }
+        ],
+        "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+        "stages": {
+          "changed": {
+            "actorTick": 48,
+            "alive": true,
+            "crop_facts": [
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              }
+            ],
+            "frameCount": 4,
+            "loaded": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "sequence": 55,
+            "tick": 90,
+            "ticket": [
+              144,
+              0
+            ]
+          },
+          "far": {
+            "actorTick": 47,
+            "alive": true,
+            "crop_facts": [
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              }
+            ],
+            "frameCount": 4,
+            "loaded": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "sequence": 53,
+            "tick": 89,
+            "ticket": [
+              144,
+              0
+            ]
+          },
+          "final": {
+            "actorTick": 702,
+            "alive": true,
+            "crop_facts": [
+              {
+                "mature": false,
+                "tick": 722
+              },
+              {
+                "mature": false,
+                "tick": 722
+              },
+              {
+                "mature": true,
+                "tick": 722
+              },
+              {
+                "mature": true,
+                "tick": 722
+              }
+            ],
+            "frameCount": 70,
+            "loaded": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "sequence": 138,
+            "tick": 744,
+            "ticket": [
+              128,
+              0
+            ]
+          },
+          "initial": {
+            "actorTick": 9,
+            "alive": true,
+            "crop_facts": [],
+            "frameCount": 0,
+            "loaded": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "sequence": 37,
+            "tick": 51,
+            "ticket": [
+              128,
+              0
+            ]
+          },
+          "returned": {
+            "actorTick": 670,
+            "alive": true,
+            "crop_facts": [
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              }
+            ],
+            "frameCount": 66,
+            "loaded": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "sequence": 129,
+            "tick": 712,
+            "ticket": [
+              128,
+              0
+            ]
+          },
+          "sensed-before": {
+            "actorTick": 40,
+            "alive": true,
+            "crop_facts": [
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              }
+            ],
+            "frameCount": 4,
+            "loaded": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "sequence": 46,
+            "tick": 82,
+            "ticket": [
+              128,
+              0
+            ]
+          },
+          "unloaded-expired": {
+            "actorTick": 660,
+            "alive": true,
+            "crop_facts": [
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              },
+              {
+                "mature": true,
+                "tick": 62
+              }
+            ],
+            "frameCount": 66,
+            "loaded": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "sequence": 122,
+            "tick": 702,
+            "ticket": [
+              144,
+              0
+            ]
+          }
+        },
+        "status": "failed",
+        "stopped_snapshot_missing": true,
+        "world": "cd7b90b9-e6ed-4055-81ad-0d436f0ba897"
+      },
+      "measurement_sha256": {
+        "crop_treatment_evidence.py": "69d59c73cd8e774a6749a576fd4d4aa4409160a2ea665f7ea3d6339639cb7784",
+        "crop_worker_evidence.py": "801a36ad7f8bbd60cbd1b7588f685d967d8f17e14044fc2632416fd16c69188e",
+        "event_scenarios.py": "759e92a663368887c0f7743c3b7902ce2838c3774e038ad7b2b048f7fc6653c0",
+        "rcon_private_communication_trial.py": "f2683d7cbbcb00a0192057423809c7a7cca56d9115089428d3217bc5bc1ab459",
+        "run_cf07_native.py": "65d0a7c6e557f82e379918b2fbba3b968027b47424c51378193a6a3269854ac4",
+        "run_crop_tick_witness.py": "94d467cabd96150b717d51440a8d9549d544615f082c7c075cdeca9c0c52fb3c",
+        "run_crop_treatment.py": "736422ca13cfaa00ba08ac25446766a14a2fd491799b5b388964825f2c250602",
+        "run_crop_worker_probe.py": "dc645ec3d9ba122323ac53268a517b0ef77832290fbb3a9517da1f14acb7e3e6",
+        "test_event_scheduler_crop_context.py": "1685b71c3499fca7d9ca5d5d36710c979673041203519828c30652de5f93b8fa"
+      },
+      "plan_sha256": "96e3f3147f571bdcd3930ce5e9edb7734316ab06a916dec55bafb15494044d6a",
+      "resource_sha256": "a928a36d7a5c77b79878187505bf7243f53b13fb2ff3976daac45fe76f1f31ea",
+      "result": {
+        "attempt": "1",
+        "error": "ValueError(\"worker probe refused: {'schema': 'hearthbound.crop-worker-probe.v1', 'operation': 'snapshot', 'status': 'REFUSED', 'reason': 'java.lang.IllegalStateException: worker identity or server context changed'}\")",
+        "plan_sha256": "96e3f3147f571bdcd3930ce5e9edb7734316ab06a916dec55bafb15494044d6a",
+        "run_id": "46349862671",
+        "slot": "worker-stale-unloaded",
+        "source": "7b92f68c0e0afec6b3532d6a65f6e1ca482b0d2e",
+        "status": "failed",
+        "world": "cd7b90b9-e6ed-4055-81ad-0d436f0ba897"
+      },
+      "transcript_sha256": "5ada42875c307878c005cd182bc7958a6faf3b9fb4f71312bad52ab12106c1fb"
+    }
+  ]
+}

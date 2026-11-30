@@ -1,0 +1,174 @@
+{
+  "comparisons": {
+    "all_nine": {
+      "differences": {
+        "Ponder-Forge-1.20.1-1.0.91_mapped_official_1.20.1.jar": {
+          "5ddb9d00-sham": "9cf81aaeb1b90ce3c01d7ec7263e12928801c1fc7e0e6053ad165408dd032e38",
+          "5ddb9d00-stale": "9cf81aaeb1b90ce3c01d7ec7263e12928801c1fc7e0e6053ad165408dd032e38",
+          "5ddb9d00-treatment": "9cf81aaeb1b90ce3c01d7ec7263e12928801c1fc7e0e6053ad165408dd032e38",
+          "fd04bf20-sham": "9cf81aaeb1b90ce3c01d7ec7263e12928801c1fc7e0e6053ad165408dd032e38",
+          "fd04bf20-stale": "9cf81aaeb1b90ce3c01d7ec7263e12928801c1fc7e0e6053ad165408dd032e38",
+          "fd04bf20-treatment": "9cf81aaeb1b90ce3c01d7ec7263e12928801c1fc7e0e6053ad165408dd032e38",
+          "local-5ddb9d00-sham": "ba665f8207750fcc57539650616f658407bd6157eb31e99b80e8af28ea270199",
+          "local-5ddb9d00-stale": "ba665f8207750fcc57539650616f658407bd6157eb31e99b80e8af28ea270199",
+          "local-5ddb9d00-treatment": "ba665f8207750fcc57539650616f658407bd6157eb31e99b80e8af28ea270199"
+        },
+        "Registrate-MC1.20-1.3.3_mapped_official_1.20.1.jar": {
+          "5ddb9d00-sham": "713a4c2a0c141664bae59cc1249e05a82b59425191aad1e75a070d6122fefce2",
+          "5ddb9d00-stale": "713a4c2a0c141664bae59cc1249e05a82b59425191aad1e75a070d6122fefce2",
+          "5ddb9d00-treatment": "713a4c2a0c141664bae59cc1249e05a82b59425191aad1e75a070d6122fefce2",
+          "fd04bf20-sham": "713a4c2a0c141664bae59cc1249e05a82b59425191aad1e75a070d6122fefce2",
+          "fd04bf20-stale": "713a4c2a0c141664bae59cc1249e05a82b59425191aad1e75a070d6122fefce2",
+          "fd04bf20-treatment": "713a4c2a0c141664bae59cc1249e05a82b59425191aad1e75a070d6122fefce2",
+          "local-5ddb9d00-sham": "4d72521a9618896b83556156446ccf0462daadf186ccf8c41636a4b3cf821de4",
+          "local-5ddb9d00-stale": "4d72521a9618896b83556156446ccf0462daadf186ccf8c41636a4b3cf821de4",
+          "local-5ddb9d00-treatment": "4d72521a9618896b83556156446ccf0462daadf186ccf8c41636a4b3cf821de4"
+        },
+        "create-1.20.1-6.0.8-289_mapped_official_1.20.1-slim.jar": {
+          "5ddb9d00-sham": "7a1188ecdf3bc8ac5665f874858166eaf7e2495c9a1a024da7b6c96aeac45ab4",
+          "5ddb9d00-stale": "7a1188ecdf3bc8ac5665f874858166eaf7e2495c9a1a024da7b6c96aeac45ab4",
+          "5ddb9d00-treatment": "7a1188ecdf3bc8ac5665f874858166eaf7e2495c9a1a024da7b6c96aeac45ab4",
+          "fd04bf20-sham": "7a1188ecdf3bc8ac5665f874858166eaf7e2495c9a1a024da7b6c96aeac45ab4",
+          "fd04bf20-stale": "7a1188ecdf3bc8ac5665f874858166eaf7e2495c9a1a024da7b6c96aeac45ab4",
+          "fd04bf20-treatment": "7a1188ecdf3bc8ac5665f874858166eaf7e2495c9a1a024da7b6c96aeac45ab4",
+          "local-5ddb9d00-sham": "6763c44477d4d52e03a0166e589a5a65283706f489432069406c7fce688b373c",
+          "local-5ddb9d00-stale": "6763c44477d4d52e03a0166e589a5a65283706f489432069406c7fce688b373c",
+          "local-5ddb9d00-treatment": "6763c44477d4d52e03a0166e589a5a65283706f489432069406c7fce688b373c"
+        },
+        "flywheel-forge-1.20.1-1.0.5_mapped_official_1.20.1.jar": {
+          "5ddb9d00-sham": "6b1dc90d34911fefc8d10daf0e877764dce5803323f8b1c3f0a14a761f83ed58",
+          "5ddb9d00-stale": "6b1dc90d34911fefc8d10daf0e877764dce5803323f8b1c3f0a14a761f83ed58",
+          "5ddb9d00-treatment": "6b1dc90d34911fefc8d10daf0e877764dce5803323f8b1c3f0a14a761f83ed58",
+          "fd04bf20-sham": "6b1dc90d34911fefc8d10daf0e877764dce5803323f8b1c3f0a14a761f83ed58",
+          "fd04bf20-stale": "6b1dc90d34911fefc8d10daf0e877764dce5803323f8b1c3f0a14a761f83ed58",
+          "fd04bf20-treatment": "6b1dc90d34911fefc8d10daf0e877764dce5803323f8b1c3f0a14a761f83ed58",
+          "local-5ddb9d00-sham": "559d9c7dddefc262a3b9c73da59f2dde1bf67fe2ba96ae6f0ebfe84453aeaaee",
+          "local-5ddb9d00-stale": "559d9c7dddefc262a3b9c73da59f2dde1bf67fe2ba96ae6f0ebfe84453aeaaee",
+          "local-5ddb9d00-treatment": "559d9c7dddefc262a3b9c73da59f2dde1bf67fe2ba96ae6f0ebfe84453aeaaee"
+        },
+        "forge-1.20.1-47.4.10_mapped_official_1.20.1.jar": {
+          "5ddb9d00-sham": "06a737edf6407027f669b424cea07685b967d45bd44ee84936943d7c10dea576",
+          "5ddb9d00-stale": "8c4ccf78660bed49c5ddbfbf4c79579b3c5a9d22a8ae855e9574939b02784a20",
+          "5ddb9d00-treatment": "f410afe3ad7db950149558d6c8068f9c7b61c8c783229cb90e6c43adfd372b1c",
+          "fd04bf20-sham": "bba9a275ee3fe2ea0e83841de53ffc683dec6f998d1a6915d5b02e79fcfcc1f3",
+          "fd04bf20-stale": "74df926305f7b314d24e1f8daeaed8347478859a9159fd2214a1d71e4db65e46",
+          "fd04bf20-treatment": "09c9cb9f2f9bfb6530577cbf89722b263f42f9ca8d03d0c8e05d22e5584bb58e",
+          "local-5ddb9d00-sham": "4450ae6aa65e163c9452974bdfeb5de8451d354c234da3f39ebc6f5fcd07221b",
+          "local-5ddb9d00-stale": "4450ae6aa65e163c9452974bdfeb5de8451d354c234da3f39ebc6f5fcd07221b",
+          "local-5ddb9d00-treatment": "4450ae6aa65e163c9452974bdfeb5de8451d354c234da3f39ebc6f5fcd07221b"
+        }
+      },
+      "identical_jar_hashes": 104,
+      "jar_names": 109,
+      "worlds": [
+        "fd04bf20-treatment",
+        "fd04bf20-sham",
+        "fd04bf20-stale",
+        "5ddb9d00-treatment",
+        "5ddb9d00-sham",
+        "5ddb9d00-stale",
+        "local-5ddb9d00-treatment",
+        "local-5ddb9d00-sham",
+        "local-5ddb9d00-stale"
+      ]
+    },
+    "earlier_CI": {
+      "differences": {
+        "forge-1.20.1-47.4.10_mapped_official_1.20.1.jar": {
+          "fd04bf20-sham": "bba9a275ee3fe2ea0e83841de53ffc683dec6f998d1a6915d5b02e79fcfcc1f3",
+          "fd04bf20-stale": "74df926305f7b314d24e1f8daeaed8347478859a9159fd2214a1d71e4db65e46",
+          "fd04bf20-treatment": "09c9cb9f2f9bfb6530577cbf89722b263f42f9ca8d03d0c8e05d22e5584bb58e"
+        }
+      },
+      "identical_jar_hashes": 108,
+      "jar_names": 109,
+      "worlds": [
+        "fd04bf20-treatment",
+        "fd04bf20-sham",
+        "fd04bf20-stale"
+      ]
+    },
+    "exact_final_source_six_worlds": {
+      "differences": {
+        "Ponder-Forge-1.20.1-1.0.91_mapped_official_1.20.1.jar": {
+          "5ddb9d00-sham": "9cf81aaeb1b90ce3c01d7ec7263e12928801c1fc7e0e6053ad165408dd032e38",
+          "5ddb9d00-stale": "9cf81aaeb1b90ce3c01d7ec7263e12928801c1fc7e0e6053ad165408dd032e38",
+          "5ddb9d00-treatment": "9cf81aaeb1b90ce3c01d7ec7263e12928801c1fc7e0e6053ad165408dd032e38",
+          "local-5ddb9d00-sham": "ba665f8207750fcc57539650616f658407bd6157eb31e99b80e8af28ea270199",
+          "local-5ddb9d00-stale": "ba665f8207750fcc57539650616f658407bd6157eb31e99b80e8af28ea270199",
+          "local-5ddb9d00-treatment": "ba665f8207750fcc57539650616f658407bd6157eb31e99b80e8af28ea270199"
+        },
+        "Registrate-MC1.20-1.3.3_mapped_official_1.20.1.jar": {
+          "5ddb9d00-sham": "713a4c2a0c141664bae59cc1249e05a82b59425191aad1e75a070d6122fefce2",
+          "5ddb9d00-stale": "713a4c2a0c141664bae59cc1249e05a82b59425191aad1e75a070d6122fefce2",
+          "5ddb9d00-treatment": "713a4c2a0c141664bae59cc1249e05a82b59425191aad1e75a070d6122fefce2",
+          "local-5ddb9d00-sham": "4d72521a9618896b83556156446ccf0462daadf186ccf8c41636a4b3cf821de4",
+          "local-5ddb9d00-stale": "4d72521a9618896b83556156446ccf0462daadf186ccf8c41636a4b3cf821de4",
+          "local-5ddb9d00-treatment": "4d72521a9618896b83556156446ccf0462daadf186ccf8c41636a4b3cf821de4"
+        },
+        "create-1.20.1-6.0.8-289_mapped_official_1.20.1-slim.jar": {
+          "5ddb9d00-sham": "7a1188ecdf3bc8ac5665f874858166eaf7e2495c9a1a024da7b6c96aeac45ab4",
+          "5ddb9d00-stale": "7a1188ecdf3bc8ac5665f874858166eaf7e2495c9a1a024da7b6c96aeac45ab4",
+          "5ddb9d00-treatment": "7a1188ecdf3bc8ac5665f874858166eaf7e2495c9a1a024da7b6c96aeac45ab4",
+          "local-5ddb9d00-sham": "6763c44477d4d52e03a0166e589a5a65283706f489432069406c7fce688b373c",
+          "local-5ddb9d00-stale": "6763c44477d4d52e03a0166e589a5a65283706f489432069406c7fce688b373c",
+          "local-5ddb9d00-treatment": "6763c44477d4d52e03a0166e589a5a65283706f489432069406c7fce688b373c"
+        },
+        "flywheel-forge-1.20.1-1.0.5_mapped_official_1.20.1.jar": {
+          "5ddb9d00-sham": "6b1dc90d34911fefc8d10daf0e877764dce5803323f8b1c3f0a14a761f83ed58",
+          "5ddb9d00-stale": "6b1dc90d34911fefc8d10daf0e877764dce5803323f8b1c3f0a14a761f83ed58",
+          "5ddb9d00-treatment": "6b1dc90d34911fefc8d10daf0e877764dce5803323f8b1c3f0a14a761f83ed58",
+          "local-5ddb9d00-sham": "559d9c7dddefc262a3b9c73da59f2dde1bf67fe2ba96ae6f0ebfe84453aeaaee",
+          "local-5ddb9d00-stale": "559d9c7dddefc262a3b9c73da59f2dde1bf67fe2ba96ae6f0ebfe84453aeaaee",
+          "local-5ddb9d00-treatment": "559d9c7dddefc262a3b9c73da59f2dde1bf67fe2ba96ae6f0ebfe84453aeaaee"
+        },
+        "forge-1.20.1-47.4.10_mapped_official_1.20.1.jar": {
+          "5ddb9d00-sham": "06a737edf6407027f669b424cea07685b967d45bd44ee84936943d7c10dea576",
+          "5ddb9d00-stale": "8c4ccf78660bed49c5ddbfbf4c79579b3c5a9d22a8ae855e9574939b02784a20",
+          "5ddb9d00-treatment": "f410afe3ad7db950149558d6c8068f9c7b61c8c783229cb90e6c43adfd372b1c",
+          "local-5ddb9d00-sham": "4450ae6aa65e163c9452974bdfeb5de8451d354c234da3f39ebc6f5fcd07221b",
+          "local-5ddb9d00-stale": "4450ae6aa65e163c9452974bdfeb5de8451d354c234da3f39ebc6f5fcd07221b",
+          "local-5ddb9d00-treatment": "4450ae6aa65e163c9452974bdfeb5de8451d354c234da3f39ebc6f5fcd07221b"
+        }
+      },
+      "identical_jar_hashes": 104,
+      "jar_names": 109,
+      "worlds": [
+        "5ddb9d00-treatment",
+        "5ddb9d00-sham",
+        "5ddb9d00-stale",
+        "local-5ddb9d00-treatment",
+        "local-5ddb9d00-sham",
+        "local-5ddb9d00-stale"
+      ]
+    },
+    "final_CI": {
+      "differences": {
+        "forge-1.20.1-47.4.10_mapped_official_1.20.1.jar": {
+          "5ddb9d00-sham": "06a737edf6407027f669b424cea07685b967d45bd44ee84936943d7c10dea576",
+          "5ddb9d00-stale": "8c4ccf78660bed49c5ddbfbf4c79579b3c5a9d22a8ae855e9574939b02784a20",
+          "5ddb9d00-treatment": "f410afe3ad7db950149558d6c8068f9c7b61c8c783229cb90e6c43adfd372b1c"
+        }
+      },
+      "identical_jar_hashes": 108,
+      "jar_names": 109,
+      "worlds": [
+        "5ddb9d00-treatment",
+        "5ddb9d00-sham",
+        "5ddb9d00-stale"
+      ]
+    },
+    "final_local": {
+      "differences": {},
+      "identical_jar_hashes": 109,
+      "jar_names": 109,
+      "worlds": [
+        "local-5ddb9d00-treatment",
+        "local-5ddb9d00-sham",
+        "local-5ddb9d00-stale"
+      ]
+    }
+  },
+  "limits": "Recorded JAR hashes only. Matching dependencies do not establish equality of all loaded classes/configuration. Differing mapped Forge JAR bytes have no established cause or semantic equivalence here.",
+  "schema": "worker-jar-comparison.v1"
+}

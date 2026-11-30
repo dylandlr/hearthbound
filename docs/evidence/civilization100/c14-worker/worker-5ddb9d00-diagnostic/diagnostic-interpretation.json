@@ -1,0 +1,15 @@
+{
+  "additional_worlds": 1,
+  "live_vanilla_forced_chunks": {
+    "tick112": 9,
+    "tick712": 0
+  },
+  "qualifying": false,
+  "reason": "Minecraft 1.20.1 rejects debug report; no performance fallback was issued before the original runner ended.",
+  "report_command_rejections": 2,
+  "report_obtained": false,
+  "runner_outcome": "failed genuine unloaded and expired interval did not occur",
+  "supported_report_from_installed_classes": "perf start / perf stop -> saveDebugReport -> ServerLevel.saveDebugReport -> ChunkMap.dumpChunks -> chunks.csv",
+  "unload_root_cause": "unresolved; no transient chunk table obtained",
+  "world_restarted": false
+}

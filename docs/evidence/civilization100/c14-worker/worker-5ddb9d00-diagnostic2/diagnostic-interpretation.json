@@ -1,0 +1,20 @@
+{
+  "additional_worlds": 1,
+  "cause_limit": "The report establishes a transient UNKNOWN ticket retaining FULL crop residency at capture time. Its refreshing caller is not established.",
+  "deadline_extended": false,
+  "observed_crop_chunk": {
+    "accessible_ready": "done",
+    "entity_ticking_ready": "unloaded",
+    "full_status": "FULL",
+    "level": 33,
+    "ticket": "Ticket[unknown 33 ([128, 0])] at 500 force ticks false",
+    "ticking_ready": "unloaded",
+    "x": 128,
+    "z": 0
+  },
+  "perf_stop_issued": false,
+  "qualifying": false,
+  "report_obtained": true,
+  "runner_outcome": "failed genuine unloaded and expired interval did not occur",
+  "world_restarted": false
+}

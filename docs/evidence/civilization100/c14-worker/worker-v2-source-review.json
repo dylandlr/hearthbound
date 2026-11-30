@@ -1,0 +1,19 @@
+{
+  "hashes": {
+    "hearthbound-c14-native\\scripts\\run_crop_worker_probe.py": "dc645ec3d9ba122323ac53268a517b0ef77832290fbb3a9517da1f14acb7e3e6",
+    "c14-evidence\\worker-v2-full-crop-tests.log": "89ff736216beec4cce1ea275535c40e50e3d1bf43575651edaeb5bfbcd5ac8a2",
+    "hearthbound-c14-native\\scripts\\crop_worker_evidence.py": "801a36ad7f8bbd60cbd1b7588f685d967d8f17e14044fc2632416fd16c69188e",
+    "hearthbound-c14-native\\scripts\\test_crop_worker_relocation.py": "7f428ef9428160a688486e7b14ae720aabbe31bf2ff6cb75fad26246aa71f127",
+    "hearthbound-c14-native\\docs\\C14_CROP_WORKER_BOUNDARY.md": "25d6c926122a66565b16eb0f6c6e359f18ff382004192368208272a1021cc3a5"
+  },
+  "seconds": 2.421,
+  "exit_code": 0,
+  "blocking_findings": [],
+  "resolved_findings": [
+    "Namespaced direct/nested teleport detection",
+    "Initial relocation before village start and return after mutation/initial removals"
+  ],
+  "scope": "Independent final relocation-v2 source review and offline regression tests only; no native trials",
+  "tests": 87,
+  "prospective_tree": "0f334c143eefba13d437f0d8b5e3495c70278acf"
+}

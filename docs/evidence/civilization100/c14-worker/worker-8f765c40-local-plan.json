@@ -1,0 +1,29 @@
+{
+  "build_attempts_allowed": 1,
+  "declared_slots": [
+    "worker-loaded-treatment",
+    "worker-loaded-sham",
+    "worker-stale-unloaded"
+  ],
+  "declared_worlds": 3,
+  "environment": "local Ubuntu-24.04 WSL",
+  "external_diagnostic_commands": false,
+  "gradle": "8.8",
+  "gradle_cache_reused": true,
+  "independent_replay_each": true,
+  "interpretation": "Separate local v3 ordinary LivingTick worker sensing cohort. Published runner snapshots stopped worker state before releasing its chunk ticket and requires two genuine post-expiry unloaded observation pairs. No crop scheduler, harvest, learned adaptation or simultaneous scheduler/custody integration claim. Every earlier cohort and diagnostic remains retained separately.",
+  "java": "Temurin 17.0.21.1+2",
+  "order_fixed": true,
+  "prior_worlds_preserved": true,
+  "protocol": "crop-worker-livingtick-v3",
+  "registered_at": "2026-11-30T04:10:06.175982+00:00",
+  "restart": false,
+  "retries": 0,
+  "runner_modified": false,
+  "seed": 23001,
+  "source": "8f765c4033da35c38aa1d4afaa285dbfbf5cdf1a",
+  "source_modified": false,
+  "status": "preregistered-before-first-world",
+  "stop_on_first_failure": true,
+  "tree": "0daaed5872e0b5ac6aeabc3ad0ceae8990a4a6d0"
+}

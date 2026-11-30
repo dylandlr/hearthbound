@@ -1,0 +1,852 @@
+{
+  "declared_qualifying_worlds": 9,
+  "distinct_live_UUIDs": 9,
+  "excluded": "Separately authorized diagnostic worlds are not included in this qualifying cohort audit.",
+  "saved_identity_verified_count": 7,
+  "schema": "worker-independent-cohort-audit.v1",
+  "scope": "Independent retained-file and ZIP integrity audit. This script does not substitute for the root's full replay verifier or declare a failed slot passed.",
+  "status_counts": {
+    "failed": 3,
+    "passed": 6
+  },
+  "worlds": [
+    {
+      "archive": {
+        "artifact_id": 15343882732,
+        "bytes": 311556,
+        "github_upload_digest_matches": true,
+        "path": "worker-fd04bf20\\treatment.zip",
+        "sha256": "ddb58deb0ac19ddaa29c3703e4aa50723040fdf1dfbd1edbe9105c50af5cdf02"
+      },
+      "attempt": "1",
+      "captured_frame_limit": 192,
+      "command_count": 73,
+      "error": null,
+      "input_sha256": {
+        "bind.json": "c11bd28f6e992168b97dcd0c2ee2e9b45ef1678db212b58581927dcc39da890d",
+        "commands.jsonl": "435189bb53a6a05a2b74593f0679d9f9125457e9167d485780699088616c823e",
+        "plan.json": "e6333be7b7efd15509aa8f0e54533c9a23e6b2489ff50686a38a477c8fe453bb",
+        "resources.json": "fa8f804adea7e6fe1028eeb59ac110a1cec1ba794d0ddfa348aef7c99fdfab4e",
+        "result.json": "26a02dec22ae6dd9b9c529d9090d51438a04d0593b58516e9ce7156244321c89"
+      },
+      "jar_count": 109,
+      "jar_inventory_sha256": "0b5c69dc6f4008fb201fb935792e5c4c88b00964471bc88dfd07d9ae6ad0c0a0",
+      "key": "fd04bf20-treatment",
+      "last_crop_fact_ticks": [
+        100,
+        100,
+        60,
+        60
+      ],
+      "last_crop_known_validity": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "last_crop_nodes": [
+        {
+          "distance": 8.0156097709407,
+          "loaded": true,
+          "mature": false,
+          "position": 562949953421376
+        },
+        {
+          "distance": 7.0178344238090995,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831328320
+        },
+        {
+          "distance": 8.077747210701755,
+          "loaded": true,
+          "mature": false,
+          "position": 562949953425472
+        },
+        {
+          "distance": 7.088723439378913,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831332416
+        }
+      ],
+      "last_live_actor_tick": 85,
+      "last_live_pose": [
+        2056.5,
+        64.0,
+        0.5
+      ],
+      "last_live_probe_reason": "",
+      "last_live_probe_state": "STOPPED",
+      "last_live_tick": 125,
+      "live_world_binding_verified": true,
+      "max_live_reported_frames": 8,
+      "max_live_reported_probe_commands": 34,
+      "path": "worker-fd04bf20\\treatment\\worker-evidence",
+      "result_status": "passed",
+      "retained_normal_frame_files": 8,
+      "run_id": "46345394991",
+      "saved_identity_files": [
+        {
+          "path": "worker-fd04bf20\\treatment\\worker-evidence\\stopped\\hearthbound_world_identity_v1.dat",
+          "sha256": "7fef1954cb24d5598a94247af856f10757b7996987affdce493a9bc2fb7d28db",
+          "world": "efbf049c-f3a2-4fdf-a9fd-64518562d849"
+        }
+      ],
+      "saved_level_files": [
+        {
+          "path": "worker-fd04bf20\\treatment\\worker-evidence\\stopped\\level.dat",
+          "saved_tick": 135,
+          "seed": 23001,
+          "sha256": "375e2c6b2674ab67c37fee17f1c19dd9344976f810e37495c61ae2d065909090"
+        }
+      ],
+      "saved_world_identity_verified": true,
+      "slot": "worker-loaded-treatment",
+      "snapshot_command_limit": 512,
+      "snapshot_response_count": 7,
+      "source": "fd04bf202ddce41cb1844762d0247e1143b0577f",
+      "world": "efbf049c-f3a2-4fdf-a9fd-64518562d849"
+    },
+    {
+      "archive": {
+        "artifact_id": 15344201658,
+        "bytes": 310182,
+        "github_upload_digest_matches": true,
+        "path": "worker-fd04bf20\\sham.zip",
+        "sha256": "3cc34d9a97b35cadf7049fb1f5548290664cee9f02b36211093a4cc8c57c977e"
+      },
+      "attempt": "1",
+      "captured_frame_limit": 192,
+      "command_count": 72,
+      "error": null,
+      "input_sha256": {
+        "bind.json": "f7b7db2b945c6507f2687733b4e3bf96a7aff6e3e738281c86577c60f0f8f5b0",
+        "commands.jsonl": "ca80d5695fb8f74a8818b4a4ec1e186b226a13bc8ea87eddf9a4e43ce604016e",
+        "plan.json": "1bfa7e6162a58b3d52042249e400889a5b337ea76aca8ce9e68227b1ebca7ece",
+        "resources.json": "b937bf3724a963c6304874f923e90c72fb95bab39e7724429311f99cc58c8b35",
+        "result.json": "f415dcb8d9c6848754d606b2addff461ee2ebd1034694272eaf1961a746a45b2"
+      },
+      "jar_count": 109,
+      "jar_inventory_sha256": "2580d6df07d59c3f3fac631cf7a66847ff64e34fa5df6cc66cc71a8fb58ce309",
+      "key": "fd04bf20-sham",
+      "last_crop_fact_ticks": [
+        43,
+        43,
+        43,
+        43
+      ],
+      "last_crop_known_validity": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "last_crop_nodes": [
+        {
+          "distance": 8.0156097709407,
+          "loaded": true,
+          "mature": true,
+          "position": 562949953421376
+        },
+        {
+          "distance": 7.0178344238090995,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831328320
+        },
+        {
+          "distance": 8.077747210701755,
+          "loaded": true,
+          "mature": true,
+          "position": 562949953425472
+        },
+        {
+          "distance": 7.088723439378913,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831332416
+        }
+      ],
+      "last_live_actor_tick": 83,
+      "last_live_pose": [
+        2056.5,
+        64.0,
+        0.5
+      ],
+      "last_live_probe_reason": "",
+      "last_live_probe_state": "STOPPED",
+      "last_live_tick": 106,
+      "live_world_binding_verified": true,
+      "max_live_reported_frames": 8,
+      "max_live_reported_probe_commands": 33,
+      "path": "worker-fd04bf20\\sham\\worker-evidence",
+      "result_status": "passed",
+      "retained_normal_frame_files": 8,
+      "run_id": "46345394991",
+      "saved_identity_files": [
+        {
+          "path": "worker-fd04bf20\\sham\\worker-evidence\\stopped\\hearthbound_world_identity_v1.dat",
+          "sha256": "8e3c5d2dbfac78bb22b0bf44770919beb08774ca2c63b2cfb4dd0c42d4cbf156",
+          "world": "d89a3085-08f8-4dac-83aa-00c73bd4f1fb"
+        }
+      ],
+      "saved_level_files": [
+        {
+          "path": "worker-fd04bf20\\sham\\worker-evidence\\stopped\\level.dat",
+          "saved_tick": 115,
+          "seed": 23001,
+          "sha256": "31f52c7b9c75218b7d103942e5c0d9e461dc8d23153c113ccc0e1e608a9fd1ad"
+        }
+      ],
+      "saved_world_identity_verified": true,
+      "slot": "worker-loaded-sham",
+      "snapshot_command_limit": 512,
+      "snapshot_response_count": 7,
+      "source": "fd04bf202ddce41cb1844762d0247e1143b0577f",
+      "world": "d89a3085-08f8-4dac-83aa-00c73bd4f1fb"
+    },
+    {
+      "archive": {
+        "artifact_id": 15343508990,
+        "bytes": 821246,
+        "github_upload_digest_matches": true,
+        "path": "worker-fd04bf20\\stale.zip",
+        "sha256": "7a61dec10fb3b5b138cdb24b71d484224699a975076f51a853eae705c2004f9c"
+      },
+      "attempt": "1",
+      "captured_frame_limit": 192,
+      "command_count": 184,
+      "error": "ValueError('genuine unloaded and expired interval did not occur')",
+      "failure_interpretation": "Live distant crop facts expired, but source full chunks remained present. No unloaded interval or return phase qualified. Reported frames were in memory; no frame pages were retained by this original runner.",
+      "input_sha256": {
+        "bind.json": "242e6f4757bae259aeca224c1a794ad263af76cd1ffb18e56c19f2453a24e584",
+        "commands.jsonl": "7307d25fea773434f8327c599549dcef9789dc50ceb559fc861739d6b50c388e",
+        "plan.json": "52a41aefd2158a7d3a76266a4159e94868583aa941c60cff23f7425736ec7a67",
+        "resources.json": "b93417d658b4a4374ca7cf4f5a88b18339626c009cee28f52af84129e142b3a0",
+        "result.json": "cc5c8bb6ed36bc424580f4556e43a8b578ea97b1a9287e3298a4e7ab58fb5ad7"
+      },
+      "jar_count": 109,
+      "jar_inventory_sha256": "2ec091c6f7faca7ccc0012fa17f1651513dbb7778763b8fa8b7f1c7a38e2cf00",
+      "key": "fd04bf20-stale",
+      "last_crop_fact_ticks": [
+        59,
+        59,
+        59,
+        59
+      ],
+      "last_crop_known_validity": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "last_crop_nodes": [
+        {
+          "distance": 256.00048828078434,
+          "loaded": true,
+          "mature": false,
+          "position": 562949953421376
+        },
+        {
+          "distance": 255.00049019560728,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831328320
+        },
+        {
+          "distance": 256.0024413946086,
+          "loaded": true,
+          "mature": false,
+          "position": 562949953425472
+        },
+        {
+          "distance": 255.00245096861323,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831332416
+        }
+      ],
+      "last_live_actor_tick": 1458,
+      "last_live_pose": [
+        2304.5,
+        64.0,
+        0.5
+      ],
+      "last_live_probe_reason": "",
+      "last_live_probe_state": "CAPTURING",
+      "last_live_tick": 1497,
+      "live_world_binding_verified": true,
+      "max_live_reported_frames": 144,
+      "max_live_reported_probe_commands": 142,
+      "path": "worker-fd04bf20\\stale\\worker-evidence",
+      "result_status": "failed",
+      "retained_normal_frame_files": 0,
+      "run_id": "46345394991",
+      "saved_identity_files": [],
+      "saved_level_files": [],
+      "saved_world_identity_verified": false,
+      "slot": "worker-stale-unloaded",
+      "snapshot_command_limit": 512,
+      "snapshot_response_count": 133,
+      "source": "fd04bf202ddce41cb1844762d0247e1143b0577f",
+      "world": "835356e5-3222-4e8b-b11b-8965f072fce0"
+    },
+    {
+      "archive": {
+        "artifact_id": 15343779528,
+        "bytes": 311226,
+        "github_upload_digest_matches": true,
+        "path": "worker-5ddb9d00\\treatment.zip",
+        "sha256": "beca581875f0b9bdea36e9c6fc51fb1ec9647125e1774db226bae0409eabe0b2"
+      },
+      "attempt": "1",
+      "captured_frame_limit": 192,
+      "command_count": 72,
+      "error": null,
+      "input_sha256": {
+        "bind.json": "a47b6f3510061be5d677dabb00afd1e8cb3b6d0e28cf5751776b2461a4ea1da2",
+        "commands.jsonl": "a32118379ea9065b3ce94541571d68cecc78ab25e5f81f1a6adb2aa62397dbca",
+        "plan.json": "1e5dcec476a98f759ec1ab20ff5d39ec67b8d35a18072035b144ee048e3cfde4",
+        "resources.json": "fba2d9111ce3b13af7bdac63d5a1b0c7514ae8d2273035d3a0ae0fdcc0d29360",
+        "result.json": "19e7566c39674e1d41d3c06f899c9fa254fa81e50d1568ccca4739e1dd1cb220"
+      },
+      "jar_count": 109,
+      "jar_inventory_sha256": "3a6423563e1067ef9ad15744faaf014ea1aa3ba6cc46bbb90e767693f898be98",
+      "key": "5ddb9d00-treatment",
+      "last_crop_fact_ticks": [
+        160,
+        160,
+        120,
+        120
+      ],
+      "last_crop_known_validity": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "last_crop_nodes": [
+        {
+          "distance": 8.0156097709407,
+          "loaded": true,
+          "mature": false,
+          "position": 562949953421376
+        },
+        {
+          "distance": 7.0178344238090995,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831328320
+        },
+        {
+          "distance": 8.077747210701755,
+          "loaded": true,
+          "mature": false,
+          "position": 562949953425472
+        },
+        {
+          "distance": 7.088723439378913,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831332416
+        }
+      ],
+      "last_live_actor_tick": 83,
+      "last_live_pose": [
+        2056.5,
+        64.0,
+        0.5
+      ],
+      "last_live_probe_reason": "",
+      "last_live_probe_state": "STOPPED",
+      "last_live_tick": 183,
+      "live_world_binding_verified": true,
+      "max_live_reported_frames": 8,
+      "max_live_reported_probe_commands": 34,
+      "path": "worker-5ddb9d00\\treatment\\worker-evidence",
+      "result_status": "passed",
+      "retained_normal_frame_files": 8,
+      "run_id": "46345598543",
+      "saved_identity_files": [
+        {
+          "path": "worker-5ddb9d00\\treatment\\worker-evidence\\stopped\\hearthbound_world_identity_v1.dat",
+          "sha256": "f6cf68e4ef8eb4844ecd32404ed87509e76156339e400155adc6df3223e1ad58",
+          "world": "0703124e-f2e9-4b16-8692-fce1682a2119"
+        }
+      ],
+      "saved_level_files": [
+        {
+          "path": "worker-5ddb9d00\\treatment\\worker-evidence\\stopped\\level.dat",
+          "saved_tick": 193,
+          "seed": 23001,
+          "sha256": "c738f19f4b7d05a9a8068fdee042fa407c5ee15a36d67d7208b527a7d9160664"
+        }
+      ],
+      "saved_world_identity_verified": true,
+      "slot": "worker-loaded-treatment",
+      "snapshot_command_limit": 512,
+      "snapshot_response_count": 7,
+      "source": "5ddb9d0069a4e547b6425091cba5f561b9cb8eca",
+      "world": "0703124e-f2e9-4b16-8692-fce1682a2119"
+    },
+    {
+      "archive": {
+        "artifact_id": 15344741484,
+        "bytes": 310185,
+        "github_upload_digest_matches": true,
+        "path": "worker-5ddb9d00\\sham.zip",
+        "sha256": "de763f1c56cdf39017b1512654b1ed3e889c7fd4d0bf1d833543cd91042d693e"
+      },
+      "attempt": "1",
+      "captured_frame_limit": 192,
+      "command_count": 73,
+      "error": null,
+      "input_sha256": {
+        "bind.json": "55cfa107fb21dcb478880265a414ebfaa3864af151e39acf581b1d851afd1005",
+        "commands.jsonl": "6b0548217677659f5961e053bc4e950c8a06e488660a84dac6b2f07297f99051",
+        "plan.json": "df34dcd1d7ef0b461c15bf55a4ff2037bcb7b39cbfc1481d3faee5c1e00932ce",
+        "resources.json": "676df62a7b75261563429efb2cf08441e2c6fcf3e1677b21e412dce6fa22f100",
+        "result.json": "e238ebcf2629930fab798fa7974e9c142daedb5e586d0d9e87fadd3fb5478621"
+      },
+      "jar_count": 109,
+      "jar_inventory_sha256": "4eca1cabadb6544db290b31f2680041e3ff49bb735cf31ec2cbb5f4873e514d8",
+      "key": "5ddb9d00-sham",
+      "last_crop_fact_ticks": [
+        65,
+        65,
+        65,
+        65
+      ],
+      "last_crop_known_validity": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "last_crop_nodes": [
+        {
+          "distance": 8.0156097709407,
+          "loaded": true,
+          "mature": true,
+          "position": 562949953421376
+        },
+        {
+          "distance": 7.0178344238090995,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831328320
+        },
+        {
+          "distance": 8.077747210701755,
+          "loaded": true,
+          "mature": true,
+          "position": 562949953425472
+        },
+        {
+          "distance": 7.088723439378913,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831332416
+        }
+      ],
+      "last_live_actor_tick": 83,
+      "last_live_pose": [
+        2056.5,
+        64.0,
+        0.5
+      ],
+      "last_live_probe_reason": "",
+      "last_live_probe_state": "STOPPED",
+      "last_live_tick": 128,
+      "live_world_binding_verified": true,
+      "max_live_reported_frames": 8,
+      "max_live_reported_probe_commands": 34,
+      "path": "worker-5ddb9d00\\sham\\worker-evidence",
+      "result_status": "passed",
+      "retained_normal_frame_files": 8,
+      "run_id": "46345598543",
+      "saved_identity_files": [
+        {
+          "path": "worker-5ddb9d00\\sham\\worker-evidence\\stopped\\hearthbound_world_identity_v1.dat",
+          "sha256": "4a5eed4ec8bae359ac7f09bbb0ab5c26c48cc0e3f18697f30f24b99d525c2612",
+          "world": "51020b92-8c25-4cdd-be5b-f52b6ddf23c6"
+        }
+      ],
+      "saved_level_files": [
+        {
+          "path": "worker-5ddb9d00\\sham\\worker-evidence\\stopped\\level.dat",
+          "saved_tick": 138,
+          "seed": 23001,
+          "sha256": "746f411f099f261619f8b117ce7becdfb59299f5e68e002784d26d5f1d690df6"
+        }
+      ],
+      "saved_world_identity_verified": true,
+      "slot": "worker-loaded-sham",
+      "snapshot_command_limit": 512,
+      "snapshot_response_count": 7,
+      "source": "5ddb9d0069a4e547b6425091cba5f561b9cb8eca",
+      "world": "51020b92-8c25-4cdd-be5b-f52b6ddf23c6"
+    },
+    {
+      "archive": {
+        "artifact_id": 15344312449,
+        "bytes": 819169,
+        "github_upload_digest_matches": true,
+        "path": "worker-5ddb9d00\\stale.zip",
+        "sha256": "a7cb07151badb936f880f555dc28bd30d5ef9dba0555b1a23dab6e6586b71f41"
+      },
+      "attempt": "1",
+      "captured_frame_limit": 192,
+      "command_count": 183,
+      "error": "ValueError('genuine unloaded and expired interval did not occur')",
+      "failure_interpretation": "Live distant crop facts expired, but source full chunks remained present. No unloaded interval or return phase qualified. Reported frames were in memory; no frame pages were retained by this original runner.",
+      "input_sha256": {
+        "bind.json": "39753b9fbb080e3c31aeed04434ce8d934301941088a167ac79d41f66faaf27d",
+        "commands.jsonl": "c9359ca5f5f3fbb45ffb1481fdc0c9fb4b171a0058e332bde249313e63fd88f6",
+        "plan.json": "da9b88b320738ce9e98d995775fa273a8ced0d10d9554aa503ea99b2d5242119",
+        "resources.json": "a050bebc9a728fa892e78d0da9596efd43ce60ff21aa9d09adc7bf88a30feae9",
+        "result.json": "4acc78804e2028f7f1f7a44400c58a52f1b2d26123a766f36f786d503ed33334"
+      },
+      "jar_count": 109,
+      "jar_inventory_sha256": "6285df998018ad9edc44300654cf03a0eb1eed5a15969b0282c363e3d03aa66a",
+      "key": "5ddb9d00-stale",
+      "last_crop_fact_ticks": [
+        69,
+        69,
+        69,
+        69
+      ],
+      "last_crop_known_validity": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "last_crop_nodes": [
+        {
+          "distance": 256.00048828078434,
+          "loaded": true,
+          "mature": false,
+          "position": 562949953421376
+        },
+        {
+          "distance": 255.00049019560728,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831328320
+        },
+        {
+          "distance": 256.0024413946086,
+          "loaded": true,
+          "mature": false,
+          "position": 562949953425472
+        },
+        {
+          "distance": 255.00245096861323,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831332416
+        }
+      ],
+      "last_live_actor_tick": 1453,
+      "last_live_pose": [
+        2304.5,
+        64.0,
+        0.5
+      ],
+      "last_live_probe_reason": "",
+      "last_live_probe_state": "CAPTURING",
+      "last_live_tick": 1502,
+      "live_world_binding_verified": true,
+      "max_live_reported_frames": 144,
+      "max_live_reported_probe_commands": 141,
+      "path": "worker-5ddb9d00\\stale\\worker-evidence",
+      "result_status": "failed",
+      "retained_normal_frame_files": 0,
+      "run_id": "46345598543",
+      "saved_identity_files": [],
+      "saved_level_files": [],
+      "saved_world_identity_verified": false,
+      "slot": "worker-stale-unloaded",
+      "snapshot_command_limit": 512,
+      "snapshot_response_count": 132,
+      "source": "5ddb9d0069a4e547b6425091cba5f561b9cb8eca",
+      "world": "a8d00a97-09ca-4bc1-9936-a1f41be7f54b"
+    },
+    {
+      "attempt": null,
+      "captured_frame_limit": 192,
+      "command_count": 74,
+      "error": null,
+      "input_sha256": {
+        "bind.json": "baa1a66b2bc488f42b399ef48b72a5e8e4c71db80ac76f7e4964e6fcc74b42f5",
+        "commands.jsonl": "cd0e088802e5865880118f5c7f856c8c213321b9cef43d77bf42866fbab7e914",
+        "plan.json": "1e5dcec476a98f759ec1ab20ff5d39ec67b8d35a18072035b144ee048e3cfde4",
+        "resources.json": "4a2bd98edbff1d60b8903020bf5b359504046d892ec2f4d381bfbe74bfb69cd5",
+        "result.json": "35231ed950a47c065a5dde64873ad805a6884836fa8f8baaf38b97081ab9b0ea"
+      },
+      "jar_count": 109,
+      "jar_inventory_sha256": "5547ecddc8a15b097029cc994d321912d46f5cb944a5dfd67571e9015fdeabd6",
+      "key": "local-5ddb9d00-treatment",
+      "last_crop_fact_ticks": [
+        126,
+        126,
+        86,
+        86
+      ],
+      "last_crop_known_validity": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "last_crop_nodes": [
+        {
+          "distance": 8.0156097709407,
+          "loaded": true,
+          "mature": false,
+          "position": 562949953421376
+        },
+        {
+          "distance": 7.0178344238090995,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831328320
+        },
+        {
+          "distance": 8.077747210701755,
+          "loaded": true,
+          "mature": false,
+          "position": 562949953425472
+        },
+        {
+          "distance": 7.088723439378913,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831332416
+        }
+      ],
+      "last_live_actor_tick": 107,
+      "last_live_pose": [
+        2056.5,
+        64.0,
+        0.5
+      ],
+      "last_live_probe_reason": "",
+      "last_live_probe_state": "STOPPED",
+      "last_live_tick": 153,
+      "live_world_binding_verified": true,
+      "max_live_reported_frames": 8,
+      "max_live_reported_probe_commands": 34,
+      "path": "worker-5ddb9d00-local\\worker-loaded-treatment",
+      "result_status": "passed",
+      "retained_normal_frame_files": 8,
+      "run_id": null,
+      "saved_identity_files": [
+        {
+          "path": "worker-5ddb9d00-local\\worker-loaded-treatment\\stopped\\hearthbound_world_identity_v1.dat",
+          "sha256": "e128899d3792ebe416afcc4763112142f2cf6cc9c30765e54de00cfe4b06eea9",
+          "world": "b5908c08-e440-470e-be10-0e8f7518cfad"
+        }
+      ],
+      "saved_level_files": [
+        {
+          "path": "worker-5ddb9d00-local\\worker-loaded-treatment\\stopped\\level.dat",
+          "saved_tick": 163,
+          "seed": 23001,
+          "sha256": "634f611650c3059f55292e930d83e7244c1031a38d7ac5e99502b1e16ae5a7b0"
+        }
+      ],
+      "saved_world_identity_verified": true,
+      "slot": "worker-loaded-treatment",
+      "snapshot_command_limit": 512,
+      "snapshot_response_count": 7,
+      "source": "5ddb9d0069a4e547b6425091cba5f561b9cb8eca",
+      "world": "b5908c08-e440-470e-be10-0e8f7518cfad"
+    },
+    {
+      "attempt": null,
+      "captured_frame_limit": 192,
+      "command_count": 73,
+      "error": null,
+      "input_sha256": {
+        "bind.json": "2323fe1d9907f3de216ab5affd36fc64c8707a155846d09e2825233e561c01cf",
+        "commands.jsonl": "d1bbfda289fa4b845e9d5e59db9acf731bf32ab36bfc0f12865ba96fa1aea4ae",
+        "plan.json": "df34dcd1d7ef0b461c15bf55a4ff2037bcb7b39cbfc1481d3faee5c1e00932ce",
+        "resources.json": "4a2bd98edbff1d60b8903020bf5b359504046d892ec2f4d381bfbe74bfb69cd5",
+        "result.json": "b9108f9befcdf8e467af060dc4459f715e4290e2ffffed53a2ecc64486c4493e"
+      },
+      "jar_count": 109,
+      "jar_inventory_sha256": "5547ecddc8a15b097029cc994d321912d46f5cb944a5dfd67571e9015fdeabd6",
+      "key": "local-5ddb9d00-sham",
+      "last_crop_fact_ticks": [
+        103,
+        103,
+        103,
+        103
+      ],
+      "last_crop_known_validity": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "last_crop_nodes": [
+        {
+          "distance": 8.0156097709407,
+          "loaded": true,
+          "mature": true,
+          "position": 562949953421376
+        },
+        {
+          "distance": 7.0178344238090995,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831328320
+        },
+        {
+          "distance": 8.077747210701755,
+          "loaded": true,
+          "mature": true,
+          "position": 562949953425472
+        },
+        {
+          "distance": 7.088723439378913,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831332416
+        }
+      ],
+      "last_live_actor_tick": 106,
+      "last_live_pose": [
+        2056.5,
+        64.0,
+        0.5
+      ],
+      "last_live_probe_reason": "",
+      "last_live_probe_state": "STOPPED",
+      "last_live_tick": 169,
+      "live_world_binding_verified": true,
+      "max_live_reported_frames": 8,
+      "max_live_reported_probe_commands": 34,
+      "path": "worker-5ddb9d00-local\\worker-loaded-sham",
+      "result_status": "passed",
+      "retained_normal_frame_files": 8,
+      "run_id": null,
+      "saved_identity_files": [
+        {
+          "path": "worker-5ddb9d00-local\\worker-loaded-sham\\stopped\\hearthbound_world_identity_v1.dat",
+          "sha256": "728e0878f89527db2099baecee04a4b66d7490927982977f720adfc78cc63d2a",
+          "world": "a18d5e40-3e07-490f-9ba0-880ea9a396f9"
+        }
+      ],
+      "saved_level_files": [
+        {
+          "path": "worker-5ddb9d00-local\\worker-loaded-sham\\stopped\\level.dat",
+          "saved_tick": 181,
+          "seed": 23001,
+          "sha256": "dfa3e80469f284da3ad1d043c235dec93790e1a7528e961903d8c0af14e843b5"
+        }
+      ],
+      "saved_world_identity_verified": true,
+      "slot": "worker-loaded-sham",
+      "snapshot_command_limit": 512,
+      "snapshot_response_count": 7,
+      "source": "5ddb9d0069a4e547b6425091cba5f561b9cb8eca",
+      "world": "a18d5e40-3e07-490f-9ba0-880ea9a396f9"
+    },
+    {
+      "attempt": null,
+      "captured_frame_limit": 192,
+      "command_count": 182,
+      "error": "ValueError('genuine unloaded and expired interval did not occur')",
+      "failure_interpretation": "Live distant crop facts expired, but source full chunks remained present. No unloaded interval or return phase qualified. Reported frames were in memory; no frame pages were retained by this original runner.",
+      "input_sha256": {
+        "bind.json": "c4e3a91a4b76a142def9290f3648d668a5738f07f362656347b27489b2d1b445",
+        "commands.jsonl": "7657228e05d6a43a61cb1a29cace0ab780ae5329bfd201513f22f20fcd7b3425",
+        "plan.json": "da9b88b320738ce9e98d995775fa273a8ced0d10d9554aa503ea99b2d5242119",
+        "resources.json": "4a2bd98edbff1d60b8903020bf5b359504046d892ec2f4d381bfbe74bfb69cd5",
+        "result.json": "b000ee61fe66d8224e80937f7d1bbd7d0c3813f01e95e9524522f24b0bb72dce"
+      },
+      "jar_count": 109,
+      "jar_inventory_sha256": "5547ecddc8a15b097029cc994d321912d46f5cb944a5dfd67571e9015fdeabd6",
+      "key": "local-5ddb9d00-stale",
+      "last_crop_fact_ticks": [
+        66,
+        66,
+        66,
+        66
+      ],
+      "last_crop_known_validity": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "last_crop_nodes": [
+        {
+          "distance": 256.00048828078434,
+          "loaded": true,
+          "mature": false,
+          "position": 562949953421376
+        },
+        {
+          "distance": 255.00049019560728,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831328320
+        },
+        {
+          "distance": 256.0024413946086,
+          "loaded": true,
+          "mature": false,
+          "position": 562949953425472
+        },
+        {
+          "distance": 255.00245096861323,
+          "loaded": true,
+          "mature": true,
+          "position": 563224831332416
+        }
+      ],
+      "last_live_actor_tick": 1462,
+      "last_live_pose": [
+        2304.5,
+        64.0,
+        0.5
+      ],
+      "last_live_probe_reason": "",
+      "last_live_probe_state": "CAPTURING",
+      "last_live_tick": 1508,
+      "live_world_binding_verified": true,
+      "max_live_reported_frames": 146,
+      "max_live_reported_probe_commands": 140,
+      "path": "worker-5ddb9d00-local\\worker-stale-unloaded",
+      "result_status": "failed",
+      "retained_normal_frame_files": 0,
+      "run_id": null,
+      "saved_identity_files": [
+        {
+          "path": "worker-5ddb9d00-local\\worker-stale-unloaded\\diagnostics\\hearthbound_world_identity_v1.dat",
+          "sha256": "d7fe005472c0096c17edd0be88d08dc0e351acea65cb24f8608afb635e89ef6b",
+          "world": "8f33a720-bd9c-4e80-bd27-d251c08a178f"
+        }
+      ],
+      "saved_level_files": [
+        {
+          "path": "worker-5ddb9d00-local\\worker-stale-unloaded\\diagnostics\\level.dat",
+          "saved_tick": 1514,
+          "seed": 23001,
+          "sha256": "db98f09c6a9af5a13f06151640df10503bfb65bbbe1da8c225e84324470c7671"
+        }
+      ],
+      "saved_world_identity_verified": true,
+      "slot": "worker-stale-unloaded",
+      "snapshot_command_limit": 512,
+      "snapshot_response_count": 132,
+      "source": "5ddb9d0069a4e547b6425091cba5f561b9cb8eca",
+      "world": "8f33a720-bd9c-4e80-bd27-d251c08a178f"
+    }
+  ]
+}
